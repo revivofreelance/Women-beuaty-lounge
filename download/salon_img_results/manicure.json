@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "query": "professional manicure and pink nail art on woman's hands closeup",
+  "count": 6,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/b5610548e007.jpg",
+      "caption": "",
+      "source": "IPSY",
+      "original_width": "1080px",
+      "original_height": "1080px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/1c574e2598d9.jpg",
+      "caption": "",
+      "source": "Cosmopolitan",
+      "original_width": "1440px",
+      "original_height": "1800px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/531b6bda06a2.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "957px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/b15b88bf7188.jpg",
+      "caption": "",
+      "source": "Manucurist",
+      "original_width": "1100px",
+      "original_height": "1100px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/3fcac80688bb.jpg",
+      "caption": "",
+      "source": "ELLE",
+      "original_width": "980px",
+      "original_height": "1225px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/5ce33426399d.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "956px"
+    }
+  ]
+}

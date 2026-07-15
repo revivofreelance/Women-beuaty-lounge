@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "query": "caramel balayage hair color result woman back view",
+  "count": 6,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/ef2a85aed5d5.jpg",
+      "caption": "",
+      "source": "Amazon.com",
+      "original_width": "1000px",
+      "original_height": "1000px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/3887148c4679.png",
+      "caption": "",
+      "source": "Glamour",
+      "original_width": "3000px",
+      "original_height": "3000px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/6360aee448dc.jpg",
+      "caption": "",
+      "source": "Wella Professionals",
+      "original_width": "1200px",
+      "original_height": "1600px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/8c54719f61a8.jpg",
+      "caption": "",
+      "source": "Latest-Hairstyles.com",
+      "original_width": "1200px",
+      "original_height": "1600px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/d402b275bece.jpg",
+      "caption": "",
+      "source": "Dreaming Loud",
+      "original_width": "1818px",
+      "original_height": "1768px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/ead67d3fc5a6.jpg",
+      "caption": "",
+      "source": "Wella Professionals",
+      "original_width": "1200px",
+      "original_height": "1600px"
+    }
+  ]
+}

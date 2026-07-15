@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "query": "professional female hairstylist portrait headshot smiling",
+  "count": 6,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/ce9da03f222f.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "866px",
+      "original_height": "1390px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/20bee3bb0f5b.jpeg",
+      "caption": "",
+      "source": "Vagaro",
+      "original_width": "960px",
+      "original_height": "960px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/f05dffa66593.jpg",
+      "caption": "",
+      "source": "Hair Salon in Granite Falls, WA | The Nest",
+      "original_width": "1024px",
+      "original_height": "1536px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/fc5e28fb11df.jpg",
+      "caption": "",
+      "source": "The Hive Salon Studios",
+      "original_width": "1920px",
+      "original_height": "1281px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/0eac02b7a063.png",
+      "caption": "",
+      "source": "Symmetry Salon Studios",
+      "original_width": "1119px",
+      "original_height": "1119px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/ab728bb12c59.jpg",
+      "caption": "",
+      "source": "Academy Salons",
+      "original_width": "1920px",
+      "original_height": "1280px"
+    }
+  ]
+}

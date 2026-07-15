@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "query": "eyebrow threading beauty treatment at salon closeup",
+  "count": 6,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/218581e59eea.jpg",
+      "caption": "",
+      "source": "StyleSeat",
+      "original_width": "1140px",
+      "original_height": "850px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/b4eacd262b03.jpg",
+      "caption": "",
+      "source": "Pearl Brow Beauty Salon",
+      "original_width": "2560px",
+      "original_height": "1708px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/195feb168c5a.jpg",
+      "caption": "",
+      "source": "HD Brows",
+      "original_width": "920px",
+      "original_height": "920px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/1ba9669876fb.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "1057px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/2bd1d3e9dc35.jpg",
+      "caption": "",
+      "source": "Pearl Brow Beauty Salon",
+      "original_width": "1540px",
+      "original_height": "800px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/482f93b5e32d.jpg",
+      "caption": "",
+      "source": "www.milathreading.com",
+      "original_width": "640px",
+      "original_height": "1434px"
+    }
+  ]
+}

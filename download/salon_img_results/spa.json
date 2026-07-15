@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "query": "woman relaxing during spa massage treatment with candles and towels",
+  "count": 6,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/0df4ff63b0da.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "956px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/9c150cff485c.jpg",
+      "caption": "",
+      "source": "zhen day spa & Beauty",
+      "original_width": "2560px",
+      "original_height": "1709px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/6b956eb45633.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "821px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/dbb67f6fc78c.jpg",
+      "caption": "",
+      "source": "Dreamstime.com",
+      "original_width": "1600px",
+      "original_height": "1157px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/c9ff024d3e72.jpg",
+      "caption": "",
+      "source": "www.mudandlotusskincare.com",
+      "original_width": "1080px",
+      "original_height": "1080px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/66ec90e6f88f.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "956px"
+    }
+  ]
+}

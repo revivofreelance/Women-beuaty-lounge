@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "query": "luxurious beauty salon reception desk with flowers and elegant decor",
+  "count": 6,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/ca1f70355666.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "956px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/c9883cf0b611.jpg",
+      "caption": "",
+      "source": "Dreamstime.com",
+      "original_width": "1205px",
+      "original_height": "1690px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/5b357f52b359.jpg",
+      "caption": "",
+      "source": "Amazon.com",
+      "original_width": "1600px",
+      "original_height": "1601px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/3d907ab872cd.jpg",
+      "caption": "",
+      "source": "Peerspace",
+      "original_width": "3840px",
+      "original_height": "5120px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/6d4f1207b077.jpg",
+      "caption": "",
+      "source": "Shutterstock",
+      "original_width": "1500px",
+      "original_height": "945px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/c7f79ee614a4.jpg",
+      "caption": "",
+      "source": "Shutterstock",
+      "original_width": "1500px",
+      "original_height": "1600px"
+    }
+  ]
+}

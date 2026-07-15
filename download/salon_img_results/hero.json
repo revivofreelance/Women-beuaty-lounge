@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "query": "modern elegant women's hair salon interior with styling chairs and large mirrors and warm lighting",
+  "count": 6,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/b716ede1b686.jpg",
+      "caption": "",
+      "source": "Dreamstime.com",
+      "original_width": "1600px",
+      "original_height": "987px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/991c1121f798.jpg",
+      "caption": "",
+      "source": "Dreamstime",
+      "original_width": "1600px",
+      "original_height": "1130px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/8fe8be556383.jpg",
+      "caption": "",
+      "source": "Glassfactory.fi",
+      "original_width": "5472px",
+      "original_height": "3648px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/c10d8f6666f3.jpg",
+      "caption": "",
+      "source": "Algedra",
+      "original_width": "1366px",
+      "original_height": "912px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/abc750d78ee8.jpg",
+      "caption": "",
+      "source": "Architectural Digest",
+      "original_width": "1872px",
+      "original_height": "1053px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/e2133e966c5b.jpg",
+      "caption": "",
+      "source": "Alibaba.com",
+      "original_width": "736px",
+      "original_height": "1104px"
+    }
+  ]
+}

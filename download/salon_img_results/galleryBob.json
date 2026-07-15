@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "query": "short bob haircut woman modern hairstyle",
+  "count": 6,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/5b98e63c8a98.jpg",
+      "caption": "",
+      "source": "ELLE",
+      "original_width": "1120px",
+      "original_height": "1122px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/99c55ebb600d.jpg",
+      "caption": "",
+      "source": "ELLE",
+      "original_width": "980px",
+      "original_height": "1225px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/4b16a0614222.png",
+      "caption": "",
+      "source": "The Pioneer Woman",
+      "original_width": "952px",
+      "original_height": "952px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/fb714dd1fb93.jpg",
+      "caption": "",
+      "source": "Allure",
+      "original_width": "1600px",
+      "original_height": "2000px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/357f9f565fdd.jpg",
+      "caption": "",
+      "source": "The Right Hairstyles",
+      "original_width": "1280px",
+      "original_height": "720px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/c0d4e3cd4d0e.jpg",
+      "caption": "",
+      "source": "Pinterest",
+      "original_width": "736px",
+      "original_height": "1104px"
+    }
+  ]
+}

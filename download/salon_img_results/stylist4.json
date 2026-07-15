@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "query": "professional beauty therapist woman portrait headshot",
+  "count": 6,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/37df04bb90b1.jpg",
+      "caption": "",
+      "source": "Claudine Kosier Photography",
+      "original_width": "1298px",
+      "original_height": "865px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/6c5bf2ad1de3.png",
+      "caption": "",
+      "source": "Photo AI",
+      "original_width": "896px",
+      "original_height": "1200px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/8b1a8c80b4d0.jpg",
+      "caption": "",
+      "source": "Dominic Michael Salon",
+      "original_width": "1500px",
+      "original_height": "1500px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/17e8c85b3adc.png",
+      "caption": "",
+      "source": "Vagaro",
+      "original_width": "1775px",
+      "original_height": "1955px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/433b264d6a83.jpeg",
+      "caption": "",
+      "source": "Radial",
+      "original_width": "1600px",
+      "original_height": "900px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/ee61fad8d18e.jpg",
+      "caption": "",
+      "source": "SHOUTOUT HTX",
+      "original_width": "1183px",
+      "original_height": "1080px"
+    }
+  ]
+}

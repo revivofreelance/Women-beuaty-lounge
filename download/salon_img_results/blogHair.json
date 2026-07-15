@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "query": "woman with healthy shiny long hair care at home",
+  "count": 6,
+  "ranked": false,
+  "results": [
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/9814d7cf91a5.jpg",
+      "caption": "",
+      "source": "Wella Professionals",
+      "original_width": "1406px",
+      "original_height": "2500px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/f3c5b84701d2.jpg",
+      "caption": "",
+      "source": "YouTube",
+      "original_width": "1280px",
+      "original_height": "720px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/f25f3a5ca88a.jpg",
+      "caption": "",
+      "source": "Matrix",
+      "original_width": "1500px",
+      "original_height": "750px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/20736a611f65.jpg",
+      "caption": "",
+      "source": "Healthline",
+      "original_width": "1296px",
+      "original_height": "728px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/d204ea74512e.jpg",
+      "caption": "",
+      "source": "Wella Professionals",
+      "original_width": "1200px",
+      "original_height": "1600px"
+    },
+    {
+      "original_url": "https://sfile.chatglm.cn/images-ppt/f04beebbd2de.jpg",
+      "caption": "",
+      "source": "Healthline",
+      "original_width": "1296px",
+      "original_height": "728px"
+    }
+  ]
+}
