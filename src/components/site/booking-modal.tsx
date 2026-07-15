@@ -233,7 +233,7 @@ export function BookingModal() {
                         <SelectItem key={s.slug} value={s.slug}>
                           <span className="flex w-full items-center justify-between gap-2">
                             <span>{s.name}</span>
-                            <span className="text-xs text-muted-foreground">from ₹{s.startingPrice}</span>
+                            <span className="text-xs text-muted-foreground">from ${s.startingPrice}</span>
                           </span>
                         </SelectItem>
                       ))}
@@ -241,7 +241,7 @@ export function BookingModal() {
                   </Select>
                   {selectedService && (
                     <p className="rounded-lg bg-secondary/60 px-3 py-2 text-xs text-muted-foreground">
-                      {selectedService.shortDescription} · {selectedService.duration} · from ₹{selectedService.startingPrice}
+                      {selectedService.shortDescription} · {selectedService.duration} · from ${selectedService.startingPrice}
                     </p>
                   )}
                 </div>
@@ -421,7 +421,7 @@ export function BookingModal() {
                   </dl>
                   <div className="mt-3 flex items-center justify-between border-t border-border/60 pt-3">
                     <span className="text-sm text-muted-foreground">Starting price</span>
-                    <span className="font-serif text-xl font-semibold text-primary">₹{selectedService?.startingPrice}</span>
+                    <span className="font-serif text-xl font-semibold text-primary">${selectedService?.startingPrice}</span>
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground">

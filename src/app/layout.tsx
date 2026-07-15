@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { Toaster as SonnerToaster } from "@/components/ui/sonner";
+import { SiteShell } from "@/components/site/site-shell";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,22 +19,21 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://lumiere-salon.example.com"),
+  metadataBase: new URL("https://lumierebeauty.example.com"),
   title: {
-    default: "Lumière Beauty Lounge — Premier Women's Salon & Spa",
+    default: "Lumière Beauty Lounge — Premier Women's Salon & Spa in San Francisco",
     template: "%s | Lumière Beauty Lounge",
   },
   description:
-    "Lumière Beauty Lounge is a modern women's salon offering expert hair, skin, makeup, bridal, spa and nail services. Book your appointment with our certified stylists today.",
+    "Lumière Beauty Lounge is a modern women's salon in Hayes Valley, San Francisco offering expert hair, skin, makeup, bridal, spa and nail services. Book your appointment with our certified stylists today.",
   keywords: [
-    "women's salon",
-    "hair salon",
-    "bridal makeup",
-    "spa",
-    "facial",
+    "women's salon San Francisco",
+    "hair salon Hayes Valley",
+    "bridal makeup SF",
+    "facial spa",
     "hair coloring",
     "manicure",
-    "salon near me",
+    "balayage San Francisco",
     "beauty lounge",
     "Lumière salon",
   ],
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Lumière Beauty Lounge — Premier Women's Salon & Spa",
     description:
-      "Expert hair, skin, makeup, bridal, spa & nail services by certified stylists. Book your appointment today.",
+      "Expert hair, skin, makeup, bridal, spa & nail services by certified stylists in Hayes Valley, SF. Book your appointment today.",
     siteName: "Lumière Beauty Lounge",
     type: "website",
     locale: "en_US",
@@ -49,11 +50,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Lumière Beauty Lounge — Premier Women's Salon & Spa",
     description:
-      "Expert hair, skin, makeup, bridal, spa & nail services by certified stylists.",
+      "Expert hair, skin, makeup, bridal, spa & nail services by certified stylists in Hayes Valley, SF.",
   },
-  icons: {
-    icon: "/logo.svg",
-  },
+  icons: { icon: "/logo.svg" },
 };
 
 export default function RootLayout({
@@ -66,8 +65,9 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${playfair.variable} font-sans antialiased bg-background text-foreground`}
       >
-        {children}
+        <SiteShell>{children}</SiteShell>
         <Toaster />
+        <SonnerToaster position="top-center" richColors closeButton />
       </body>
     </html>
   );

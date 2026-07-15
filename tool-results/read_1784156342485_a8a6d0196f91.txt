@@ -1,0 +1,1821 @@
+     1→import type { SalonImageKey } from "./salon-images";
+     2→
+     3→/* ============================================================
+     4→   SALON BUSINESS INFO
+     5→   ============================================================ */
+     6→export const salonInfo = {
+     7→  name: "Lumière Beauty Lounge",
+     8→  shortName: "Lumière",
+     9→  tagline: "Where modern beauty meets timeless care",
+    10→  established: 2014,
+    11→  phone: "+1 (415) 555-0142",
+    12→  phoneRaw: "+14155550142",
+    13→  whatsapp: "+1 (415) 555-0142",
+    14→  whatsappRaw: "14155550142",
+    15→  email: "hello@lumierebeauty.com",
+    16→  bookingEmail: "bookings@lumierebeauty.com",
+    17→  address: {
+    18→    line1: "248 Hayes Street",
+    19→    line2: "San Francisco, CA 94102",
+    20→    city: "San Francisco",
+    21→    state: "CA",
+    22→    zip: "94102",
+    23→  },
+    24→  mapQuery: "Hayes Valley San Francisco",
+    25→  mapEmbed: "https://www.google.com/maps?q=Hayes+Valley+San+Francisco&output=embed",
+    26→  hours: [
+    27→    { day: "Monday", open: "10:00 AM", close: "8:00 PM", note: "" },
+    28→    { day: "Tuesday", open: "10:00 AM", close: "8:00 PM", note: "" },
+    29→    { day: "Wednesday", open: "10:00 AM", close: "8:00 PM", note: "" },
+    30→    { day: "Thursday", open: "10:00 AM", close: "9:00 PM", note: "Late night" },
+    31→    { day: "Friday", open: "9:00 AM", close: "9:00 PM", note: "" },
+    32→    { day: "Saturday", open: "9:00 AM", close: "7:00 PM", note: "Busy" },
+    33→    { day: "Sunday", open: "10:00 AM", close: "5:00 PM", note: "Bridal only" },
+    34→  ],
+    35→  social: {
+    36→    instagram: "https://instagram.com",
+    37→    facebook: "https://facebook.com",
+    38→    youtube: "https://youtube.com",
+    39→    pinterest: "https://pinterest.com",
+    40→    tiktok: "https://tiktok.com",
+    41→  },
+    42→  stats: {
+    43→    years: 11,
+    44→    clients: "28,000+",
+    45→    stylists: 18,
+    46→    rating: 4.9,
+    47→    reviews: 2140,
+    48→    services: 120,
+    49→    brides: 640,
+    50→    awards: 8,
+    51→  },
+    52→  landmarks: [
+    53→    "2-minute walk from Civic Center BART station",
+    54→    "Corner of Hayes & Octavia, above the coffee roastery",
+    55→    "Validated parking at the Octavia Street garage (first 2 hours free)",
+    56→    "Bike racks available on Hayes Street",
+    57→  ],
+    58→  branches: [
+    59→    {
+    60→      name: "Hayes Valley Flagship",
+    61→      address: "248 Hayes Street, San Francisco, CA 94102",
+    62→      phone: "+1 (415) 555-0142",
+    63→      hours: "Mon–Sat 9 AM – 9 PM · Sun 10 AM – 5 PM",
+    64→      isFlagship: true,
+    65→    },
+    66→  ],
+    67→};
+    68→
+    69→/* ============================================================
+    70→   PRICE TIERS (stylist seniority)
+    71→   ============================================================ */
+    72→export type StylistTier = "Junior" | "Senior" | "Master" | "Director";
+    73→
+    74→export const stylistTiers: { tier: StylistTier; description: string }[] = [
+    75→  { tier: "Junior", description: "1–3 years experience. Excellent for maintenance & simple services." },
+    76→  { tier: "Senior", description: "4–7 years experience. Confident across most services." },
+    77→  { tier: "Master", description: "8–12 years experience. Specialists & complex work." },
+    78→  { tier: "Director", description: "13+ years. Our most seasoned artists & educators." },
+    79→];
+    80→
+    81→/* ============================================================
+    82→   SERVICE CATEGORIES
+    83→   ============================================================ */
+    84→export type ServiceCategory =
+    85→  | "Hair"
+    86→  | "Hair Coloring"
+    87→  | "Hair Treatments"
+    88→  | "Hair Extensions"
+    89→  | "Skin & Facial"
+    90→  | "Spa & Massage"
+    91→  | "Makeup"
+    92→  | "Bridal"
+    93→  | "Waxing & Threading"
+    94→  | "Nails"
+    95→  | "Kids Services"
+    96→  | "Special Packages";
+    97→
+    98→export const serviceCategories: { name: ServiceCategory; icon: string; blurb: string; description: string }[] = [
+    99→  { name: "Hair", icon: "scissors", blurb: "Cuts, styling & blow-dries", description: "Precision cuts, restyles, blow-dries and occasion styling tailored to your face, lifestyle and hair type." },
+   100→  { name: "Hair Coloring", icon: "palette", blurb: "Global, highlights & balayage", description: "Full-colour, highlights, balayage, colour correction and gloss — using premium, low-ammonia formulas." },
+   101→  { name: "Hair Treatments", icon: "sparkles", blurb: "Keratin, spa & repair", description: "Smoothing, deep-conditioning, scalp therapy and bond-building treatments for healthy, manageable hair." },
+   102→  { name: "Hair Extensions", icon: "waves", blurb: "Tape-in & clip-in volume", description: "Premium Remy extensions for instant length and volume, applied and blended by certified specialists." },
+   103→  { name: "Skin & Facial", icon: "flower", blurb: "Facials & advanced skincare", description: "Customised facials, advanced skin therapies and results-driven treatments for every skin type." },
+   104→  { name: "Spa & Massage", icon: "leaf", blurb: "Relaxing body therapies", description: "Aromatherapy, deep tissue, reflexology and couples therapies in our private spa suites." },
+   105→  { name: "Makeup", icon: "brush", blurb: "Party, HD & editorial", description: "HD and airbrush makeup for parties, events, photo shoots and special occasions." },
+   106→  { name: "Bridal", icon: "crown", blurb: "Complete bridal looks", description: "Trials, wedding-day artistry, on-location service and multi-function packages for the full celebration." },
+   107→  { name: "Waxing & Threading", icon: "thread", blurb: "Smooth, precise hair removal", description: "Hygienic waxing and threading with low-temp, sensitive-skin-friendly options." },
+   108→  { name: "Nails", icon: "hand", blurb: "Manicure, pedicure & nail art", description: "Manicures, pedicures, gel, extensions and bespoke nail art by certified nail artists." },
+   109→  { name: "Kids Services", icon: "baby", blurb: "Gentle cuts for little ones", description: "Patient, kid-friendly cuts and services for children aged 2–12 in a calming environment." },
+   110→  { name: "Special Packages", icon: "gift", blurb: "Curated combos & gift cards", description: "Thoughtfully bundled services at member pricing — perfect for gifting and self-care." },
+   111→];
+   112→
+   113→/* ============================================================
+   114→   ADD-ONS (shared)
+   115→   ============================================================ */
+   116→export interface AddOn {
+   117→  name: string;
+   118→  price: number;
+   119→  description: string;
+   120→}
+   121→
+   122→export const commonAddOns: AddOn[] = [
+   123→  { name: "Olaplex Bond Treatment", price: 25, description: "Prevents breakage during chemical services." },
+   124→  { name: "Scalp Massage (15 min)", price: 18, description: "Pressure-point scalp massage to boost circulation." },
+   125→  { name: "Blow-Dry Styling", price: 20, description: "Professional finish with hot tools." },
+   126→  { name: "Deep-Conditioning Mask", price: 22, description: "Intensive moisture mask processed under steam." },
+   127→  { name: "Aromatherapy Add-on", price: 15, description: "Essential-oil blend added to any service." },
+   128→];
+   129→
+   130→/* ============================================================
+   131→   SERVICES (detailed)
+   132→   ============================================================ */
+   133→export interface ServiceFaq { q: string; a: string; }
+   134→export interface PriceTier { tier: StylistTier; price: number; }
+   135→export interface ServiceStep { title: string; description: string; duration: string; }
+   136→
+   137→export interface Service {
+   138→  slug: string;
+   139→  name: string;
+   140→  category: ServiceCategory;
+   141→  shortDescription: string;
+   142→  overview: string;
+   143→  process: ServiceStep[];
+   144→  benefits: string[];
+   145→  suitableFor: string[];
+   146→  notSuitableFor?: string[];
+   147→  duration: string;
+   148→  longevity: string;
+   149→  startingPrice: number;
+   150→  priceTiers: PriceTier[];
+   151→  addOns?: AddOn[];
+   152→  products: { name: string; description: string }[];
+   153→  preparation: string[];
+   154→  aftercare: string[];
+   155→  results: string;
+   156→  faqs: ServiceFaq[];
+   157→  relatedSlugs: string[];
+   158→  recommendedStylistSlug: string;
+   159→  imageKey: SalonImageKey;
+   160→  galleryKeys: SalonImageKey[];
+   161→  popular?: boolean;
+   162→}
+   163→
+   164→export const services: Service[] = [
+   165→  {
+   166→    slug: "womens-haircut-styling",
+   167→    name: "Women's Haircut & Styling",
+   168→    category: "Hair",
+   169→    shortDescription: "Precision cut tailored to your face shape, finished with a wash and blow-dry.",
+   170→    overview:
+   171→      "A signature Lumière haircut begins with a complimentary hair and scalp analysis, followed by an in-depth consultation to understand your lifestyle, face shape, hair density and maintenance preference. Our stylists use a combination of dry-cutting and wet-cutting techniques with texturising to create a shape that grows out beautifully. Every cut is finished with a cleansing wash, a conditioning rinse, and a blow-dry styled to suit the occasion — be it sleek, voluminous or natural. Whether you're after a refresh, a restyle, or a dramatic transformation, your stylist will guide you through what works for your hair and how to recreate the look at home.",
+   172→    process: [
+   173→      { title: "Consultation & analysis", description: "Your stylist assesses your hair type, face shape, growth patterns and discusses your goals and lifestyle.", duration: "10 min" },
+   174→      { title: "Cut & shape", description: "Precision cutting using wet or dry techniques, tailored to your hair's natural movement.", duration: "25–35 min" },
+   175→      { title: "Wash & conditioning rinse", description: "A gentle cleanse with a sulphate-free shampoo and a conditioning rinse matched to your hair needs.", duration: "10 min" },
+   176→      { title: "Blow-dry & finish", description: "A professional blow-dry with hot tools to style your cut and show you at-home techniques.", duration: "15–20 min" },
+   177→    ],
+   178→    benefits: [
+   179→      "Customised to your face shape, hair texture and lifestyle",
+   180→      "Wash, conditioning rinse and blow-dry included",
+   181→      "Personalised at-home styling guidance",
+   182→      "A shape that grows out cleanly for 8–10 weeks",
+   183→      "Suitable for all hair types — straight, wavy, curly, coily",
+   184→    ],
+   185→    suitableFor: [
+   186→      "All hair lengths and textures",
+   187→      "Clients wanting a fresh new look",
+   188→      "Maintaining an existing style",
+   189→      "Growing out a previous cut",
+   190→    ],
+   191→    notSuitableFor: [
+   192→      "Clients with active scalp infections (we'll refer you to a dermatologist first)",
+   193→    ],
+   194→    duration: "60–75 min",
+   195→    longevity: "6–10 weeks between trims",
+   196→    startingPrice: 35,
+   197→    priceTiers: [
+   198→      { tier: "Junior", price: 35 },
+   199→      { tier: "Senior", price: 48 },
+   200→      { tier: "Master", price: 60 },
+   201→      { tier: "Director", price: 75 },
+   202→    ],
+   203→    addOns: commonAddOns,
+   204→    products: [
+   205→      { name: "L'Oréal Professionnel", description: "Sulphate-free cleansers and conditioners." },
+   206→      { name: "Kérastase", description: "Targeted care for scalp and lengths." },
+   207→      { name: "Oribe", description: "Luxury styling and finishing products." },
+   208→    ],
+   209→    preparation: [
+   210→      "Wash hair 24 hours prior if heavily oiled or styled",
+   211→      "Come with dry, unstyled hair for the most accurate consultation",
+   212→      "Bring 2–3 reference photos if you have a specific look in mind",
+   213→      "Avoid heavy products on the day of your appointment",
+   214→    ],
+   215→    aftercare: [
+   216→      "Use a sulphate-free shampoo to preserve the shape and shine",
+   217→      "Schedule a trim every 8–10 weeks to maintain the silhouette",
+   218→      "Apply heat protectant before any heat styling",
+   219→      "Sleep on a silk pillowcase to reduce friction and frizz",
+   220→      "Use a wide-tooth comb on wet hair to avoid breakage",
+   221→    ],
+   222→    results: "A flattering, wearable shape that grows out beautifully and is easy to style at home.",
+   223→    faqs: [
+   224→      { q: "Will the cut suit my face shape?", a: "Absolutely. Our consultation covers face shape, hair density and growth patterns so the cut flatters your features and fits your lifestyle. Your stylist will suggest variations if needed." },
+   225→      { q: "Is the blow-dry included?", a: "Yes, every haircut includes a wash, conditioning rinse and a finished blow-dry styled by your stylist." },
+   226→      { q: "Can I bring a reference photo?", a: "We encourage it. Reference photos help us understand the vibe you're after and fine-tune the cut to your hair type." },
+   227→      { q: "What if I don't like the result?", a: "Your happiness is guaranteed. If something isn't right within 7 days, we'll adjust it free of charge." },
+   228→    ],
+   229→    relatedSlugs: ["hair-spa-treatment", "global-hair-color", "keratin-smoothing"],
+   230→    recommendedStylistSlug: "ananya-rao",
+   231→    imageKey: "haircut",
+   232→    galleryKeys: ["galleryHaircut", "galleryBob"],
+   233→    popular: true,
+   234→  },
+   235→  {
+   236→    slug: "global-hair-color",
+   237→    name: "Global Hair Color",
+   238→    category: "Hair Coloring",
+   239→    shortDescription: "Full-head colour using ammonia-free, salon-grade formulas.",
+   240→    overview:
+   241→      "Our global hair colour service covers the entire head in a single, flattering shade using ammonia-free L'Oréal and Wella formulas that are gentle on the scalp and kind to hair fibre. Your colourist will assess your natural tone, skin undertone, grey coverage needs and lifestyle before mixing a custom shade. The application is followed by a colour-safe wash, a bond-building treatment to protect integrity, and a conditioning blow-dry finish. Whether you want to cover greys, refresh faded colour, or go a shade deeper, our colourists create natural-looking, even-toned results that grow out softly.",
+   242→    process: [
+   243→      { title: "Consultation & patch test", description: "We assess your hair, skin tone and goals, and perform a patch test for first-time clients.", duration: "10 min" },
+   244→      { title: "Custom shade mixing", description: "Your colourist hand-mixes a shade matched to your natural tone and coverage needs.", duration: "5 min" },
+   245→      { title: "Application", description: "Colour is applied root-to-tip with precision, section by section.", duration: "30–40 min" },
+   246→      { title: "Processing", description: "Colour processes under gentle heat while you relax.", duration: "30–35 min" },
+   247→      { title: "Rinse & bond treatment", description: "Colour-safe rinse followed by a bond-builder to protect hair integrity.", duration: "15 min" },
+   248→      { title: "Blow-dry finish", description: "A blow-dry to reveal the final result and add shine.", duration: "15 min" },
+   249→    ],
+   250→    benefits: [
+   251→      "100% grey coverage with even, natural tone",
+   252→      "Ammonia-free, low-odour formulas — gentle on scalp",
+   253→      "Custom shade matched to your skin undertone",
+   254→      "Adds shine and depth to flat, dull hair",
+   255→      "Bond-building treatment included to protect hair",
+   256→    ],
+   257→    suitableFor: [
+   258→      "First-time colour clients",
+   259→      "Grey coverage",
+   260→      "Refreshing a faded global colour",
+   261→      "Going a shade deeper or richer",
+   262→    ],
+   263→    notSuitableFor: [
+   264→      "Clients with henna in their hair (requires colour correction instead)",
+   265→      "Pregnant clients in the first trimester (we offer plant-based alternatives)",
+   266→    ],
+   267→    duration: "90–120 min",
+   268→    longevity: "4–6 weeks before regrowth shows",
+   269→    startingPrice: 65,
+   270→    priceTiers: [
+   271→      { tier: "Junior", price: 65 },
+   272→      { tier: "Senior", price: 80 },
+   273→      { tier: "Master", price: 95 },
+   274→      { tier: "Director", price: 115 },
+   275→    ],
+   276→    addOns: commonAddOns,
+   277→    products: [
+   278→      { name: "L'Oréal Majirel", description: "Permanent, ammonia-free colour with grey coverage." },
+   279→      { name: "Wella Koleston", description: "Rich, even tone with shine-boosting technology." },
+   280→      { name: "Olaplex No.3", description: "At-home bond builder to maintain colour health." },
+   281→    ],
+   282→    preparation: [
+   283→      "Do not wash hair for 48 hours before colour (natural oils protect the scalp)",
+   284→      "Avoid oiling for 3 days prior",
+   285→      "Patch test recommended for first-time clients (book 24 hrs ahead)",
+   286→      "Come with dry, product-free hair",
+   287→    ],
+   288→    aftercare: [
+   289→      "Wait 72 hours before your first wash to lock in colour",
+   290→      "Use a colour-protect shampoo and cool water",
+   291→      "Apply a weekly colour-deposit conditioner if recommended",
+   292→      "Reapply colour every 4–6 weeks to cover regrowth",
+   293→      "Use UV protection on hair in direct sun",
+   294→    ],
+   295→    results: "Even, vibrant colour with 100% grey coverage and a glossy finish that lasts 4–6 weeks.",
+   296→    faqs: [
+   297→      { q: "Will the colour damage my hair?", a: "Our ammonia-free formulas are designed to minimise damage, and every colour service includes a bond-building treatment to protect the hair fibre." },
+   298→      { q: "How long will the colour last?", a: "A global colour typically lasts 4–6 weeks before regrowth becomes visible. Using colour-safe products extends vibrancy." },
+   299→      { q: "Can you cover 100% greys?", a: "Yes. Our colourists are trained in full grey coverage and will select the right depth and tone for a natural finish." },
+   300→      { q: "Can I colour over henna?", a: "Colouring over henna can give unpredictable results. Book a consultation — we may recommend a colour-correction service." },
+   301→    ],
+   302→    relatedSlugs: ["balayage-highlights", "hair-spa-treatment", "womens-haircut-styling"],
+   303→    recommendedStylistSlug: "meera-nair",
+   304→    imageKey: "hairColor",
+   305→    galleryKeys: ["galleryColor", "hairColor"],
+   306→    popular: true,
+   307→  },
+   308→  {
+   309→    slug: "balayage-highlights",
+   310→    name: "Balayage & Highlights",
+   311→    category: "Hair Coloring",
+   312→    shortDescription: "Hand-painted, sun-kissed dimension that grows out seamlessly.",
+   313→    overview:
+   314→      "Balayage is a freehand painting technique that creates soft, sun-kissed dimension with no harsh regrowth line. Our colourists hand-paint each strand to flatter your face and movement, focusing brightness where the sun would naturally hit. Unlike traditional foil highlights that create uniform brightness from the root, balayage grows out gracefully — making it the lowest-maintenance way to add brightness and movement to your hair. The service includes toning to neutralise brass, a gloss for shine, and a finishing blow-dry. Ideal for first-time colour clients and those wanting a lived-in, effortless look.",
+   315→    process: [
+   316→      { title: "Consultation", description: "We discuss the look, tones and maintenance level you're after.", duration: "10 min" },
+   317→      { title: "Hand-painting", description: "Your colourist freehand-paints each strand, placing brightness around the face and ends.", duration: "60–90 min" },
+   318→      { title: "Processing", description: "Colour processes at room temperature or under gentle heat.", duration: "30–45 min" },
+   319→      { title: "Tone & gloss", description: "A toner neutralises brass; a gloss adds shine and seals the cuticle.", duration: "20 min" },
+   320→      { title: "Rinse & finish", description: "Colour-safe rinse, bond treatment and blow-dry.", duration: "20 min" },
+   321→    ],
+   322→    benefits: [
+   323→      "Soft, natural-looking dimension",
+   324→      "Low-maintenance — grows out without a harsh line",
+   325→      "Customised placement to flatter your face",
+   326→      "Adds brightness, depth and movement",
+   327→      "Less frequent touch-ups than traditional highlights",
+   328→    ],
+   329→    suitableFor: [
+   330→      "Low-maintenance colour lovers",
+   331→      "Adding dimension to flat, one-tone colour",
+   332→      "First-time highlight clients",
+   333→      "Growing out existing highlights",
+   334→    ],
+   335→    notSuitableFor: [
+   336→      "Clients wanting uniform brightness from the root (choose foil highlights)",
+   337→    ],
+   338→    duration: "150–180 min",
+   339→    longevity: "3–4 months between full repaints",
+   340→    startingPrice: 130,
+   341→    priceTiers: [
+   342→      { tier: "Junior", price: 130 },
+   343→      { tier: "Senior", price: 160 },
+   344→      { tier: "Master", price: 195 },
+   345→      { tier: "Director", price: 240 },
+   346→    ],
+   347→    addOns: commonAddOns,
+   348→    products: [
+   349→      { name: "L'Oréal Blondifier", description: "Lightener designed for hand-painting techniques." },
+   350→      { name: "Wella Blondor", description: "Controlled lift with bond protection." },
+   351→      { name: "Olaplex No.1 & No.2", description: "In-salon bond building during the service." },
+   352→    ],
+   353→    preparation: [
+   354→      "Come with unwashed hair (natural oils protect the scalp)",
+   355→      "Avoid heat styling for 24 hours prior",
+   356→      "Share inspiration photos during consultation",
+   357→      "Avoid henna or box dye for 6 months before balayage",
+   358→    ],
+   359→    aftercare: [
+   360→      "Use a purple shampoo weekly to neutralise brass",
+   361→      "Deep condition every 2 weeks with a moisture mask",
+   362→      "Book a gloss refresh every 6–8 weeks",
+   363→      "Avoid chlorinated pools for 2 weeks after",
+   364→      "Use heat protectant before styling",
+   365→    ],
+   366→    results: "Soft, sun-kissed dimension that grows out beautifully and lasts 3–4 months between repaints.",
+   367→    faqs: [
+   368→      { q: "What's the difference between balayage and highlights?", a: "Highlights use foils for uniform brightness from the root, while balayage is freehand-painted for a softer, sun-kissed grow-out with no harsh line." },
+   369→      { q: "Will it suit my skin tone?", a: "Yes — we tailor the tones to complement your undertone. Warm caramel and toffee flatter most complexions; we'll recommend the right tone for you." },
+   370→      { q: "How often do I need to touch up?", a: "Balayage is low-maintenance — a gloss refresh every 6–8 weeks keeps it fresh, with a full repaint every 3–4 months." },
+   371→    ],
+   372→    relatedSlugs: ["global-hair-color", "hair-spa-treatment", "hair-extensions"],
+   373→    recommendedStylistSlug: "meera-nair",
+   374→    imageKey: "galleryColor",
+   375→    galleryKeys: ["galleryColor", "hairColor"],
+   376→    popular: true,
+   377→  },
+   378→  {
+   379→    slug: "foil-highlights",
+   380→    name: "Foil Highlights",
+   381→    category: "Hair Coloring",
+   382→    shortDescription: "Classic foiled highlights for uniform brightness and contrast.",
+   383→    overview:
+   384→      "Foil highlights use the traditional foiling technique to lift sections of hair from the root, creating uniform brightness and contrast throughout. Ideal for clients wanting a more dramatic, dimensional look with visible brightness at the crown. Your colourist will customise the placement — full head, half head or T-zone — based on your desired result. Includes toning, gloss and a blow-dry finish.",
+   385→    process: [
+   386→      { title: "Consultation", description: "We assess your hair and choose placement and tone.", duration: "10 min" },
+   387→      { title: "Foiling", description: "Sections are weaved, lightened and wrapped in foils.", duration: "60–90 min" },
+   388→      { title: "Processing", description: "Lightener processes under gentle heat.", duration: "30–45 min" },
+   389→      { title: "Tone & gloss", description: "Toner for tone, gloss for shine.", duration: "20 min" },
+   390→      { title: "Rinse & finish", description: "Bond treatment and blow-dry.", duration: "20 min" },
+   391→    ],
+   392→    benefits: [
+   393→      "Uniform brightness from the root",
+   394→      "Dramatic, dimensional contrast",
+   395→      "Customisable placement (full/half/T-zone)",
+   396→      "Long-lasting brightness",
+   397→    ],
+   398→    suitableFor: ["Dramatic brightness", "Adding dimension to darker hair", "Maintaining existing highlights"],
+   399→    duration: "150–180 min",
+   400→    longevity: "6–8 weeks between touch-ups",
+   401→    startingPrice: 120,
+   402→    priceTiers: [
+   403→      { tier: "Junior", price: 120 },
+   404→      { tier: "Senior", price: 150 },
+   405→      { tier: "Master", price: 180 },
+   406→      { tier: "Director", price: 220 },
+   407→    ],
+   408→    addOns: commonAddOns,
+   409→    products: [
+   410→      { name: "Wella Blondor", description: "Controlled lift with anti-yellow technology." },
+   411→      { name: "Olaplex No.1 & No.2", description: "Bond protection during lightening." },
+   412→    ],
+   413→    preparation: ["Come with unwashed hair", "Avoid heat styling 24 hrs prior"],
+   414→    aftercare: ["Use purple shampoo weekly", "Deep condition every 2 weeks", "Touch up every 6–8 weeks"],
+   415→    results: "Bright, uniform highlights with dramatic dimension, refreshed every 6–8 weeks.",
+   416→    faqs: [
+   417→      { q: "Full head vs half head?", a: "Full head covers the entire head for maximum brightness; half head focuses on the top and sides for a subtler, more affordable result." },
+   418→    ],
+   419→    relatedSlugs: ["balayage-highlights", "global-hair-color"],
+   420→    recommendedStylistSlug: "meera-nair",
+   421→    imageKey: "hairColor",
+   422→    galleryKeys: ["galleryColor", "hairColor"],
+   423→  },
+   424→  {
+   425→    slug: "keratin-smoothing",
+   426→    name: "Keratin Smoothing Treatment",
+   427→    category: "Hair Treatments",
+   428→    shortDescription: "Frizz-control smoothing that lasts up to 5 months.",
+   429→    overview:
+   430→      "Our formaldehyde-free keratin treatment infuses the hair with keratin protein, sealing the cuticle for smooth, frizz-free, manageable hair. It reduces styling time by up to 60% and lasts 4–5 months with proper care. Unlike chemical straightening, keratin preserves your natural wave while eliminating frizz — giving you sleek, healthy-looking hair that's easy to manage. The service includes a clarifying wash, keratin application, steam processing, and a flat-iron finish. Perfect for humid climates and anyone tired of fighting frizz daily.",
+   431→    process: [
+   432→      { title: "Clarifying wash", description: "A deep-cleansing shampoo opens the cuticle to receive keratin.", duration: "10 min" },
+   433→      { title: "Keratin application", description: "Keratin is applied section by section, saturating each strand.", duration: "30–40 min" },
+   434→      { title: "Processing", description: "Keratin processes under steam for deep penetration.", duration: "20–30 min" },
+   435→      { title: "Flat-iron seal", description: "A flat-iron seals the keratin into the cuticle for a smooth finish.", duration: "30–40 min" },
+   436→    ],
+   437→    benefits: [
+   438→      "Reduces frizz by up to 90%",
+   439→      "Cuts blow-dry time in half",
+   440→      "Lasts 4–5 months with proper care",
+   441→      "Formaldehyde-free and safe",
+   442→      "Preserves natural wave while eliminating frizz",
+   443→    ],
+   444→    suitableFor: [
+   445→      "Frizzy, unruly hair",
+   446→      "Humidity-prone climates",
+   447→      "Clients wanting low-maintenance styling",
+   448→      "Curly hair wanting to relax the pattern",
+   449→    ],
+   450→    notSuitableFor: [
+   451→      "Pregnant clients (formaldehyde-free but we recommend consulting your doctor)",
+   452→      "Severely damaged hair (we'll recommend a bond treatment first)",
+   453→    ],
+   454→    duration: "150–180 min",
+   455→    longevity: "4–5 months",
+   456→    startingPrice: 160,
+   457→    priceTiers: [
+   458→      { tier: "Junior", price: 160 },
+   459→      { tier: "Senior", price: 190 },
+   460→      { tier: "Master", price: 220 },
+   461→      { tier: "Director", price: 260 },
+   462→    ],
+   463→    addOns: commonAddOns,
+   464→    products: [
+   465→      { name: "Brazilian Blowout", description: "Original, formaldehyde-free smoothing." },
+   466→      { name: "GK Hair", description: "Keratin with juvexin for lasting smoothness." },
+   467→      { name: "Schwarzkopf BC", description: "Aftercare for treated hair." },
+   468→    ],
+   469→    preparation: [
+   470→      "Wash hair with a clarifying shampoo before arrival",
+   471→      "Avoid colour 7 days before or after treatment",
+   472→      "Come with dry, product-free hair",
+   473→    ],
+   474→    aftercare: [
+   475→      "Wait 72 hours before washing or tying hair",
+   476→      "Use sulphate-free shampoo only",
+   477→      "Avoid chlorine and salt water for 2 weeks",
+   478→      "Sleep with hair loose for the first 3 nights",
+   479→      "Book a touch-up every 4–5 months",
+   480→    ],
+   481→    results: "Smooth, frizz-free hair that lasts 4–5 months and cuts styling time in half.",
+   482→    faqs: [
+   483→      { q: "Is keratin safe for coloured hair?", a: "Yes. We use formaldehyde-free keratin compatible with colour. We recommend colouring 7 days before or after the treatment." },
+   484→      { q: "Will it make my hair pin-straight?", a: "No — keratin smooths frizz and reduces curl by 50–70% while keeping natural body. For pin-straight hair, ask about our straightening service." },
+   485→      { q: "How long does it last?", a: "4–5 months with sulphate-free aftercare. Humidity and washing frequency affect longevity." },
+   486→    ],
+   487→    relatedSlugs: ["hair-spa-treatment", "global-hair-color", "womens-haircut-styling"],
+   488→    recommendedStylistSlug: "rohan-kapoor",
+   489→    imageKey: "hairTreatment",
+   490→    galleryKeys: ["galleryHaircut", "hairTreatment"],
+   491→    popular: true,
+   492→  },
+   493→  {
+   494→    slug: "hair-spa-treatment",
+   495→    name: "Hair Spa & Deep Conditioning",
+   496→    category: "Hair Treatments",
+   497→    shortDescription: "Scalp diagnosis, massage & nutrient-rich mask for healthy hair.",
+   498→    overview:
+   499→      "A relaxing 60-minute hair spa that begins with a scalp analysis, followed by a 20-minute pressure-point massage to boost circulation and relieve stress. A customised nutrient mask — chosen for your scalp type and hair concerns — is then applied and processed under steam, allowing the actives to penetrate deeply. The treatment finishes with a rinse and a light blow-dry. Recommended every 3–4 weeks to maintain scalp health, reduce hair fall, and restore shine and softness. Our premium spa uses Kérastase and L'Oréal Powermix actives mixed fresh for your hair.",
+   500→    process: [
+   501→      { title: "Scalp analysis", description: "We examine your scalp under magnification to identify concerns.", duration: "5 min" },
+   502→      { title: "Pressure-point massage", description: "A 20-minute scalp and neck massage boosts circulation.", duration: "20 min" },
+   503→      { title: "Custom mask application", description: "A nutrient mask mixed fresh for your hair is applied root-to-tip.", duration: "10 min" },
+   504→      { title: "Steam processing", description: "Steam opens the cuticle for deep penetration of actives.", duration: "15 min" },
+   505→      { title: "Rinse & blow-dry", description: "A gentle rinse and light blow-dry finish.", duration: "10 min" },
+   506→    ],
+   507→    benefits: [
+   508→      "Reduces hair fall and breakage",
+   509→      "Nourishes dry, damaged scalp",
+   510→      "Relieves stress with a pressure-point massage",
+   511→      "Restores shine and softness",
+   512→      "Customised to your scalp type and concerns",
+   513→    ],
+   514→    suitableFor: [
+   515→      "Dry or damaged hair",
+   516→      "Stress-related hair fall",
+   517→      "Post-colour repair",
+   518→      "Monthly maintenance",
+   519→    ],
+   520→    duration: "60 min",
+   521→    longevity: "3–4 weeks between sessions",
+   522→    startingPrice: 38,
+   523→    priceTiers: [
+   524→      { tier: "Junior", price: 38 },
+   525→      { tier: "Senior", price: 48 },
+   526→      { tier: "Master", price: 58 },
+   527→      { tier: "Director", price: 70 },
+   528→    ],
+   529→    addOns: commonAddOns,
+   530→    products: [
+   531→      { name: "Kérastase Specifique", description: "Scalp-specific treatments for every concern." },
+   532→      { name: "L'Oréal Powermix", description: "Actives mixed fresh for your hair." },
+   533→      { name: "Wella SP", description: "Professional hair therapy." },
+   534→    ],
+   535→    preparation: ["Come with dry, product-free hair", "Avoid oiling for 2 days prior"],
+   536→    aftercare: [
+   537→      "Don't wash for 24 hours",
+   538→      "Use a wide-tooth comb on wet hair",
+   539→      "Repeat every 3–4 weeks for best results",
+   540→    ],
+   541→    results: "A nourished scalp, reduced fall, and visibly softer, shinier hair after one session.",
+   542→    faqs: [
+   543→      { q: "How often should I do a hair spa?", a: "Every 3–4 weeks is ideal for maintenance. For damaged or coloured hair, fortnightly sessions give faster recovery." },
+   544→      { q: "Will it reduce my hair fall?", a: "Regular hair spas improve scalp health and circulation, which reduces stress-related fall. For clinical fall, we recommend a tricho consultation." },
+   545→    ],
+   546→    relatedSlugs: ["keratin-smoothing", "global-hair-color", "womens-haircut-styling"],
+   547→    recommendedStylistSlug: "ananya-rao",
+   548→    imageKey: "hairTreatment",
+   549→    galleryKeys: ["galleryHaircut", "hairTreatment"],
+   550→    popular: true,
+   551→  },
+   552→  {
+   553→    slug: "hair-extensions",
+   554→    name: "Hair Extensions",
+   555→    category: "Hair Extensions",
+   556→    shortDescription: "Premium tape-in extensions for instant length and volume.",
+   557→    overview:
+   558→      "Add instant length, volume or both with our 100% Remy human-hair tape-in extensions. We colour-match to your natural shade, apply the wefts gently, and blend with a complimentary cut. Reusable for up to 9 months with proper care, and removable without damage. Our extensions are heat-styleable, can be coloured, and look completely natural. Includes a consultation, application, cut, and style — plus a take-home care kit.",
+   559→    process: [
+   560→      { title: "Consultation & colour match", description: "We match extensions to your hair colour and discuss your goals.", duration: "15 min" },
+   561→      { title: "Application", description: "Tape-in wefts are applied section by section, close to the root.", duration: "60–90 min" },
+   562→      { title: "Cut & blend", description: "A complimentary cut blends extensions with your natural hair.", duration: "20 min" },
+   563→      { title: "Style & care briefing", description: "A finishing style and a take-home care kit with instructions.", duration: "15 min" },
+   564→    ],
+   565→    benefits: [
+   566→      "Instant length & volume",
+   567→      "100% Remy human hair — heat-styleable",
+   568→      "Reusable up to 9 months",
+   569→      "Damage-free application & removal",
+   570→      "Colour-match for a seamless blend",
+   571→    ],
+   572→    suitableFor: [
+   573→      "Fine or thinning hair",
+   574→      "Special-occasion length",
+   575→      "Growing out a short cut",
+   576→      "Adding thickness to fine hair",
+   577→    ],
+   578→    duration: "120–150 min",
+   579→    longevity: "6–8 weeks between adjustments; 9 months total reuse",
+   580→    startingPrice: 220,
+   581→    priceTiers: [
+   582→      { tier: "Junior", price: 220 },
+   583→      { tier: "Senior", price: 260 },
+   584→      { tier: "Master", price: 300 },
+   585→      { tier: "Director", price: 350 },
+   586→    ],
+   587→    addOns: [],
+   588→    products: [
+   589→      { name: "Donna Bella", description: "Premium Remy hair, ethically sourced." },
+   590→      { name: "Hotheads", description: "Tape-in system designed for comfort." },
+   591→      { name: "Babe Hair", description: "Affordable, high-quality Remy." },
+   592→    ],
+   593→    preparation: [
+   594→      "Wash with clarifying shampoo, no conditioner",
+   595→      "Hair must be dry and product-free",
+   596→      "Avoid oiling for 3 days prior",
+   597→    ],
+   598→    aftercare: [
+   599→      "Don't wash for 48 hours",
+   600→      "Brush gently 2× daily with a loop brush",
+   601→      "Sleep with hair in a loose plait",
+   602→      "Use sulphate-free, extension-safe products",
+   603→      "Book maintenance every 6–8 weeks",
+   604→    ],
+   605→    results: "Instant length and volume that looks natural and lasts up to 9 months with care.",
+   606→    faqs: [
+   607→      { q: "Will extensions damage my hair?", a: "When applied and removed by trained professionals, tape-in extensions do not damage natural hair. We also advise maintenance every 6–8 weeks." },
+   608→      { q: "Can I style them like normal hair?", a: "Yes. Our Remy extensions can be curled, straightened and coloured. Always use heat protectant." },
+   609→      { q: "How many packs do I need?", a: "It depends on your hair density and goals. A half head needs 1–2 packs; a full head 3–4. We'll advise at consultation." },
+   610→    ],
+   611→    relatedSlugs: ["balayage-highlights", "womens-haircut-styling", "hair-spa-treatment"],
+   612→    recommendedStylistSlug: "meera-nair",
+   613→    imageKey: "galleryHaircut",
+   614→    galleryKeys: ["galleryHaircut", "galleryColor"],
+   615→  },
+   616→  {
+   617→    slug: "signature-facial",
+   618→    name: "Lumière Signature Facial",
+   619→    category: "Skin & Facial",
+   620→    shortDescription: "Customised facial with cleanse, exfoliation, massage & mask.",
+   621→    overview:
+   622→      "Our most-loved facial begins with a detailed skin analysis to identify your concerns — dehydration, pigmentation, sensitivity, ageing or congestion. Your therapist then customises a 75-minute journey: a double-cleanse, exfoliation, steam, gentle extractions, a relaxing facial massage, a treatment mask, and SPF finish. Skin looks instantly brighter and feels deeply nourished. Recommended monthly to maintain a healthy, glowing complexion. Suitable for all skin types including sensitive.",
+   623→    process: [
+   624→      { title: "Skin analysis", description: "We analyse your skin under magnification to personalise every step.", duration: "5 min" },
+   625→      { title: "Double-cleanse & exfoliate", description: "A gentle double-cleanse followed by exfoliation suited to your skin.", duration: "10 min" },
+   626→      { title: "Steam & extractions", description: "Warm steam softens pores; gentle extractions clear congestion.", duration: "15 min" },
+   627→      { title: "Facial massage", description: "A relaxing massage boosts circulation and lymphatic drainage.", duration: "15 min" },
+   628→      { title: "Treatment mask", description: "A mask chosen for your skin concern is applied and processed.", duration: "15 min" },
+   629→      { title: "Serum, eye & SPF", description: "Targeted serums, eye cream and SPF finish.", duration: "15 min" },
+   630→    ],
+   631→    benefits: [
+   632→      "Deeply cleansed, glowing skin",
+   633→      "Improves circulation & lymphatic drainage",
+   634→      "Customised to your skin type",
+   635→      "Visible glow after one session",
+   636→      "Relaxing, stress-relieving experience",
+   637→    ],
+   638→    suitableFor: [
+   639→      "All skin types, including sensitive",
+   640→      "Pre-event glow",
+   641→      "Monthly skin maintenance",
+   642→      "First-time facial clients",
+   643→    ],
+   644→    duration: "75 min",
+   645→    longevity: "4–6 weeks between sessions",
+   646→    startingPrice: 55,
+   647→    priceTiers: [
+   648→      { tier: "Junior", price: 55 },
+   649→      { tier: "Senior", price: 70 },
+   650→      { tier: "Master", price: 85 },
+   651→      { tier: "Director", price: 100 },
+   652→    ],
+   653→    addOns: [
+   654→      { name: "LED light therapy", price: 25, description: "Boosts collagen and reduces redness." },
+   655→      { name: "Microcurrent lift", price: 35, description: "Tones and lifts facial muscles." },
+   656→      { name: "Gua sha massage", price: 20, description: "Sculpting massage with a jade stone." },
+   657→    ],
+   658→    products: [
+   659→      { name: "Dermalogica", description: "Professional-grade, skin-therapist-led formulas." },
+   660→      { name: "O3+", description: "Indian-made, results-driven skincare." },
+   661→      { name: "Image Skincare", description: "Clinical actives for visible results." },
+   662→    ],
+   663→    preparation: [
+   664→      "Avoid retinol 3 days prior",
+   665→      "Come without makeup if possible",
+   666→      "Avoid sun exposure 24 hours before",
+   667→    ],
+   668→    aftercare: [
+   669→      "Avoid sun exposure for 24 hours",
+   670→      "Don't use active ingredients for 48 hours",
+   671→      "Hydrate well and use SPF daily",
+   672→      "Avoid heavy makeup for 12 hours",
+   673→    ],
+   674→    results: "Instantly brighter, deeply cleansed skin with a visible glow that lasts for days.",
+   675→    faqs: [
+   676→      { q: "How often should I get a facial?", a: "Every 4–6 weeks aligns with the skin's natural renewal cycle for sustained glow and clarity." },
+   677→      { q: "Will it suit sensitive skin?", a: "Yes. We use gentle, fragrance-free products and adapt pressure and exfoliation for reactive skin." },
+   678→      { q: "Is there downtime?", a: "None — you'll leave with a glow and can head straight to an event. Mild redness from extractions fades within hours." },
+   679→    ],
+   680→    relatedSlugs: ["hydra-glow-facial", "de-tan-facial", "spa-relaxation"],
+   681→    recommendedStylistSlug: "priya-shetty",
+   682→    imageKey: "facial",
+   683→    galleryKeys: ["facial", "blogSkin"],
+   684→    popular: true,
+   685→  },
+   686→  {
+   687→    slug: "hydra-glow-facial",
+   688→    name: "Hydra-Glow Facial",
+   689→    category: "Skin & Facial",
+   690→    shortDescription: "Hydrating infusion with hyaluronic acid for plump, dewy skin.",
+   691→    overview:
+   692→      "A deeply hydrating facial that layers hyaluronic acid, vitamin B5 and antioxidants to plump fine lines and restore dewy radiance. Includes a hydrating massage, sheet mask and LED light therapy. Perfect before weddings, parties or whenever skin looks dull and depleted. Skin looks instantly plumper and more luminous, with no downtime.",
+   693→    process: [
+   694→      { title: "Cleanse & exfoliate", description: "Gentle cleanse and lactic-acid exfoliation.", duration: "10 min" },
+   695→      { title: "Hyaluronic infusion", description: "Layered hyaluronic acid and vitamin B5 serum.", duration: "10 min" },
+   696→      { title: "Hydrating massage", description: "A facial massage with a hydrating oil.", duration: "15 min" },
+   697→      { title: "Sheet mask & LED", description: "A sheet mask processed under LED light therapy.", duration: "20 min" },
+   698→      { title: "Seal & SPF", description: "Moisturiser, eye cream and SPF.", duration: "10 min" },
+   699→    ],
+   700→    benefits: [
+   701→      "Intense, lasting hydration",
+   702→      "Plumps fine lines",
+   703→      "Dewy, lit-from-within glow",
+   704→      "LED therapy boosts collagen",
+   705→      "No downtime — event-ready",
+   706→    ],
+   707→    suitableFor: ["Dehydrated skin", "Dull, tired complexion", "Pre-event prep", "Mature skin"],
+   708→    duration: "75 min",
+   709→    longevity: "3–4 weeks",
+   710→    startingPrice: 75,
+   711→    priceTiers: [
+   712→      { tier: "Junior", price: 75 },
+   713→      { tier: "Senior", price: 90 },
+   714→      { tier: "Master", price: 110 },
+   715→      { tier: "Director", price: 130 },
+   716→    ],
+   717→    addOns: [
+   718→      { name: "LED light therapy", price: 25, description: "Included in this facial." },
+   719→      { name: "Neck & décolleté", price: 20, description: "Extend the treatment to neck and chest." },
+   720→    ],
+   721→    products: [
+   722→      { name: "Dermalogica", description: "Hydrating formulas with hyaluronic acid." },
+   723→      { name: "O3+", description: "Brightening and hydrating actives." },
+   724→    ],
+   725→    preparation: ["Avoid exfoliation 3 days prior", "Hydrate well before arrival"],
+   726→    aftercare: ["Use hydrating serum daily", "Apply SPF every morning", "Avoid actives for 48 hours"],
+   727→    results: "Plump, dewy, luminous skin with reduced fine lines — event-ready immediately.",
+   728→    faqs: [
+   729→      { q: "Is there downtime?", a: "None at all — you'll leave with an immediate glow and can head straight to an event." },
+   730→      { q: "Can I get this before my wedding?", a: "Yes — it's our most-requested pre-bridal facial. Book 2–3 days before the event for best results." },
+   731→    ],
+   732→    relatedSlugs: ["signature-facial", "de-tan-facial", "bridal-makeup"],
+   733→    recommendedStylistSlug: "priya-shetty",
+   734→    imageKey: "facial",
+   735→    galleryKeys: ["facial", "blogSkin"],
+   736→  },
+   737→  {
+   738→    slug: "de-tan-facial",
+   739→    name: "De-Tan & Brightening Facial",
+   740→    category: "Skin & Facial",
+   741→    shortDescription: "Removes tan and evens tone for brighter skin.",
+   742→    overview:
+   743→      "Formulated for sun-exposed and pigmented skin, this facial uses natural de-tan actives, fruit enzymes and a brightening mask to lift tan, fade dark spots and even skin tone. Includes a cooling massage and SPF finish. Ideal post-summer or before a fresh makeup look. Repeat fortnightly for tan-prone skin for cumulative brightening.",
+   744→    process: [
+   745→      { title: "Cleanse & exfoliate", description: "Fruit-enzyme exfoliation lifts dead, tanned cells.", duration: "10 min" },
+   746→      { title: "De-tan mask", description: "A brightening mask with natural de-tan actives.", duration: "15 min" },
+   747→      { title: "Cooling massage", description: "A cooling gel massage soothes and calms.", duration: "15 min" },
+   748→      { title: "Brightening serum & SPF", description: "Vitamin C serum and SPF finish.", duration: "10 min" },
+   749→    ],
+   750→    benefits: [
+   751→      "Visibly reduces tan",
+   752→      "Fades dark spots over time",
+   753→      "Evens skin tone",
+   754→      "Cooling, soothing finish",
+   755→    ],
+   756→    suitableFor: ["Tanned skin", "Pigmentation", "Outdoor enthusiasts", "Dull, uneven skin"],
+   757→    duration: "60 min",
+   758→    longevity: "2–3 weeks",
+   759→    startingPrice: 45,
+   760→    priceTiers: [
+   761→      { tier: "Junior", price: 45 },
+   762→      { tier: "Senior", price: 58 },
+   763→      { tier: "Master", price: 72 },
+   764→      { tier: "Director", price: 85 },
+   765→    ],
+   766→    addOns: [],
+   767→    products: [
+   768→      { name: "O3+", description: "De-tan and brightening actives." },
+   769→      { name: "Image Skincare", description: "Vitamin C brightening." },
+   770→    ],
+   771→    preparation: ["Avoid sun exposure 24 hours prior"],
+   772→    aftercare: ["Apply SPF 50 daily", "Repeat every 2 weeks for tan-prone skin", "Use vitamin C serum at home"],
+   773→    results: "Visibly lighter tan and a brighter, more even skin tone after one session.",
+   774→    faqs: [
+   775→      { q: "How many sessions to remove tan?", a: "Most clients see visible lightening after one session. For deep tan, 3–4 sessions fortnightly give best results." },
+   776→    ],
+   777→    relatedSlugs: ["signature-facial", "hydra-glow-facial"],
+   778→    recommendedStylistSlug: "priya-shetty",
+   779→    imageKey: "facial",
+   780→    galleryKeys: ["facial", "blogSkin"],
+   781→  },
+   782→  {
+   783→    slug: "spa-relaxation",
+   784→    name: "Aromatherapy Relaxation Spa",
+   785→    category: "Spa & Massage",
+   786→    shortDescription: "Full-body aromatherapy massage with essential oils.",
+   787→    overview:
+   788→      "Unwind with a 60-minute full-body aromatherapy massage using a custom blend of essential oils chosen for your mood — calming lavender, uplifting citrus or grounding sandalwood. Long, flowing strokes release tension, improve circulation and leave you deeply relaxed. Includes a warm foot soak to begin and a herbal tea to finish. Perfect for stress relief, better sleep and total-body reset.",
+   789→    process: [
+   790→      { title: "Foot soak & consult", description: "A warm herbal foot soak and a mood consult to choose your oil blend.", duration: "10 min" },
+   791→      { title: "Aromatherapy massage", description: "A full-body massage with your custom essential-oil blend.", duration: "45 min" },
+   792→      { title: "Rest & tea", description: "Time to rest and a cup of herbal tea to ground.", duration: "5 min" },
+   793→    ],
+   794→    benefits: [
+   795→      "Relieves stress & muscle tension",
+   796→      "Improves sleep quality",
+   797→      "Boosts circulation",
+   798→      "Deeply relaxing, mood-lifting",
+   799→      "Customisable oil blend for your mood",
+   800→    ],
+   801→    suitableFor: ["Stress relief", "Tired muscles", "Self-care days", "Sleep issues"],
+   802→    duration: "60 min",
+   803→    longevity: "Weekly to monthly for maintenance",
+   804→    startingPrice: 65,
+   805→    priceTiers: [
+   806→      { tier: "Junior", price: 65 },
+   807→      { tier: "Senior", price: 80 },
+   808→      { tier: "Master", price: 95 },
+   809→      { tier: "Director", price: 115 },
+   810→    ],
+   811→    addOns: [
+   812→      { name: "Hot stone", price: 25, description: "Warm stones melt deeper tension." },
+   813→      { name: "Extended 90 min", price: 30, description: "Add 30 minutes for full relaxation." },
+   814→    ],
+   815→    products: [
+   816→      { name: "Forest Essentials", description: "Ayurvedic essential-oil blends." },
+   817→      { name: "Kama Ayurveda", description: "Cold-pressed botanical oils." },
+   818→    ],
+   819→    preparation: ["Avoid heavy meals 1 hour prior", "Hydrate well", "Arrive 10 minutes early"],
+   820→    aftercare: ["Rest for 30 minutes", "Drink plenty of water", "Avoid caffeine for 2 hours", "Take a warm bath before bed"],
+   821→    results: "Deep relaxation, reduced muscle tension and improved sleep — a full-body reset.",
+   822→    faqs: [
+   823→      { q: "Is the pressure customisable?", a: "Yes — choose light, medium or firm pressure. Communicate any discomfort and your therapist will adjust." },
+   824→      { q: "Can I choose my oil blend?", a: "Yes — we'll consult with you at the start and blend oils for your mood: calming, uplifting or grounding." },
+   825→    ],
+   826→    relatedSlugs: ["signature-facial", "spa-foot-reflexology", "spa-deep-tissue"],
+   827→    recommendedStylistSlug: "priya-shetty",
+   828→    imageKey: "spa",
+   829→    galleryKeys: ["spa", "ambiance"],
+   830→    popular: true,
+   831→  },
+   832→  {
+   833→    slug: "spa-deep-tissue",
+   834→    name: "Deep Tissue Massage",
+   835→    category: "Spa & Massage",
+   836→    shortDescription: "Targeted pressure for chronic tension and tight muscles.",
+   837→    overview:
+   838→      "A therapeutic deep-tissue massage that uses slow, firm pressure to release chronic tension in the back, shoulders and neck. Ideal for desk workers, athletes and anyone carrying stress in their muscles. Your therapist will work with you to find the right depth and focus areas. Includes a hot towel finish.",
+   839→    process: [
+   840→      { title: "Consultation", description: "We discuss your tension areas and pressure preference.", duration: "5 min" },
+   841→      { title: "Deep-tissue massage", description: "Slow, firm strokes release deep tension.", duration: "45 min" },
+   842→      { title: "Hot towel finish", description: "Warm towels soothe the worked areas.", duration: "10 min" },
+   843→    ],
+   844→    benefits: [
+   845→      "Releases chronic muscle tension",
+   846→      "Improves mobility and posture",
+   847→      "Reduces stress headaches",
+   848→      "Speeds up muscle recovery",
+   849→    ],
+   850→    suitableFor: ["Desk workers", "Athletes", "Chronic back/shoulder tension", "Stress headaches"],
+   851→    duration: "60 min",
+   852→    longevity: "2–4 weeks",
+   853→    startingPrice: 75,
+   854→    priceTiers: [
+   855→      { tier: "Junior", price: 75 },
+   856→      { tier: "Senior", price: 90 },
+   857→      { tier: "Master", price: 110 },
+   858→      { tier: "Director", price: 130 },
+   859→    ],
+   860→    addOns: [],
+   861→    products: [{ name: "Kama Ayurveda", description: "Warming botanical oils." }],
+   862→    preparation: ["Hydrate well before", "Avoid heavy meals"],
+   863→    aftercare: ["Drink water", "Warm bath with Epsom salts", "Rest"],
+   864→    results: "Released tension, improved mobility and lasting relief from chronic tightness.",
+   865→    faqs: [
+   866→      { q: "Will it hurt?", a: "Deep tissue uses firm pressure but should never be painful. Communicate with your therapist — 'good pain' is fine, sharp pain is not." },
+   867→    ],
+   868→    relatedSlugs: ["spa-relaxation", "spa-foot-reflexology"],
+   869→    recommendedStylistSlug: "priya-shetty",
+   870→    imageKey: "spa",
+   871→    galleryKeys: ["spa", "ambiance"],
+   872→  },
+   873→  {
+   874→    slug: "spa-foot-reflexology",
+   875→    name: "Foot Reflexology",
+   876→    category: "Spa & Massage",
+   877→    shortDescription: "Pressure-point foot massage for total-body relaxation.",
+   878→    overview:
+   879→      "A 45-minute reflexology session focusing on pressure points in the feet that correspond to organs and systems across the body. Begins with a warm herbal foot soak and scrub, followed by targeted pressure work. Eases fatigue, improves circulation and leaves you feeling grounded and relaxed.",
+   880→    process: [
+   881→      { title: "Foot soak & scrub", description: "A warm herbal soak and exfoliating scrub.", duration: "10 min" },
+   882→      { title: "Reflexology", description: "Targeted pressure on reflex points.", duration: "30 min" },
+   883→      { title: "Massage finish", description: "A lower-leg massage to finish.", duration: "5 min" },
+   884→    ],
+   885→    benefits: ["Relieves foot & leg fatigue", "Improves circulation", "Promotes deep sleep", "Grounds and relaxes"],
+   886→    suitableFor: ["Standing professionals", "Travel fatigue", "Relaxation", "Plantar fasciitis relief"],
+   887→    duration: "45 min",
+   888→    longevity: "2–4 weeks",
+   889→    startingPrice: 35,
+   890→    priceTiers: [
+   891→      { tier: "Junior", price: 35 },
+   892→      { tier: "Senior", price: 45 },
+   893→      { tier: "Master", price: 55 },
+   894→      { tier: "Director", price: 65 },
+   895→    ],
+   896→    addOns: [],
+   897→    products: [{ name: "Forest Essentials", description: "Herbal foot soak and oils." }],
+   898→    preparation: ["Remove nail polish if pedicure not booked"],
+   899→    aftercare: ["Hydrate well", "Avoid strenuous activity for 2 hours"],
+   900→    results: "Relieved fatigue, improved circulation and a deep sense of relaxation.",
+   901→    faqs: [
+   902→      { q: "Will it tickle?", a: "Our therapists use firm, controlled pressure — most clients find it deeply relaxing, not ticklish." },
+   903→    ],
+   904→    relatedSlugs: ["spa-relaxation", "manicure-pedicure"],
+   905→    recommendedStylistSlug: "priya-shetty",
+   906→    imageKey: "spa",
+   907→    galleryKeys: ["spa", "ambiance"],
+   908→  },
+   909→  {
+   910→    slug: "party-makeup-hd",
+   911→    name: "HD Party Makeup",
+   912→    category: "Makeup",
+   913→    shortDescription: "Camera-ready makeup for parties, receptions & events.",
+   914→    overview:
+   915→      "Flawless, long-wearing HD makeup that looks natural in person and on camera. Includes skin prep, primer, full-coverage foundation, contour, eye makeup, false lashes and lip colour. We use HD and airbrush formulas that photograph beautifully and last up to 12 hours. Perfect for parties, receptions, engagements and photo shoots.",
+   916→    process: [
+   917→      { title: "Skin prep", description: "Cleanse, moisturise and prime for a flawless base.", duration: "10 min" },
+   918→      { title: "Base & contour", description: "HD foundation, concealer and contour.", duration: "15 min" },
+   919→      { title: "Eye makeup", description: "Custom eye look with lashes.", duration: "20 min" },
+   920→      { title: "Lips & finish", description: "Lip colour and setting spray.", duration: "10 min" },
+   921→    ],
+   922→    benefits: [
+   923→      "Camera-ready, flawless finish",
+   924→      "Lasts up to 12 hours",
+   925→      "Customised to your outfit & occasion",
+   926→      "Includes false lashes",
+   927→      "HD and airbrush options",
+   928→    ],
+   929→    suitableFor: ["Parties & receptions", "Engagement functions", "Photo shoots", "Galas"],
+   930→    duration: "60 min",
+   931→    longevity: "12 hours",
+   932→    startingPrice: 95,
+   933→    priceTiers: [
+   934→      { tier: "Junior", price: 95 },
+   935→      { tier: "Senior", price: 120 },
+   936→      { tier: "Master", price: 150 },
+   937→      { tier: "Director", price: 180 },
+   938→    ],
+   939→    addOns: [
+   940→      { name: "Airbrush upgrade", price: 30, description: "Lightweight, long-wearing airbrush finish." },
+   941→      { name: "Hair styling", price: 45, description: "Add a blow-dry or updo." },
+   942→    ],
+   943→    products: [
+   944→      { name: "MAC", description: "Pro-quality HD foundation and colour." },
+   945→      { name: "Bobbi Brown", description: "Natural-finish, skin-loving formulas." },
+   946→      { name: "NARS", description: "Long-wearing, camera-ready colour." },
+   947→    ],
+   948→    preparation: ["Come with clean, moisturised skin", "Wear a button-down top", "Bring outfit reference"],
+   949→    aftercare: ["Blot, don't wipe, to refresh", "Remove with a cleansing oil", "Moisturise well post-removal"],
+   950→    results: "Flawless, 12-hour wear makeup that photographs beautifully.",
+   951→    faqs: [
+   952→      { q: "Will it look cakey in photos?", a: "No. HD and airbrush formulas are designed to diffuse light, giving a smooth, natural finish in flash photography." },
+   953→      { q: "Do you provide lashes?", a: "Yes, false lashes are included. We have natural and dramatic options." },
+   954→    ],
+   955→    relatedSlugs: ["bridal-makeup", "engagement-makeup", "signature-facial"],
+   956→    recommendedStylistSlug: "kavya-reddy",
+   957→    imageKey: "makeup",
+   958→    galleryKeys: ["galleryMakeup", "makeup"],
+   959→    popular: true,
+   960→  },
+   961→  {
+   962→    slug: "bridal-makeup",
+   963→    name: "Bridal Makeup & Trial",
+   964→    category: "Bridal",
+   965→    shortDescription: "Complete bridal look with trial, HD makeup & on-location service.",
+   966→    overview:
+   967→      "Your wedding-day look, crafted to last tears, hugs and 14 hours of celebration. Includes a pre-wedding trial where we finalise your look, skin prep on the day, HD or airbrush makeup, false lashes, hair styling or draping, and on-call touch-ups. We travel to your venue across the Bay Area. Our lead artist Kavya has styled over 640 brides and counting.",
+   968→    process: [
+   969→      { title: "Consultation", description: "We discuss your wedding timeline, outfits and vision.", duration: "30 min" },
+   970→      { title: "Trial session", description: "A full trial 4–6 weeks before to finalise your look.", duration: "90 min" },
+   971→      { title: "Skin prep (day of)", description: "On the day, we prep your skin for long-wear makeup.", duration: "15 min" },
+   972→      { title: "Makeup & hair", description: "HD or airbrush makeup, lashes and hair styling.", duration: "120 min" },
+   973→      { title: "Touch-ups", description: "On-call touch-ups available for the first 2 hours.", duration: "as needed" },
+   974→    ],
+   975→    benefits: [
+   976→      "Pre-wedding trial to lock your look",
+   977→      "14+ hour wear with no touch-ups",
+   978→      "On-location across the Bay Area",
+   979→      "Hairstyling & draping included",
+   980→      "HD or airbrush formulas",
+   981→      "Lead artist with 640+ brides",
+   982→    ],
+   983→    suitableFor: ["Brides-to-be", "Reception looks", "Milestone celebrations", "Vow renewals"],
+   984→    duration: "Trial 90 min · Wedding day 2–3 hrs",
+   985→    longevity: "14+ hours",
+   986→    startingPrice: 480,
+   987→    priceTiers: [
+   988→      { tier: "Junior", price: 480 },
+   989→      { tier: "Senior", price: 600 },
+   990→      { tier: "Master", price: 750 },
+   991→      { tier: "Director", price: 950 },
+   992→    ],
+   993→    addOns: [
+   994→      { name: "Additional function", price: 220, description: "Engagement, mehendi or reception looks." },
+   995→      { name: "Bridal party", price: 95, description: "Per bridesmaid makeup." },
+   996→      { name: "Mother of bride", price: 130, description: "Makeup for mother of the bride/groom." },
+   997→    ],
+   998→    products: [
+   999→      { name: "MAC", description: "Long-wear HD foundation." },
+  1000→      { name: "Bobbi Brown", description: "Natural-finish, skin-loving." },
+  1001→      { name: "Charlotte Tilbury", description: "Luxury bridal formulas." },
+  1002→      { name: "Huda Beauty", description: "Pigmented, long-wearing colour." },
+  1003→    ],
+  1004→    preparation: [
+  1005→      "Book trial 4–6 weeks before wedding",
+  1006→      "Bring reference looks & outfit swatches",
+  1007→      "Schedule facials weekly for a month prior",
+  1008→      "Avoid new skincare 2 weeks before",
+  1009→    ],
+  1010→    aftercare: [
+  1011→      "Blot, don't wipe, to refresh",
+  1012→      "Use a setting spray for longevity",
+  1013→      "Remove gently with cleansing oil at end of day",
+  1014→    ],
+  1015→    results: "A flawless, 14+ hour bridal look that survives tears, hugs and dancing — and photographs beautifully.",
+  1016→    faqs: [
+  1017→      { q: "Do you travel to my venue?", a: "Yes. We cover all of the Bay Area. Outstation travel is available on request — please mention this when booking." },
+  1018→      { q: "How early should I book?", a: "Peak season (May–October) books 4–6 months ahead. We recommend securing your date as soon as it's fixed." },
+  1019→      { q: "Is the trial included?", a: "The trial is a separate session booked 4–6 weeks before. It's charged separately and can be credited toward your package." },
+  1020→      { q: "Do you do airbrush?", a: "Yes — airbrush is available as an upgrade. It's lighter and longer-wearing than traditional HD makeup." },
+  1021→    ],
+  1022→    relatedSlugs: ["engagement-makeup", "party-makeup-hd", "hydra-glow-facial"],
+  1023→    recommendedStylistSlug: "kavya-reddy",
+  1024→    imageKey: "bridal",
+  1025→    galleryKeys: ["bridal", "galleryBridal", "bridal2"],
+  1026→    popular: true,
+  1027→  },
+  1028→  {
+  1029→    slug: "engagement-makeup",
+  1030→    name: "Engagement & Reception Makeup",
+  1031→    category: "Bridal",
+  1032→    shortDescription: "Soft, romantic makeup perfect for engagement ceremonies.",
+  1033→    overview:
+  1034→      "A softer, romantic look designed for engagement, mehendi and reception functions. Features dewy skin, soft smokey eyes and a fresh lip — beautiful in person and in photographs. Includes skin prep, HD makeup, lashes and light hairstyling. Each function's look is tailored so your photos have variety while staying cohesive.",
+  1035→    process: [
+  1036→      { title: "Skin prep", description: "Cleanse, moisturise and prime.", duration: "10 min" },
+  1037→      { title: "Base & eyes", description: "Dewy base with soft smokey eyes.", duration: "30 min" },
+  1038→      { title: "Lashes & lips", description: "Natural lashes and a fresh lip.", duration: "10 min" },
+  1039→      { title: "Hair styling", description: "Light hairstyling to complete the look.", duration: "20 min" },
+  1040→    ],
+  1041→    benefits: ["Romantic, photo-ready finish", "Long-wearing HD formulas", "Light hairstyling included", "Cohesive across functions"],
+  1042→    suitableFor: ["Engagement", "Reception", "Mehendi & sangeet", "Anniversary portraits"],
+  1043→    duration: "75 min",
+  1044→    longevity: "10–12 hours",
+  1045→    startingPrice: 220,
+  1046→    priceTiers: [
+  1047→      { tier: "Junior", price: 220 },
+  1048→      { tier: "Senior", price: 280 },
+  1049→      { tier: "Master", price: 350 },
+  1050→      { tier: "Director", price: 420 },
+  1051→    ],
+  1052→    addOns: [],
+  1053→    products: [{ name: "MAC", description: "HD foundation and colour." }, { name: "NARS", description: "Dewy-finish base." }],
+  1054→    preparation: ["Schedule 2 days after facial", "Bring outfit reference"],
+  1055→    aftercare: ["Blot to refresh", "Remove gently with cleansing oil"],
+  1056→    results: "A soft, romantic, photo-ready look that lasts all function long.",
+  1057→    faqs: [
+  1058→      { q: "Can I change the look between functions?", a: "Yes — we tailor each function's look so your photos have variety while staying cohesive." },
+  1059→    ],
+  1060→    relatedSlugs: ["bridal-makeup", "party-makeup-hd"],
+  1061→    recommendedStylistSlug: "kavya-reddy",
+  1062→    imageKey: "bridal2",
+  1063→    galleryKeys: ["bridal2", "galleryBridal"],
+  1064→  },
+  1065→  {
+  1066→    slug: "full-arm-leg-waxing",
+  1067→    name: "Full Arms & Legs Waxing",
+  1068→    category: "Waxing & Threading",
+  1069→    shortDescription: "Smooth, hygienic waxing with roll-on and Rica options.",
+  1070→    overview:
+  1071→      "Hygienic, low-temperature waxing using single-use applicators. Choose from our rich-chocolate roll-on wax for normal hair or Rica sensitive wax for delicate skin. Every service includes a pre-wax cleanse, post-wax soothing gel and a light dusting of talc. Skin stays smooth for 3–4 weeks. Rica wax is gentler, less painful and ideal for sensitive skin.",
+  1072→    process: [
+  1073→      { title: "Cleanse & prep", description: "Skin is cleansed and a light dusting of talc applied.", duration: "5 min" },
+  1074→      { title: "Wax application", description: "Low-temp wax applied with single-use applicators.", duration: "25 min" },
+  1075→      { title: "Soothing finish", description: "Post-wax soothing gel and oil to remove residue.", duration: "10 min" },
+  1076→    ],
+  1077→    benefits: [
+  1078→      "Single-use, hygienic applicators",
+  1079→      "Low-temperature, less painful wax",
+  1080→      "Smooth skin for 3–4 weeks",
+  1081→      "Soothing aftercare included",
+  1082→      "Rica option for sensitive skin",
+  1083→    ],
+  1084→    suitableFor: ["All skin types", "Sensitive skin (Rica option)", "Regular maintenance"],
+  1085→    duration: "45 min",
+  1086→    longevity: "3–4 weeks",
+  1087→    startingPrice: 28,
+  1088→    priceTiers: [
+  1089→      { tier: "Junior", price: 28 },
+  1090→      { tier: "Senior", price: 35 },
+  1091→      { tier: "Master", price: 45 },
+  1092→      { tier: "Director", price: 55 },
+  1093→    ],
+  1094→    addOns: [],
+  1095→    products: [{ name: "Rica", description: "Sensitive, low-temp wax." }, { name: "GiGi", description: "Professional wax." }],
+  1096→    preparation: ["Hair should be 1/4 inch long", "Avoid waxing during menstruation if sensitive", "Exfoliate 2 days before"],
+  1097→    aftercare: ["No sun or heat for 24 hours", "Moisturise daily to prevent ingrowns", "Exfoliate 2× weekly"],
+  1098→    results: "Smooth, hair-free skin for 3–4 weeks with reduced regrowth over time.",
+  1099→    faqs: [
+  1100→      { q: "Is it painful?", a: "Our low-temp wax and quick technique minimise discomfort. Rica wax is gentler for sensitive skin." },
+  1101→      { q: "Roll-on vs Rica?", a: "Roll-on is efficient for normal hair; Rica is a cream wax that's gentler, less painful and ideal for sensitive skin." },
+  1102→    ],
+  1103→    relatedSlugs: ["eyebrow-threading", "signature-facial"],
+  1104→    recommendedStylistSlug: "priya-shetty",
+  1105→    imageKey: "threading",
+  1106→    galleryKeys: ["threading"],
+  1107→  },
+  1108→  {
+  1109→    slug: "eyebrow-threading",
+  1110→    name: "Eyebrow Threading & Shaping",
+  1111→    category: "Waxing & Threading",
+  1112→    shortDescription: "Precise eyebrow shaping with the threading technique.",
+  1113→    overview:
+  1114→      "Define your brows with our signature threading service. Our therapists map your brow to your face shape, then thread for clean, precise arches. Includes a complimentary brow brush and tint consultation. Quick, hygienic and ideal for sensitive skin — threading removes hair from the root without irritating the skin around it.",
+  1115→    process: [
+  1116→      { title: "Brow mapping", description: "We map your ideal brow shape to your face.", duration: "3 min" },
+  1117→      { title: "Threading", description: "Precise threading for clean arches.", duration: "8 min" },
+  1118→      { title: "Soothe & finish", description: "A soothing gel and brow brush.", duration: "4 min" },
+  1119→    ],
+  1120→    benefits: ["Precise, defined arches", "Hygienic single-use thread", "Suitable for sensitive skin", "Quick and affordable"],
+  1121→    suitableFor: ["All skin types", "Quick touch-ups", "Sensitive skin (alternative to waxing)"],
+  1122→    duration: "15 min",
+  1123→    longevity: "2–3 weeks",
+  1124→    startingPrice: 10,
+  1125→    priceTiers: [
+  1126→      { tier: "Junior", price: 10 },
+  1127→      { tier: "Senior", price: 14 },
+  1128→      { tier: "Master", price: 18 },
+  1129→      { tier: "Director", price: 22 },
+  1130→    ],
+  1131→    addOns: [{ name: "Brow tint", price: 12, description: "Add a tint to define brows further." }],
+  1132→    products: [{ name: "Berenice", description: "Post-thread soothing products." }],
+  1133→    preparation: ["Avoid retinol 24 hours prior"],
+  1134→    aftercare: ["Apply aloe gel if skin feels warm", "Avoid sun for 4 hours"],
+  1135→    results: "Cleanly defined arches that frame your face, lasting 2–3 weeks.",
+  1136→    faqs: [
+  1137→      { q: "Will it hurt?", a: "Threading is quick and precise. First-timers may feel mild discomfort that eases with regular sessions." },
+  1138→    ],
+  1139→    relatedSlugs: ["full-arm-leg-waxing", "signature-facial"],
+  1140→    recommendedStylistSlug: "priya-shetty",
+  1141→    imageKey: "threading",
+  1142→    galleryKeys: ["threading"],
+  1143→  },
+  1144→  {
+  1145→    slug: "manicure-pedicure",
+  1146→    name: "Manicure & Pedicure",
+  1147→    category: "Nails",
+  1148→    shortDescription: "Soak, scrub, massage & polish for hands and feet.",
+  1149→    overview:
+  1150→      "A pampering 60-minute manicure and pedicure that begins with a warm soak, followed by cuticle care, exfoliation, a relaxing hand-and-foot massage and a long-lasting gel or regular polish. Choose from 80+ shades. Hygiene-grade sterilised tools used for every client. Gel polish lasts 2–3 weeks chip-free.",
+  1151→    process: [
+  1152→      { title: "Soak & soften", description: "A warm soak with aromatherapy softens skin and nails.", duration: "10 min" },
+  1153→      { title: "Cuticle care & shape", description: "Cuticles are pushed and trimmed; nails shaped.", duration: "10 min" },
+  1154→      { title: "Exfoliation & massage", description: "A scrub and a relaxing hand-and-foot massage.", duration: "20 min" },
+  1155→      { title: "Polish", description: "Gel or regular polish from 80+ shades.", duration: "20 min" },
+  1156→    ],
+  1157→    benefits: [
+  1158→      "Neat, healthy nails & cuticles",
+  1159→      "Soft, smooth hands & feet",
+  1160→      "Relaxing massage included",
+  1161→      "80+ polish shades to choose from",
+  1162→      "Gel option lasts 2–3 weeks",
+  1163→    ],
+  1164→    suitableFor: ["Monthly nail care", "Special occasions", "Gifting", "Self-care"],
+  1165→    duration: "60 min",
+  1166→    longevity: "Regular 1 week · Gel 2–3 weeks",
+  1167→    startingPrice: 38,
+  1168→    priceTiers: [
+  1169→      { tier: "Junior", price: 38 },
+  1170→      { tier: "Senior", price: 48 },
+  1171→      { tier: "Master", price: 58 },
+  1172→      { tier: "Director", price: 70 },
+  1173→    ],
+  1174→    addOns: [
+  1175→      { name: "Gel polish upgrade", price: 18, description: "Chip-free wear for 2–3 weeks." },
+  1176→      { name: "Paraffin wax", price: 15, description: "Deeply hydrating warm wax treatment." },
+  1177→    ],
+  1178→    products: [{ name: "OPI", description: "80+ shades and treatments." }, { name: "Essie", description: "Trend-led polish colours." }],
+  1179→    preparation: ["Remove old polish before arrival if possible"],
+  1180→    aftercare: ["Moisturise daily", "Reapply top coat every 3 days (regular polish)", "Gel lasts 2–3 weeks; soak-off removal included next visit"],
+  1181→    results: "Polished, pampered hands and feet with healthy cuticles and chip-free colour.",
+  1182→    faqs: [
+  1183→      { q: "How long does gel polish last?", a: "Gel polish lasts 2–3 weeks chip-free. Removal is included in your next service." },
+  1184→      { q: "Are your tools sterilised?", a: "Yes — all metal tools are autoclaved between clients. Single-use files and buffers are used per client." },
+  1185→    ],
+  1186→    relatedSlugs: ["nail-art-design", "spa-foot-reflexology"],
+  1187→    recommendedStylistSlug: "priya-shetty",
+  1188→    imageKey: "manicure",
+  1189→    galleryKeys: ["galleryNails", "manicure"],
+  1190→    popular: true,
+  1191→  },
+  1192→  {
+  1193→    slug: "nail-art-design",
+  1194→    name: "Nail Art & Extensions",
+  1195→    category: "Nails",
+  1196→    shortDescription: "Custom nail art, gel extensions & chrome finishes.",
+  1197→    overview:
+  1198→      "Express yourself with bespoke nail art — from minimalist line work to elaborate festive designs. We offer gel extensions, chrome, mirror and encapsulated glitter finishes. All art is sealed with a UV top coat for 3-week wear. Our nail artists stay current with trends and can recreate any reference or design something original just for you.",
+  1199→    process: [
+  1200→      { title: "Consultation", description: "We discuss your design and choose colours and finishes.", duration: "5 min" },
+  1201→      { title: "Prep & base", description: "Nails are prepped; extensions applied if needed.", duration: "20 min" },
+  1202→      { title: "Art application", description: "Your design is hand-painted or applied.", duration: "40–60 min" },
+  1203→      { title: "Top coat & cure", description: "A UV top coat seals the design.", duration: "10 min" },
+  1204→    ],
+  1205→    benefits: ["Custom, one-of-a-kind designs", "3-week chip-free wear", "Gel & extension options", "Chrome, mirror and glitter finishes"],
+  1206→    suitableFor: ["Festive looks", "Special occasions", "Nail-art enthusiasts", "Bridal nails"],
+  1207→    duration: "75–120 min",
+  1208→    longevity: "3 weeks",
+  1209→    startingPrice: 25,
+  1210→    priceTiers: [
+  1211→      { tier: "Junior", price: 25 },
+  1212→      { tier: "Senior", price: 35 },
+  1213→      { tier: "Master", price: 48 },
+  1214→      { tier: "Director", price: 60 },
+  1215→    ],
+  1216→    addOns: [],
+  1217→    products: [{ name: "OPI", description: "Gel polish and extensions." }, { name: "Gelish", description: "Long-wear gel." }, { name: "Kiara Sky", description: "Dip and extension systems." }],
+  1218→    preparation: ["Remove old gel before arrival"],
+  1219→    aftercare: ["Wear gloves while cleaning", "Reapply cuticle oil daily", "Book removal in 3 weeks"],
+  1220→    results: "Bespoke nail art that lasts 3 weeks chip-free.",
+  1221→    faqs: [
+  1222→      { q: "Will extensions damage my nails?", a: "When applied and removed professionally, extensions are safe. We never force-remove — gel is soaked off gently." },
+  1223→      { q: "Can you recreate a design I saw online?", a: "Yes — bring a reference photo and our artists will recreate it or design something inspired by it." },
+  1224→    ],
+  1225→    relatedSlugs: ["manicure-pedicure"],
+  1226→    recommendedStylistSlug: "priya-shetty",
+  1227→    imageKey: "galleryNails",
+  1228→    galleryKeys: ["galleryNails", "manicure"],
+  1229→  },
+  1230→  {
+  1231→    slug: "kids-haircut",
+  1232→    name: "Kids Haircut (under 12)",
+  1233→    category: "Kids Services",
+  1234→    shortDescription: "Patient, gentle cuts for little ones — toys included.",
+  1235→    overview:
+  1236→      "A calm, kid-friendly haircut experience with stylists trained to keep children at ease. We have a dedicated chair with cartoon screens, gentle products and a small gift at the end. Suitable for children aged 2–12. First-cut keepsake certificate included for our youngest clients.",
+  1237→    process: [
+  1238→      { title: "Settle in", description: "We help your child settle with cartoons and toys.", duration: "5 min" },
+  1239→      { title: "Gentle cut", description: "A patient, gentle cut at the child's pace.", duration: "20 min" },
+  1240→      { title: "Finish & gift", description: "A quick style and a small gift at the end.", duration: "5 min" },
+  1241→    ],
+  1242→    benefits: ["Kid-friendly environment", "Gentle, tear-free products", "Keepsake first-cut certificate", "Patient, trained stylists"],
+  1243→    suitableFor: ["Children aged 2–12"],
+  1244→    duration: "30 min",
+  1245→    longevity: "4–6 weeks",
+  1246→    startingPrice: 18,
+  1247→    priceTiers: [
+  1248→      { tier: "Junior", price: 18 },
+  1249→      { tier: "Senior", price: 22 },
+  1250→      { tier: "Master", price: 28 },
+  1251→      { tier: "Director", price: 35 },
+  1252→    ],
+  1253→    addOns: [],
+  1254→    products: [{ name: "Mamaearth", description: "Tear-free, gentle kids' shampoo." }, { name: "Sebamed Kids", description: "pH-balanced, hypoallergenic." }],
+  1255→    preparation: ["Bring a favourite toy or snack", "Avoid booking during nap time"],
+  1256→    aftercare: ["Use a gentle kids shampoo", "Comb daily to avoid tangles"],
+  1257→    results: "A neat, age-appropriate cut — and a happy child.",
+  1258→    faqs: [
+  1259→      { q: "What if my child is fussy?", a: "Our stylists are patient and trained in distraction techniques. We never force a cut — we take breaks as needed." },
+  1260→      { q: "Do you do first cuts?", a: "Yes — we include a keepsake first-cut certificate with a lock of hair for our youngest clients." },
+  1261→    ],
+  1262→    relatedSlugs: ["womens-haircut-styling"],
+  1263→    recommendedStylistSlug: "ananya-rao",
+  1264→    imageKey: "haircut",
+  1265→    galleryKeys: ["galleryHaircut"],
+  1266→  },
+  1267→];
+  1268→
+  1269→/* ============================================================
+  1270→   STYLISTS
+  1271→   ============================================================ */
+  1272→export interface Stylist {
+  1273→  slug: string;
+  1274→  name: string;
+  1275→  position: string;
+  1276→  tier: StylistTier;
+  1277→  experience: string;
+  1278→  imageKey: SalonImageKey;
+  1279→  imageIndex: number;
+  1280→  certifications: string[];
+  1281→  expertise: string[];
+  1282→  favoriteStyles: string[];
+  1283→  languages: string[];
+  1284→  rating: number;
+  1285→  reviews: number;
+  1286→  bio: string;
+  1287→  longBio: string;
+  1288→  availability: string;
+  1289→  signatureServices: string[];
+  1290→  social: { instagram?: string };
+  1291→}
+  1292→
+  1293→export const stylists: Stylist[] = [
+  1294→  {
+  1295→    slug: "ananya-rao",
+  1296→    name: "Ananya Rao",
+  1297→    position: "Creative Director & Master Stylist",
+  1298→    tier: "Director",
+  1299→    experience: "14 years",
+  1300→    imageKey: "stylist1",
+  1301→    imageIndex: 0,
+  1302→    certifications: ["L'Oréal Professionnel ID Artist", "Vidal Sassoon Certified", "Wella Master Colour Expert", "Olaplex Educator"],
+  1303→    expertise: ["Precision Cutting", "Curly Hair", "Hair Spa Design", "Bridal Styling", "Restyles"],
+  1304→    favoriteStyles: ["Soft curtain bangs", "Layered shag", "Lived-in waves"],
+  1305→    languages: ["English", "Hindi", "Kannada", "Telugu"],
+  1306→    rating: 4.9,
+  1307→    reviews: 612,
+  1308→    bio: "Ananya founded Lumière in 2014 after a decade training with Vidal Sassoon in London. She leads our creative team and is known for cuts that grow out beautifully.",
+  1309→    longBio: "Ananya's philosophy is simple: a great cut should flatter your face and fit your life. After a decade training and teaching at Vidal Sassoon in London, she returned to San Francisco to open Lumière in 2014. She leads our creative team, mentors every junior stylist, and still takes a full chair of clients each week. Ananya is known for her dry-cutting technique, her eye for curly hair, and her ability to translate a vague 'I want something different' into a cut you'll love. When she's not at the salon, she's teaching at industry events or writing for beauty publications.",
+  1310→    availability: "Tue–Sat · 10 AM – 7 PM",
+  1311→    signatureServices: ["Women's Haircut & Styling", "Curly Hair Cut", "Hair Spa Treatment"],
+  1312→    social: { instagram: "https://instagram.com" },
+  1313→  },
+  1314→  {
+  1315→    slug: "meera-nair",
+  1316→    name: "Meera Nair",
+  1317→    position: "Senior Colourist",
+  1318→    tier: "Master",
+  1319→    experience: "11 years",
+  1320→    imageKey: "stylist3",
+  1321→    imageIndex: 0,
+  1322→    certifications: ["Wella Master Colour Expert", "L'Oréal Colour Trophy finalist 2022", "Olaplex Certified", "Balayage Specialist"],
+  1323→    expertise: ["Balayage", "Global Colour", "Colour Correction", "Grey Coverage", "Highlights"],
+  1324→    favoriteStyles: ["Caramel balayage", "Toffee money piece", "Soft copper global"],
+  1325→    languages: ["English", "Malayalam", "Hindi"],
+  1326→    rating: 4.9,
+  1327→    reviews: 488,
+  1328→    bio: "Meera's hand-painted balayage has earned her a loyal following. She specialises in tones that complement warm skin and low-maintenance colour that grows out gracefully.",
+  1329→    longBio: "Meera joined Lumière in 2017 and has built a reputation as one of the Bay Area's finest colourists. Her balayage is hand-painted, never foiled, and she's known for tones that flatter warm undertones — caramel, toffee, honey, soft copper. Meera is also our go-to for colour correction, having rescued many a box-dye disaster. She trains every quarter with Wella and L'Oréal, and was a L'Oréal Colour Trophy finalist in 2022. Clients describe her as meticulous, warm and genuinely invested in their hair health.",
+  1330→    availability: "Wed–Sun · 11 AM – 8 PM",
+  1331→    signatureServices: ["Balayage & Highlights", "Global Hair Color", "Colour Correction"],
+  1332→    social: { instagram: "https://instagram.com" },
+  1333→  },
+  1334→  {
+  1335→    slug: "rohan-kapoor",
+  1336→    name: "Rohan Kapoor",
+  1337→    position: "Hair Treatment Specialist",
+  1338→    tier: "Master",
+  1339→    experience: "9 years",
+  1340→    imageKey: "stylist2",
+  1341→    imageIndex: 0,
+  1342→    certifications: ["Schwarzkopf BC Certified", "Brazilian Blowout Pro", "GK Hair Specialist", "Tricho Consultant"],
+  1343→    expertise: ["Keratin Smoothing", "Hair Botox", "Scalp Treatments", "Hair Repair", "Smoothing"],
+  1344→    favoriteStyles: ["Glass-hair blowout", "Frizz-free waves", "Sleek straight finish"],
+  1345→    languages: ["English", "Hindi", "Punjabi"],
+  1346→    rating: 4.8,
+  1347→    reviews: 354,
+  1348→    bio: "Rohan is our go-to expert for frizz control and hair health. His treatment plans combine keratin, scalp therapy and at-home rituals to transform damaged hair.",
+  1349→    longBio: "Rohan specialises in the science of hair health. After training with Schwarzkopf in New York, he joined Lumière to lead our treatment division. He's the expert clients see for keratin smoothing, scalp therapy, and rescuing over-processed hair. Rohan believes great hair starts with a healthy scalp, and his consultations include a scalp analysis and a personalised treatment plan. He's patient, thorough, and never oversells — if a treatment isn't right for you, he'll tell you.",
+  1350→    availability: "Mon–Sat · 10 AM – 7 PM",
+  1351→    signatureServices: ["Keratin Smoothing Treatment", "Hair Spa Treatment", "Scalp Therapy"],
+  1352→    social: { instagram: "https://instagram.com" },
+  1353→  },
+  1354→  {
+  1355→    slug: "kavya-reddy",
+  1356→    name: "Kavya Reddy",
+  1357→    position: "Lead Makeup Artist",
+  1358→    tier: "Director",
+  1359→    experience: "10 years",
+  1360→    imageKey: "stylist4",
+  1361→    imageIndex: 0,
+  1362→    certifications: ["MAC Certified Pro", "Charlotte Tilbury Bridal Course", "Airbrush Certified", "HD Makeup Specialist"],
+  1363→    expertise: ["Bridal Makeup", "HD & Airbrush", "Party Looks", "Editorial", "Reception Makeup"],
+  1364→    favoriteStyles: ["Soft romantic bridal", "Dewy party glow", "Smokey reception"],
+  1365→    languages: ["English", "Telugu", "Kannada", "Hindi"],
+  1366→    rating: 5.0,
+  1367→    reviews: 421,
+  1368→    bio: "Kavya has styled over 640 brides and counting. Her signature is dewy, romantic makeup that looks flawless in person and in photos.",
+  1369→    longBio: "Kavya leads our bridal and makeup team. She's styled over 640 brides across every tradition — South Asian, Western, East Asian and fusion — and her signature is dewy, romantic makeup that survives tears, hugs and 14 hours of celebration. Kavya trains every new makeup artist at Lumière and runs our bridal trials programme. She's known for her calm energy on wedding mornings, her attention to detail, and her ability to make every bride feel like the best version of herself. She travels on-location across the Bay Area and beyond.",
+  1370→    availability: "By appointment",
+  1371→    signatureServices: ["Bridal Makeup & Trial", "Engagement Makeup", "HD Party Makeup"],
+  1372→    social: { instagram: "https://instagram.com" },
+  1373→  },
+  1374→  {
+  1375→    slug: "priya-shetty",
+  1376→    name: "Priya Shetty",
+  1377→    position: "Skin & Spa Therapist",
+  1378→    tier: "Master",
+  1379→    experience: "8 years",
+  1380→    imageKey: "stylist5",
+  1381→    imageIndex: 0,
+  1382→    certifications: ["Dermalogica Expert", "CIDESCO certified", "Kaya Skin Clinic trained", "Reflexology Certified"],
+  1383→    expertise: ["Facials", "Skin Analysis", "Aromatherapy", "Reflexology", "Deep Tissue"],
+  1384→    favoriteStyles: ["Hydra-glow facial", "De-tan brightening", "Aromatherapy massage"],
+  1385→    languages: ["English", "Kannada", "Hindi"],
+  1386→    rating: 4.9,
+  1387→    reviews: 296,
+  1388→    bio: "Priya believes great skin starts with understanding it. She begins every facial with a detailed skin analysis and personalises every step.",
+  1389→    longBio: "Priya is our skin and spa lead, with CIDESCO and Dermalogica certifications. She's the therapist clients book months in advance for pre-event glow. Priya believes in results-driven skincare — every facial begins with a magnified skin analysis, and every step is tailored to what your skin needs that day. She's also our reflexology and aromatherapy specialist, with a loyal following for her deeply relaxing treatments. Priya keeps up with the latest in skin science and is known for honest, no-nonsense advice.",
+  1390→    availability: "Tue–Sun · 10 AM – 6 PM",
+  1391→    signatureServices: ["Lumière Signature Facial", "Hydra-Glow Facial", "Aromatherapy Spa"],
+  1392→    social: { instagram: "https://instagram.com" },
+  1393→  },
+  1394→  {
+  1395→    slug: "sara-chen",
+  1396→    name: "Sara Chen",
+  1397→    position: "Senior Stylist & Nail Artist",
+  1398→    tier: "Senior",
+  1399→    experience: "6 years",
+  1400→    imageKey: "stylist3",
+  1401→    imageIndex: 1,
+  1402→    certifications: ["OPI Certified", "Gelish Pro", "L'Oréal Cutting Diploma"],
+  1403→    expertise: ["Nail Art", "Manicure & Pedicure", "Blow-Dries", "Updos"],
+  1404→    favoriteStyles: ["Chrome nails", "Minimalist line art", "Soft blow-dries"],
+  1405→    languages: ["English", "Mandarin"],
+  1406→    rating: 4.8,
+  1407→    reviews: 218,
+  1408→    bio: "Sara leads our nail studio and is known for her intricate, trend-led nail art. She also takes blow-dry and updo appointments.",
+  1409→    longBio: "Sara is our nail studio lead and a senior stylist for blow-dries and updos. She trained with OPI in Los Angeles and brings a trend-led, editorial eye to nail art — from chrome finishes to intricate hand-painted designs. Sara also takes hair appointments for blow-dries, updos and occasion styling. Clients love her attention to detail and her Instagram-worthy finishes. She's our go-to for pre-event nails and hair.",
+  1410→    availability: "Wed–Sun · 11 AM – 7 PM",
+  1411→    signatureServices: ["Nail Art & Extensions", "Manicure & Pedicure", "Blow-Dry Styling"],
+  1412→    social: { instagram: "https://instagram.com" },
+  1413→  },
+  1414→];
+  1415→
+  1416→/* ============================================================
+  1417→   GALLERY
+  1418→   ============================================================ */
+  1419→export type GalleryCategory =
+  1420→  | "Haircuts"
+  1421→  | "Hair Coloring"
+  1422→  | "Bridal Looks"
+  1423→  | "Makeup"
+  1424→  | "Nail Art"
+  1425→  | "Facials"
+  1426→  | "Hair Treatments"
+  1427→  | "Spa"
+  1428→  | "Special Events";
+  1429→
+  1430→export interface GalleryItem {
+  1431→  id: string;
+  1432→  title: string;
+  1433→  category: GalleryCategory;
+  1434→  imageKey: SalonImageKey;
+  1435→  imageIndex: number;
+  1436→  stylistSlug?: string;
+  1437→}
+  1438→
+  1439→export const galleryCategories: GalleryCategory[] = [
+  1440→  "Haircuts", "Hair Coloring", "Bridal Looks", "Makeup", "Nail Art",
+  1441→  "Facials", "Hair Treatments", "Spa", "Special Events",
+  1442→];
+  1443→
+  1444→export const galleryItems: GalleryItem[] = [
+  1445→  { id: "g1", title: "Soft Layered Cut", category: "Haircuts", imageKey: "galleryHaircut", imageIndex: 0, stylistSlug: "ananya-rao" },
+  1446→  { id: "g2", title: "Modern Bob", category: "Haircuts", imageKey: "galleryBob", imageIndex: 0, stylistSlug: "ananya-rao" },
+  1447→  { id: "g3", title: "Curtain Bangs & Waves", category: "Haircuts", imageKey: "galleryHaircut", imageIndex: 1, stylistSlug: "ananya-rao" },
+  1448→  { id: "g4", title: "Long Layered Blowout", category: "Haircuts", imageKey: "galleryHaircut", imageIndex: 2, stylistSlug: "sara-chen" },
+  1449→  { id: "g5", title: "Caramel Balayage", category: "Hair Coloring", imageKey: "galleryColor", imageIndex: 0, stylistSlug: "meera-nair" },
+  1450→  { id: "g6", title: "Toffee Money Piece", category: "Hair Coloring", imageKey: "galleryColor", imageIndex: 1, stylistSlug: "meera-nair" },
+  1451→  { id: "g7", title: "Soft Copper Global", category: "Hair Coloring", imageKey: "galleryColor", imageIndex: 2, stylistSlug: "meera-nair" },
+  1452→  { id: "g8", title: "Sun-kissed Highlights", category: "Hair Coloring", imageKey: "hairColor", imageIndex: 0, stylistSlug: "meera-nair" },
+  1453→  { id: "g9", title: "South Asian Bride", category: "Bridal Looks", imageKey: "galleryBridal", imageIndex: 0, stylistSlug: "kavya-reddy" },
+  1454→  { id: "g10", title: "Romantic Bridal Updo", category: "Bridal Looks", imageKey: "galleryUpdo", imageIndex: 0, stylistSlug: "kavya-reddy" },
+  1455→  { id: "g11", title: "Modern Bride", category: "Bridal Looks", imageKey: "bridal", imageIndex: 0, stylistSlug: "kavya-reddy" },
+  1456→  { id: "g12", title: "Western Bridal Glow", category: "Bridal Looks", imageKey: "bridal2", imageIndex: 0, stylistSlug: "kavya-reddy" },
+  1457→  { id: "g13", title: "Evening Smokey Eye", category: "Makeup", imageKey: "galleryMakeup", imageIndex: 0, stylistSlug: "kavya-reddy" },
+  1458→  { id: "g14", title: "Dewy Party Look", category: "Makeup", imageKey: "galleryMakeup", imageIndex: 1, stylistSlug: "kavya-reddy" },
+  1459→  { id: "g15", title: "Glam Reception Makeup", category: "Makeup", imageKey: "makeup", imageIndex: 0, stylistSlug: "kavya-reddy" },
+  1460→  { id: "g16", title: "Floral Nail Art", category: "Nail Art", imageKey: "galleryNails", imageIndex: 0, stylistSlug: "sara-chen" },
+  1461→  { id: "g17", title: "Chrome Finish Set", category: "Nail Art", imageKey: "galleryNails", imageIndex: 1, stylistSlug: "sara-chen" },
+  1462→  { id: "g18", title: "Gel Extension Set", category: "Nail Art", imageKey: "manicure", imageIndex: 0, stylistSlug: "sara-chen" },
+  1463→  { id: "g19", title: "Signature Glow Facial", category: "Facials", imageKey: "facial", imageIndex: 0, stylistSlug: "priya-shetty" },
+  1464→  { id: "g20", title: "Hydra-Glow Result", category: "Facials", imageKey: "facial", imageIndex: 1, stylistSlug: "priya-shetty" },
+  1465→  { id: "g21", title: "Keratin Smooth Finish", category: "Hair Treatments", imageKey: "hairTreatment", imageIndex: 0, stylistSlug: "rohan-kapoor" },
+  1466→  { id: "g22", title: "Glass-Hair Blowout", category: "Hair Treatments", imageKey: "hairTreatment", imageIndex: 1, stylistSlug: "rohan-kapoor" },
+  1467→  { id: "g23", title: "Hair Spa Shine", category: "Hair Treatments", imageKey: "hairTreatment", imageIndex: 2, stylistSlug: "rohan-kapoor" },
+  1468→  { id: "g24", title: "Aromatherapy Spa", category: "Spa", imageKey: "spa", imageIndex: 0, stylistSlug: "priya-shetty" },
+  1469→  { id: "g25", title: "Relaxation Therapy", category: "Spa", imageKey: "spa", imageIndex: 1, stylistSlug: "priya-shetty" },
+  1470→  { id: "g26", title: "Festive Special Look", category: "Special Events", imageKey: "bridal", imageIndex: 1, stylistSlug: "kavya-reddy" },
+  1471→  { id: "g27", title: "Seasonal Glam", category: "Special Events", imageKey: "galleryMakeup", imageIndex: 2, stylistSlug: "kavya-reddy" },
+  1472→  { id: "g28", title: "Editorial Updo", category: "Special Events", imageKey: "galleryUpdo", imageIndex: 1, stylistSlug: "sara-chen" },
+  1473→];
+  1474→
+  1475→/* Before & After transformations */
+  1476→export interface BeforeAfter {
+  1477→  id: string;
+  1478→  title: string;
+  1479→  service: string;
+  1480→  beforeKey: SalonImageKey;
+  1481→  beforeIndex: number;
+  1482→  afterKey: SalonImageKey;
+  1483→  afterIndex: number;
+  1484→}
+  1485→export const beforeAfter: BeforeAfter[] = [
+  1486→  { id: "ba1", title: "Balayage Transformation", service: "Balayage & Highlights", beforeKey: "beforeAfter", beforeIndex: 0, afterKey: "galleryColor", afterIndex: 0 },
+  1487→  { id: "ba2", title: "Hair Cut Makeover", service: "Women's Haircut & Styling", beforeKey: "beforeAfter", beforeIndex: 1, afterKey: "galleryBob", afterIndex: 0 },
+  1488→  { id: "ba3", title: "Colour Refresh", service: "Global Hair Color", beforeKey: "beforeAfter", beforeIndex: 2, afterKey: "galleryHaircut", afterIndex: 0 },
+  1489→  { id: "ba4", title: "Keratin Smoothing", service: "Keratin Smoothing Treatment", beforeKey: "beforeAfter", beforeIndex: 3, afterKey: "hairTreatment", afterIndex: 0 },
+  1490→  { id: "ba5", title: "Bridal Glow Up", service: "Bridal Makeup & Trial", beforeKey: "beforeAfter", beforeIndex: 4, afterKey: "galleryBridal", afterIndex: 0 },
+  1491→];
+  1492→
+  1493→/* ============================================================
+  1494→   PACKAGES
+  1495→   ============================================================ */
+  1496→export interface SalonPackage {
+  1497→  slug: string;
+  1498→  name: string;
+  1499→  description: string;
+  1500→  services: string[];
+  1501→  price: number;
+  1502→  originalPrice: number;
+  1503→  duration: string;
+  1504→  save: number;
+  1505→  popular?: boolean;
+  1506→  imageKey: SalonImageKey;
+  1507→  imageIndex: number;
+  1508→  bestFor?: string;
+  1509→}
+  1510→
+  1511→export const packages: SalonPackage[] = [
+  1512→  {
+  1513→    slug: "bridal-essentials",
+  1514→    name: "Bridal Essentials",
+  1515→    description: "Everything a bride needs for the big day — prep, trial and wedding-day look, on-location.",
+  1516→    services: ["Pre-bridal facial (4 sessions)", "Hair spa (2 sessions)", "Bridal makeup trial", "Wedding-day makeup & hairstyling", "Manicure & pedicure", "On-location service"],
+  1517→    price: 850,
+  1518→    originalPrice: 1100,
+  1519→    duration: "Over 4 weeks",
+  1520→    save: 23,
+  1521→    popular: true,
+  1522→    imageKey: "bridal",
+  1523→    imageIndex: 1,
+  1524→    bestFor: "Brides wanting the complete experience",
+  1525→  },
+  1526→  {
+  1527→    slug: "pre-bridal-glow",
+  1528→    name: "Pre-Bridal Glow",
+  1529→    description: "A month of skin and hair prep for a radiant wedding-day canvas.",
+  1530→    services: ["Signature facial (4 sessions)", "Hair spa (3 sessions)", "De-tan facial", "Manicure & pedicure", "Full arms & legs waxing"],
+  1531→    price: 380,
+  1532→    originalPrice: 490,
+  1533→    duration: "Over 4 weeks",
+  1534→    save: 22,
+  1535→    imageKey: "facial",
+  1536→    imageIndex: 0,
+  1537→    bestFor: "Brides prepping skin & hair",
+  1538→  },
+  1539→  {
+  1540→    slug: "party-ready",
+  1541→    name: "Party Ready",
+  1542→    description: "Get glowing and camera-ready for any special evening.",
+  1543→    services: ["Hydra-glow facial", "HD party makeup", "Hairstyling", "Manicure"],
+  1544→    price: 170,
+  1545→    originalPrice: 220,
+  1546→    duration: "Half day",
+  1547→    save: 23,
+  1548→    popular: true,
+  1549→    imageKey: "makeup",
+  1550→    imageIndex: 1,
+  1551→    bestFor: "Pre-event prep",
+  1552→  },
+  1553→  {
+  1554→    slug: "weekly-reset",
+  1555→    name: "Weekly Reset Spa",
+  1556→    description: "Total-body unwind for stressed skin and tired muscles.",
+  1557→    services: ["Aromatherapy massage (60 min)", "Foot reflexology", "Signature facial", "Hair spa"],
+  1558→    price: 145,
+  1559→    originalPrice: 190,
+  1560→    duration: "3 hours",
+  1561→    save: 24,
+  1562→    imageKey: "spa",
+  1563→    imageIndex: 0,
+  1564→    bestFor: "Self-care days",
+  1565→  },
+  1566→  {
+  1567→    slug: "colour-protection",
+  1568→    name: "Colour Protection",
+  1569→    description: "Keep your colour fresh and your hair healthy between salon visits.",
+  1570→    services: ["Global hair colour", "Hair spa", "Colour-care take-home kit", "Gloss refresh (after 4 weeks)"],
+  1571→    price: 135,
+  1572→    originalPrice: 175,
+  1573→    duration: "2 visits",
+  1574→    save: 23,
+  1575→    imageKey: "hairColor",
+  1576→    imageIndex: 1,
+  1577→    bestFor: "Colour clients",
+  1578→  },
+  1579→  {
+  1580→    slug: "monthly-glow",
+  1581→    name: "Monthly Glow Bundle",
+  1582→    description: "Your monthly essentials bundled at member pricing.",
+  1583→    services: ["Signature facial", "Hair spa", "Eyebrow & upper-lip threading", "Manicure"],
+  1584→    price: 85,
+  1585→    originalPrice: 115,
+  1586→    duration: "Monthly",
+  1587→    save: 26,
+  1588→    imageKey: "facial",
+  1589→    imageIndex: 1,
+  1590→    bestFor: "Regulars",
+  1591→  },
+  1592→  {
+  1593→    slug: "complete-hair-makeover",
+  1594→    name: "Complete Hair Makeover",
+  1595→    description: "A full hair transformation — cut, colour and treatment.",
+  1596→    services: ["Women's haircut & styling", "Balayage or global colour", "Keratin or hair spa treatment", "Take-home care kit"],
+  1597→    price: 290,
+  1598→    originalPrice: 375,
+  1599→    duration: "Half day",
+  1600→    save: 23,
+  1601→    imageKey: "galleryColor",
+  1602→    imageIndex: 2,
+  1603→    bestFor: "A fresh new look",
+  1604→  },
+  1605→  {
+  1606→    slug: "spa-day-for-two",
+  1607→    name: "Spa Day for Two",
+  1608→    description: "Relax together with side-by-side massages and facials.",
+  1609→    services: ["Two aromatherapy massages (60 min)", "Two express facials", "Foot reflexology for two", "Herbal tea & snacks"],
+  1610→    price: 240,
+  1611→    originalPrice: 310,
+  1612→    duration: "2.5 hours",
+  1613→    save: 23,
+  1614→    imageKey: "spa",
+  1615→    imageIndex: 2,
+  1616→    bestFor: "Couples & friends",
+  1617→  },
+  1618→];
+  1619→
+  1620→/* ============================================================
+  1621→   OFFERS
+  1622→   ============================================================ */
+  1623→export interface Offer {
+  1624→  id: string;
+  1625→  title: string;
+  1626→  description: string;
+  1627→  code: string;
+  1628→  discount: string;
+  1629→  validUntil: string;
+  1630→  badge: string;
+  1631→  imageKey: SalonImageKey;
+  1632→  imageIndex: number;
+  1633→  terms: string;
+  1634→}
+  1635→
+  1636→export const offers: Offer[] = [
+  1637→  { id: "o1", title: "First Visit 20% Off", description: "New to Lumière? Enjoy 20% off your first service — any category, any stylist.", code: "FIRSTGLOW20", discount: "20% OFF", validUntil: "Ongoing for new clients", badge: "New Clients", imageKey: "hero", imageIndex: 2, terms: "Applies to first service only. Not valid with other offers. One per client." },
+  1638→  { id: "o2", title: "Midweek Spa Tuesdays", description: "Book any spa or facial on a Tuesday and save 25%. Perfect midweek unwind.", code: "TUESDAY25", discount: "25% OFF", validUntil: "Every Tuesday", badge: "Weekly", imageKey: "spa", imageIndex: 2, terms: "Tuesday appointments only. Cannot be combined with other offers." },
+  1639→  { id: "o3", title: "Student Salon Days", description: "Show a valid student ID and get 15% off haircuts, hair spa and nails — Mon to Thu.", code: "STUDENT15", discount: "15% OFF", validUntil: "Mon–Thu", badge: "Students", imageKey: "haircut", imageIndex: 1, terms: "Valid student ID required. Monday–Thursday only. Excludes bridal." },
+  1640→  { id: "o4", title: "Refer a Friend, Both Get $15", description: "Refer a friend and you'll both receive $15 off your next service.", code: "REFER15", discount: "$15 OFF", validUntil: "Ongoing", badge: "Referral", imageKey: "testimonial1", imageIndex: 0, terms: "Friend must be a new client. Credit issued after their first visit." },
+  1641→  { id: "o5", title: "Festive Bridal Early Bird", description: "Book your bridal package 4 months in advance and save 15% on the total.", code: "EARLYBRIDE15", discount: "15% OFF", validUntil: "Limited dates", badge: "Bridal", imageKey: "bridal", imageIndex: 2, terms: "Booking must be 4+ months in advance. Bridal packages only." },
+  1642→  { id: "o6", title: "Birthday Month Treat", description: "It's your birthday month! Enjoy a complimentary hair spa with any colour service.", code: "HBDSPAFREE", discount: "Free Hair Spa", validUntil: "Your birthday month", badge: "Birthday", imageKey: "hairTreatment", imageIndex: 1, terms: "ID required for birthday verification. With any colour service." },
+  1643→];
+  1644→
+  1645→/* ============================================================
+  1646→   MEMBERSHIP
+  1647→   ============================================================ */
+  1648→export interface MembershipTier {
+  1649→  name: string;
+  1650→  price: number;
+  1651→  period: string;
+  1652→  tagline: string;
+  1653→  benefits: string[];
+  1654→  popular?: boolean;
+  1655→}
+  1656→
+  1657→export const membershipTiers: MembershipTier[] = [
+  1658→  { name: "Glow", price: 39, period: "month", tagline: "For your monthly self-care ritual", benefits: ["15% off all services", "1 complimentary facial per month", "Priority booking", "Birthday free hair spa", "10% off products"] },
+  1659→  { name: "Luxe", price: 79, period: "month", tagline: "Our most-loved plan for regulars", benefits: ["25% off all services", "1 facial + 1 hair spa per month", "15% off products & packages", "Free birthday makeover", "Bring-a-friend 20% off", "Complimentary brow shaping monthly", "Free gel polish upgrade"], popular: true },
+  1660→  { name: "Élite", price: 149, period: "month", tagline: "The full Lumière experience, unlimited perks", benefits: ["35% off all services", "2 facials + 2 hair spas per month", "20% off products & packages", "Dedicated stylist on call", "Free bridal trial annually", "Quarterly spa day for two", "Early access to new services", "Complimentary add-ons"] },
+  1661→];
+  1662→
+  1663→/* ============================================================
+  1664→   TESTIMONIALS
+  1665→   ============================================================ */
+  1666→export interface Testimonial {
+  1667→  id: string;
+  1668→  name: string;
+  1669→  service: string;
+  1670→  rating: number;
+  1671→  date: string;
+  1672→  text: string;
+  1673→  imageKey: SalonImageKey;
+  1674→  imageIndex: number;
+  1675→  source: "Google" | "Instagram" | "In-salon" | "Yelp";
+  1676→  detail?: string;
+  1677→}
+  1678→
+  1679→export const testimonials: Testimonial[] = [
+  1680→  { id: "t1", name: "Sneha Iyer", service: "Balayage & Highlights", rating: 5, date: "2 weeks ago", text: "Meera understood exactly what I wanted — soft, sun-kissed and low-maintenance. The balayage grew out beautifully and I've had so many compliments. Best colour experience in the city, hands down.", imageKey: "testimonial1", imageIndex: 0, source: "Google", detail: "Bay Area" },
+  1681→  { id: "t2", name: "Divya Menon", service: "Bridal Makeup", rating: 5, date: "1 month ago", text: "Kavya did my wedding and reception looks and I felt like the best version of myself. The makeup lasted 14 hours through tears, hugs and dancing. The trial a month before put me completely at ease.", imageKey: "testimonial2", imageIndex: 0, source: "Google", detail: "Bride" },
+  1682→  { id: "t3", name: "Aishwarya K", service: "Keratin Treatment", rating: 5, date: "3 weeks ago", text: "My frizz is finally gone. Rohan explained the whole process and the aftercare routine. Three weeks in and my hair still looks like a salon blowout every morning. Worth every dollar.", imageKey: "testimonial1", imageIndex: 1, source: "Yelp", detail: "Regular" },
+  1683→  { id: "t4", name: "Ritu Sharma", service: "Signature Facial", rating: 5, date: "1 week ago", text: "Priya's facial analysis was so thorough — she picked up on dehydration no one else had. My skin glowed for days after. I've now booked monthly sessions with her.", imageKey: "testimonial2", imageIndex: 1, source: "Google", detail: "Member" },
+  1684→  { id: "t5", name: "Lakshmi N", service: "Women's Haircut & Styling", rating: 5, date: "2 months ago", text: "Ananya gave me the curtain bangs I'd been scared to try for years. She explained exactly how they'd suit my face shape and how to style them. The cut has grown out beautifully — going back for sure.", imageKey: "testimonial1", imageIndex: 2, source: "Instagram", detail: "First visit" },
+  1685→  { id: "t6", name: "Pooja Hegde", service: "Party Ready Package", rating: 5, date: "3 weeks ago", text: "Booked the Party Ready package for a friend's reception. Facial, makeup, hair and nails all in one afternoon. I walked in tired and walked out glowing. Such a smooth experience.", imageKey: "testimonial2", imageIndex: 2, source: "Google", detail: "Package" },
+  1686→  { id: "t7", name: "Maya Patel", service: "Hydra-Glow Facial", rating: 5, date: "2 weeks ago", text: "Got this facial 3 days before my engagement and my skin was glowing in every photo. Priya is a wizard. Booking again before the wedding.", imageKey: "testimonial1", imageIndex: 3, source: "In-salon", detail: "Bride-to-be" },
+  1687→  { id: "t8", name: "Carla Mendes", service: "Deep Tissue Massage", rating: 5, date: "1 month ago", text: "I carry all my stress in my shoulders and Priya worked out knots I didn't know I had. Walked out feeling two inches taller. Best massage in Hayes Valley.", imageKey: "testimonial2", imageIndex: 3, source: "Yelp", detail: "Monthly regular" },
+  1688→  { id: "t9", name: "Jennifer Liu", service: "Nail Art & Extensions", rating: 5, date: "1 week ago", text: "Sara recreated a chrome design I saw on Instagram and it came out even better. Three weeks in and not a chip. I'm a regular for life now.", imageKey: "testimonial1", imageIndex: 4, source: "Google", detail: "Nail art lover" },
+  1689→  { id: "t10", name: "Fatima Khan", service: "Global Hair Color", rating: 5, date: "3 weeks ago", text: "First time colouring my hair and Meera made me feel so comfortable. She talked me through the shade and the patch test. The result is gorgeous and my hair feels healthy.", imageKey: "testimonial2", imageIndex: 4, source: "Google", detail: "First-time colour" },
+  1690→  { id: "t11", name: "Emily Chen", service: "Aromatherapy Spa", rating: 5, date: "2 months ago", text: "The most relaxing 60 minutes of my month. The foot soak, the custom oil blend, the massage — I nearly fell asleep. Booked my next one before I left.", imageKey: "testimonial1", imageIndex: 5, source: "In-salon", detail: "Member" },
+  1691→  { id: "t12", name: "Grace Kim", service: "Bridal Makeup", rating: 5, date: "6 weeks ago", text: "Kavya and her team did me, my mom and 4 bridesmaids — all on time, all stunning. She kept everyone calm on a stressful morning. I cannot recommend Lumière bridal enough.", imageKey: "testimonial2", imageIndex: 5, source: "Google", detail: "Bride" },
+  1692→];
+  1693→
+  1694→/* ============================================================
+  1695→   BLOG / BEAUTY TIPS
+  1696→   ============================================================ */
+  1697→export interface BlogPost {
+  1698→  slug: string;
+  1699→  title: string;
+  1700→  excerpt: string;
+  1701→  category: "Hair Care" | "Skin Care" | "Bridal" | "Trends" | "Seasonal" | "Wellness";
+  1702→  author: string;
+  1703→  date: string;
+  1704→  readTime: string;
+  1705→  imageKey: SalonImageKey;
+  1706→  imageIndex: number;
+  1707→  tags: string[];
+  1708→  content: string[];
+  1709→}
+  1710→
+  1711→export const blogPosts: BlogPost[] = [
+  1712→  { slug: "balayage-for-indian-hair", title: "Balayage for Every Skin Tone: A Complete Guide", excerpt: "Everything you need to know about balayage — tones that flatter your skin, maintenance, and what to expect at your appointment.", category: "Hair Care", author: "Meera Nair", date: "Oct 12, 2025", readTime: "6 min read", imageKey: "galleryColor", imageIndex: 1, tags: ["Balayage", "Hair Color", "Trends"], content: ["Balayage has become one of the most-requested colour services at Lumière, and for good reason. Unlike traditional foils that create uniform brightness from the root, balayage is a freehand painting technique that produces soft, sun-kissed dimension with no harsh regrowth line. It is the lowest-maintenance way to add brightness and movement to your hair.", "For warm skin tones specifically, we recommend warm tones — caramel, toffee, soft copper and honey — over ashy or platinum shades. Warm tones complement the yellow and olive undertones in your skin and grow out softly. Ash tones, by contrast, can clash and require more upkeep to avoid brassiness.", "A typical balayage appointment takes 2.5 to 3 hours. We start with a consultation to understand the look you want and your maintenance preference. Your colourist then hand-paints each strand, focusing lightness around your face and ends. The colour is processed, toned to neutralise brass, and finished with a gloss and blow-dry.", "To keep your balayage looking fresh, use a purple shampoo once a week, deep condition every two weeks, and book a gloss refresh every 6–8 weeks. With proper care, a balayage can last 4–6 months before needing a full repaint.", "Considering balayage? Book a free consultation with our colour team — we'll assess your hair, discuss your options, and create a look that's uniquely yours."] },
+  1713→  { slug: "winter-skincare-routine", title: "Your Winter Skincare Routine, Simplified", excerpt: "Cold weather strips moisture from skin. Here's a simple, effective routine to keep skin hydrated and glowing all winter.", category: "Seasonal", author: "Priya Shetty", date: "Nov 3, 2025", readTime: "5 min read", imageKey: "blogSkin", imageIndex: 0, tags: ["Skin Care", "Winter", "Hydration"], content: ["Winter air — both cold outdoors and dry from indoor heating — pulls moisture from your skin, leaving it tight, dull and sometimes flaky. The fix isn't a dozen new products; it's a few smart swaps.", "Swap your gel cleanser for a cream or oil-based one. Gel cleansers are great in humidity but strip winter skin. A cream cleanser removes makeup and grime while leaving your lipid barrier intact.", "Layer a hydrating serum with hyaluronic acid under your moisturiser. Apply it to slightly damp skin — hyaluronic acid needs water to bind to. Follow with a richer moisturiser than you'd use in summer.", "Don't skip SPF. UV rays are present year-round and winter sun can still cause pigmentation. Choose a broad-spectrum SPF 50 and reapply if you're outdoors.", "Once a week, exfoliate gently with lactic acid or a mild enzyme mask to remove dead cell buildup. Avoid harsh scrubs that can worsen winter sensitivity. And book a hydrating facial monthly — professional hydration makes a visible difference you can't get at home."] },
+  1714→  { slug: "pre-bridal-timeline", title: "The 3-Month Pre-Bridal Beauty Timeline", excerpt: "A month-by-month guide to skin, hair and self-care for the bride-to-be. Start early, glow naturally.", category: "Bridal", author: "Kavya Reddy", date: "Sep 20, 2025", readTime: "7 min read", imageKey: "bridal", imageIndex: 0, tags: ["Bridal", "Skincare", "Planning"], content: ["The secret to that effortless bridal glow isn't a last-minute facial — it's a steady, months-long routine. Here's the timeline we recommend to every bride who books with us.", "Three months out: Start monthly facials with your therapist. This is also the time to begin any hair treatments like keratin or colour, so they settle before the wedding. Begin a consistent home skincare routine with your therapist's guidance.", "Two months out: Schedule your bridal makeup trial. Bring your outfit swatches, jewellery and reference photos. Finalise the look so the wedding-day appointment is stress-free. Book hair spa every two weeks.", "One month out: Avoid any new treatments or products — this is not the time to experiment. Stick to what your skin knows. Get your final facial 5–7 days before the wedding. Avoid waxing or threading in the last 3 days.", "The week of: Hydrate well, sleep 8 hours, and avoid salt and alcohol to reduce puffiness. On the day, arrive with clean, moisturised skin. Your artist will handle the rest — relax and enjoy the most beautiful day."] },
+  1715→  { slug: "curly-hair-routine", title: "Caring for Curly Hair: A Stylist's Routine", excerpt: "Curls need moisture, gentle handling and the right cut. Here's how to keep your curls defined and frizz-free.", category: "Hair Care", author: "Ananya Rao", date: "Aug 28, 2025", readTime: "6 min read", imageKey: "galleryHaircut", imageIndex: 1, tags: ["Curly Hair", "Hair Care", "Routine"], content: ["Curly hair is drier than straight hair because natural oils from the scalp take longer to travel down the curl pattern. The foundation of curl care is moisture — lots of it, and often.", "Wash with a sulphate-free shampoo no more than twice a week. Sulphates strip natural oils that curls desperately need. Co-wash (conditioner-only wash) in between if your scalp feels fine.", "Apply a leave-in conditioner and a curl cream to soaking-wet hair, scrunching upward. Never towel-rub — use a cotton t-shirt or microfibre towel to gently squeeze out water. Diffuse on low or air-dry.", "Refresh curls on day two and three with a spray bottle of water and a little leave-in. Avoid touching dry curls — that causes frizz. Sleep on a silk pillowcase to reduce friction.", "Most importantly, get a cut specifically for curls. A dry cut, curl-by-curl, lets your stylist see each curl's natural pattern and shape your hair accordingly. Book with a curl-trained stylist every 10–12 weeks."] },
+  1716→  { slug: "festival-beauty-tips", title: "Festival-Proof Beauty: Looks That Last All Night", excerpt: "From sweat-proof makeup to quick touch-ups, here's how to stay radiant through every festival celebration.", category: "Trends", author: "Kavya Reddy", date: "Oct 20, 2025", readTime: "5 min read", imageKey: "galleryMakeup", imageIndex: 0, tags: ["Makeup", "Festival", "Long-wear"], content: ["Festival season means long hours, dancing and cameras — your beauty look needs to keep up. Here are our pro tips for festival-proof makeup.", "Start with a mattifying primer on the T-zone and a hydrating one on the cheeks. This balances oil control with a natural glow. Use a long-wear foundation and set with a thin layer of translucent powder only where you shine.", "For eyes, use a cream shadow as a base, then layer powder shadow on top — this doubles the wear. Waterproof mascara and liner are non-negotiable. Finish with a setting spray.", "Carry a small touch-up kit: blotting papers, a mini powder, your lipstick. Blot first, then powder — never powder over sweat, or you'll get a cakey finish.", "For hair, prep with a texturising spray so styles hold longer. An updo or half-up style survives dancing better than loose hair. Finish with a flexible-hold hairspray.", "Most importantly, hydrate from within. Drink water through the day — dehydrated skin looks dull no matter how good the makeup. Book a hydrating facial a few days before for that lit-from-within glow."] },
+  1717→  { slug: "hair-fall-solutions", title: "Hair Fall: What Actually Works", excerpt: "Stress, diet, hormones and scalp health all play a role. Here's an honest, expert guide to reducing hair fall.", category: "Wellness", author: "Rohan Kapoor", date: "Jul 15, 2025", readTime: "8 min read", imageKey: "blogHair", imageIndex: 0, tags: ["Hair Fall", "Scalp Care", "Wellness"], content: ["Hair fall is one of the most common concerns we hear — and one of the most misunderstood. First, some context: losing 50–100 hairs a day is normal. Noticeable thinning or clumps in the drain is not, and deserves attention.", "The causes are varied. Stress, post-illness shedding, thyroid imbalance, iron or vitamin D deficiency, post-pregnancy hormones and harsh styling can all trigger fall. Identify the trigger and you're halfway to a solution.", "Start with the basics: a balanced diet with enough protein, iron and biotin. Stay hydrated. Manage stress with sleep and movement. These alone can reduce fall within 3–4 months.", "Scalp health matters enormously. A monthly hair spa improves circulation and removes buildup. Use a gentle, sulphate-free shampoo. Avoid tight hairstyles that pull on the roots.", "If fall persists beyond three months despite good habits, see a dermatologist. Clinical causes like androgenetic alopecia need medical treatment, not salon care alone. We're happy to refer trusted specialists."] },
+  1718→  { slug: "facial-frequency-guide", title: "How Often Should You Really Get a Facial?", excerpt: "Monthly? Seasonally? The answer depends on your skin. Here's our therapist's guide to facial frequency.", category: "Skin Care", author: "Priya Shetty", date: "Jun 8, 2025", readTime: "4 min read", imageKey: "facial", imageIndex: 1, tags: ["Facials", "Skin Care", "Routine"], content: ["'How often should I get a facial?' is the question I hear most. The short answer: every 4–6 weeks for most skin types. Here's why — and the exceptions.", "Your skin renews itself roughly every 28 days. A facial timed to this cycle supports natural renewal, keeping skin clear, glowing and balanced. Monthly facials are the sweet spot for maintenance.", "If you're targeting a specific concern — acne, pigmentation, ageing — we may recommend a course of 6–8 weekly sessions, then drop to monthly maintenance. Your therapist will personalise this.", "Seasonal changes also matter. Book a hydrating facial at the start of winter, a brightening facial at the start of summer. Your skin's needs shift with the weather.", "And remember: the best facial is the one you'll actually book consistently. A monthly facial you keep beats a quarterly one you skip. Find a rhythm that fits your life and budget."] },
+  1719→  { slug: "scalp-care-guide", title: "Scalp Care Is the New Skin Care", excerpt: "A healthy scalp is the foundation of healthy hair. Here's how to care for yours — and why it matters.", category: "Hair Care", author: "Rohan Kapoor", date: "May 22, 2025", readTime: "5 min read", imageKey: "hairTreatment", imageIndex: 1, tags: ["Scalp", "Hair Care", "Wellness"], content: ["Your scalp is skin — and like the skin on your face, it needs care. A healthy scalp grows healthy hair. An unhealthy one sheds more, gets oily or flaky, and can even slow growth.", "Start by knowing your scalp type: oily, dry, balanced or sensitive. Your shampoo should match. Oily scalps benefit from a clarifying shampoo weekly; dry scalps need gentle, moisturising formulas.", "Exfoliate your scalp once a week with a scalp scrub or a chemical exfoliant. This removes product buildup and dead skin that can clog follicles. Be gentle — the scalp is delicate.", "Massage your scalp daily for 2 minutes. This boosts circulation, which feeds the follicles. A hair spa monthly takes this further with professional pressure-point techniques.", "Avoid hot water — it strips natural oils and can trigger irritation. Wash with warm or cool water. And never sleep with wet hair — it creates a damp environment that encourages bacteria and fungus."] },
+  1720→];
+  1721→
+  1722→/* ============================================================
+  1723→   FAQ (general)
+  1724→   ============================================================ */
+  1725→export interface Faq { q: string; a: string; category: string; }
+  1726→
+  1727→export const faqs: Faq[] = [
+  1728→  { category: "Booking", q: "How do I book an appointment?", a: "You can book online through our website, call us at +1 (415) 555-0142, or WhatsApp the same number. We recommend online booking for the fastest confirmation and to see real-time stylist availability." },
+  1729→  { category: "Booking", q: "Can I choose my stylist?", a: "Absolutely. You can pick any stylist based on their expertise, or let us recommend one for your service. Senior stylists and our Creative Director are in higher demand, so we recommend booking 1–2 weeks ahead." },
+  1730→  { category: "Booking", q: "Do you accept walk-ins?", a: "We do, subject to stylist availability. To avoid a wait, we always recommend booking ahead, especially on weekends and evenings." },
+  1731→  { category: "Booking", q: "How early should I arrive?", a: "Please arrive 5–10 minutes before your appointment to settle in and enjoy a complimentary beverage. First-time clients should arrive 10 minutes early for a brief consultation." },
+  1732→  { category: "Booking", q: "Can I book a group or bridal party?", a: "Yes! We host bridal parties, birthday groups and corporate pampering events. Please call or email us at least 2 weeks in advance to arrange." },
+  1733→  { category: "Pricing", q: "Are the prices on the website final?", a: "Prices shown are starting prices and vary by stylist seniority (Junior, Senior, Master, Director) and hair length or density. Your stylist will confirm the exact price after a free consultation before beginning any service." },
+  1734→  { category: "Pricing", q: "Do you offer student discounts?", a: "Yes — show a valid student ID Monday to Thursday and get 15% off haircuts, hair spa and nail services. See our Offers page for current promotions." },
+  1735→  { category: "Pricing", q: "What payment methods do you accept?", a: "We accept cash, all major cards (Visa, Mastercard, Amex), Apple Pay, Google Pay and contactless. Gift cards are available in any denomination." },
+  1736→  { category: "Pricing", q: "Do you offer price matching?", a: "We don't price-match, but we're transparent about our pricing and the expertise behind it. Our prices reflect premium products, certified stylists and a hygiene-first experience." },
+  1737→  { category: "Pricing", q: "Is there a service charge or gratuity?", a: "Gratuity is never required but always appreciated. There's no automatic service charge added to your bill." },
+  1738→  { category: "Cancellation", q: "What is your cancellation policy?", a: "We kindly ask for 4 hours' notice to cancel or reschedule. Repeated no-shows may require a deposit for future bookings. Bridal bookings have a separate policy shared at the time of booking." },
+  1739→  { category: "Cancellation", q: "Can I reschedule my appointment?", a: "Yes, free of charge with 4 hours' notice. Just call, WhatsApp or use the link in your confirmation message." },
+  1740→  { category: "Cancellation", q: "What if I'm running late?", a: "Call us — we'll do our best to accommodate. If you're more than 15 minutes late, we may need to shorten your service or reschedule to respect the next client's appointment." },
+  1741→  { category: "Services", q: "Are your products safe for sensitive skin?", a: "We use premium, salon-grade products and offer sensitive-skin alternatives for every service. Please inform your stylist of any allergies during consultation." },
+  1742→  { category: "Services", q: "Do you offer services for kids?", a: "Yes! We have a dedicated kids' haircut service for children aged 2–12, with patient stylists and a kid-friendly chair. We also offer gentle threading for teens." },
+  1743→  { category: "Services", q: "Do you provide bridal services at home or venue?", a: "Yes. Our bridal team travels across the Bay Area for weddings and related functions. Outstation travel is available on request — please mention this when booking." },
+  1744→  { category: "Services", q: "Can I get a consultation before booking a service?", a: "Yes, consultations are free and encouraged for colour, keratin and bridal services. Book a 10-minute slot and your stylist will assess your hair and recommend the right service." },
+  1745→  { category: "Services", q: "Do you do men's haircuts?", a: "Lumière is a women's salon, but we welcome all clients for most services. For men's-specific cuts, we're happy to recommend a partner barber." },
+  1746→  { category: "Hygiene", q: "What hygiene measures do you follow?", a: "All tools are sterilised in a UV steriliser between clients. Towels are single-use and laundered at 90°C. Wax is single-use, and nail tools are either disposable or autoclaved. Your safety is non-negotiable." },
+  1747→  { category: "Hygiene", q: "Can I bring my own products?", a: "We use premium, professional products chosen for results and safety. If you have a specific allergy or preference, please discuss with your stylist — we'll do our best to accommodate." },
+  1748→  { category: "Membership", q: "How does the membership work?", a: "Members pay a monthly fee for discounted services, complimentary treatments and priority booking. You can pause or cancel anytime with 30 days' notice — no lock-in." },
+  1749→  { category: "Membership", q: "Can I share my membership?", a: "Luxe and Élite members get a 'bring-a-friend' perk — your friend receives 20% off their first service. The membership itself is per person." },
+  1750→  { category: "Membership", q: "Do unused treatments roll over?", a: "Complimentary monthly treatments don't roll over, encouraging you to enjoy them each month. Unused service discounts don't apply — you simply get your discount on every service you book." },
+  1751→  { category: "Gift Cards", q: "Do you sell gift cards?", a: "Yes — digital and physical gift cards in any denomination. They never expire and can be used for any service or product. Order online or in-salon." },
+  1752→  { category: "Gift Cards", q: "Can I get a refund on a gift card?", a: "Gift cards are non-refundable but transferable — you can gift them to anyone. They never expire." },
+  1753→  { category: "Parking", q: "Is there parking nearby?", a: "Yes — we validate parking at the Octavia Street garage (first 2 hours free). There's also street parking on Hayes and parallel streets. Bike racks are available on Hayes." },
+  1754→];
+  1755→
+  1756→/* ============================================================
+  1757→   ABOUT — values, certifications, awards, brands, timeline
+  1758→   ============================================================ */
+  1759→export const salonValues = [
+  1760→  { title: "Care First", description: "Every service starts with a consultation. We listen, then we style.", icon: "heart" },
+  1761→  { title: "Honest Pricing", description: "Transparent pricing with no surprises. You approve before we begin.", icon: "shield" },
+  1762→  { title: "Hygiene, Always", description: "Single-use tools, UV-sterilised equipment and 90°C-laundered towels.", icon: "sparkles" },
+  1763→  { title: "Continuous Learning", description: "Our stylists train every quarter with global brands.", icon: "award" },
+  1764→];
+  1765→
+  1766→export const salonTimeline = [
+  1767→  { year: "2014", title: "Lumière opens", description: "Ananya Rao opens Lumière in Hayes Valley with 3 chairs and a vision." },
+  1768→  { year: "2016", title: "Bridal division launches", description: "Kavya Reddy joins to lead our now-famous bridal team." },
+  1769→  { year: "2018", title: "Skin & spa suite", description: "We expand with private treatment rooms for facials and spa therapies." },
+  1770→  { year: "2020", title: "Hygiene-first commitment", description: "We invest in hospital-grade sterilisation and single-use protocols." },
+  1771→  { year: "2022", title: "Awards & recognition", description: "Named Best Salon in Hayes Valley and L'Oréal Colour Salon of the Year." },
+  1772→  { year: "2024", title: "640+ brides styled", description: "Our bridal team celebrates a milestone and counting." },
+  1773→];
+  1774→
+  1775→export const certifications = [
+  1776→  "L'Oréal Professionnel Partner Salon",
+  1777→  "Wella Master Studio",
+  1778→  "Kérastase Preferred Salon",
+  1779→  "CIDESCO Accredited Skin Clinic",
+  1780→  "Dermalogica Skin Bar Partner",
+  1781→  "Olaplex Salon Certified",
+  1782→];
+  1783→
+  1784→export const awards = [
+  1785→  { year: "2024", title: "Best Salon in Hayes Valley — SF Beauty Awards" },
+  1786→  { year: "2023", title: "Bridal Artist of the Year (Kavya Reddy) — Vogue" },
+  1787→  { year: "2022", title: "Colour Salon of the Year — L'Oréal Trophy" },
+  1788→  { year: "2022", title: "Top 10 Salons in San Francisco — Wellness Mirror" },
+  1789→  { year: "2021", title: "Best Facial in SF — SF Weekly" },
+  1790→  { year: "2020", title: "Hygiene Excellence Award — Beauty Industry Council" },
+  1791→];
+  1792→
+  1793→export const brandsUsed = [
+  1794→  "L'Oréal Professionnel", "Kérastase", "Wella Professionals", "Schwarzkopf BC",
+  1795→  "Olaplex", "Oribe", "MAC Cosmetics", "Bobbi Brown", "Charlotte Tilbury",
+  1796→  "Dermalogica", "Image Skincare", "O3+", "OPI", "Essie", "Forest Essentials", "Kama Ayurveda",
+  1797→];
+  1798→
+  1799→export const sustainabilityInitiatives = [
+  1800→  { title: "Refill programme", description: "Bring back empty product bottles for $2 off your refill." },
+  1801→  { title: "Green energy", description: "Our salon runs on 100% renewable electricity." },
+  1802→  { title: "Towel recycling", description: "Retired towels are donated to local animal shelters." },
+  1803→  { title: "Cruelty-free", description: "We prioritise cruelty-free and vegan product lines." },
+  1804→];
+  1805→
+  1806→export const communityWork = [
+  1807→  { title: "Women's shelter partnerships", description: "Quarterly free grooming and confidence sessions at Bay Area women's shelters." },
+  1808→  { title: "Vocational training", description: "A portion of every bridal package funds vocational training for women re-entering the workforce." },
+  1809→  { title: "Student mentorship", description: "We offer paid internships to cosmetology students from local schools each quarter." },
+  1810→  { title: "Beauty for all", description: "Monthly free haircut days for seniors and those experiencing financial hardship." },
+  1811→];
+  1812→
+  1813→export const careers = [
+  1814→  { title: "Senior Hair Stylist", location: "Hayes Valley, San Francisco", type: "Full-time", experience: "5+ years", description: "Lead a chair at SF's most-loved salon. L'Oréal or Wella certification preferred. We offer the city's best commission structure and ongoing international training." },
+  1815→  { title: "Bridal Makeup Artist", location: "Hayes Valley, San Francisco", type: "Full-time / Freelance", experience: "3+ years", description: "Join Kavya's bridal team. Must have a strong portfolio of bridal and HD makeup. Wedding-season workload with premium compensation." },
+  1816→  { title: "Skin Therapist", location: "Hayes Valley, San Francisco", type: "Full-time", experience: "2+ years", description: "CIDESCO or Dermalogica certification preferred. Deliver facials, skin analysis and spa therapies to our discerning clientele." },
+  1817→  { title: "Nail Artist", location: "Hayes Valley, San Francisco", type: "Full-time", experience: "2+ years", description: "Lead our nail studio. Must be skilled in gel, extensions and nail art. OPI or Gelish certification preferred." },
+  1818→  { title: "Salon Receptionist", location: "Hayes Valley, San Francisco", type: "Full-time", experience: "1+ years", description: "Be the warm first impression of Lumière. Manage bookings, greet clients and keep the front-of-house running smoothly." },
+  1819→  { title: "Cosmetology Intern", location: "Hayes Valley, San Francisco", type: "Internship", experience: "Student", description: "Paid quarterly internship for cosmetology students. Shadow senior stylists, assist on the floor, and build your skills." },
+  1820→];
+  1821→
