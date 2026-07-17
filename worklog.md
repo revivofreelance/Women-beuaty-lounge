@@ -339,3 +339,22 @@ Stage Summary:
 - HTML content: 248,121 bytes (was 0). Title "Lumière Beauty Lounge" present.
 - Browser: 9,387 chars body text, navbar (9 links), hero ("timeless care") — all rendering.
 - Radix hydration warning: silenced via suppressHydrationWarning (cosmetic only, no functional impact).
+
+---
+Task ID: FIX-SANDBOX-BLANK-PAGE
+Agent: main (Z.ai Code)
+Task: Diagnose and fix blank page / sandbox inactivity
+
+Work Log:
+- Diagnosed: dev server was not running (sandbox was inactive, process killed).
+- Root cause of server dying: the "dev" script in package.json used "next dev -p 3000 2>&1 | tee dev.log" — the tee pipe caused the process to receive SIGPIPE when the parent shell exited, killing the server after ~15s.
+- Fix: removed "| tee dev.log" from the dev script so the server runs as a direct process without a pipe dependency.
+- Also removed the ClientShell wrapper (from previous fix) that was causing 0-byte HTML output — reverted to direct SiteShell with suppressHydrationWarning.
+- Restarted server with nohup.
+
+Stage Summary:
+- HTTP 200 on all routes: /, /services, /pricing, /team, /gallery, /bridal, /book.
+- HTML content: 248,124 bytes (was 0/blank).
+- Title: "Lumière Beauty Lounge — Premier Women's Salon & Spa".
+- Content verified: 29x "Lumière", "timeless care", "Book Appointment" (4x), "Services" (4x), "Pricing" (2x), "Meet the team".
+- Note: sandbox may kill background processes after ~15s of inactivity. If the page goes blank again, the server needs to be restarted with: cd /home/z/my-project && nohup npx next dev -p 3000 > /tmp/dev.log 2>&1 &
