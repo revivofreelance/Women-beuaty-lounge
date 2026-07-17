@@ -3,7 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
-import { ClientShell } from "@/components/site/client-shell";
+import { SiteShell } from "@/components/site/site-shell";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -67,7 +67,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${playfair.variable} font-sans antialiased bg-background text-foreground`}
       >
-        <ClientShell>{children}</ClientShell>
+        <SiteShell>{children}</SiteShell>
         <Toaster />
         <SonnerToaster position="top-center" richColors closeButton />
       </body>

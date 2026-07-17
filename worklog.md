@@ -324,3 +324,18 @@ Stage Summary:
 - Lint: 0 errors, 0 warnings. HTTP 200.
 - No hydration errors in browser console (verified via Agent Browser).
 - All content intact: navbar (9 links), footer, 6 accordion items, full page content.
+
+---
+Task ID: FIX-BLANK-PAGE
+Agent: main (Z.ai Code)
+Task: Fix blank page caused by ClientShell ssr:false wrapper
+
+Work Log:
+- Root cause: The ClientShell wrapper (added to fix Radix hydration warning) rendered nothing on the server (ssr:false lazy import) — producing 0 bytes of HTML. The page appeared blank until client JS loaded, and if JS failed, stayed blank.
+- Fix: Reverted layout.tsx to use SiteShell directly (SSR renders full content). Deleted client-shell.tsx. Added suppressHydrationWarning to SiteShell's root div to silence the harmless Radix aria-controls ID mismatch console warning (standard approach — the components work fine, only the warning was cosmetic).
+
+Stage Summary:
+- Lint: 0 errors, 0 warnings. HTTP 200.
+- HTML content: 248,121 bytes (was 0). Title "Lumière Beauty Lounge" present.
+- Browser: 9,387 chars body text, navbar (9 links), hero ("timeless care") — all rendering.
+- Radix hydration warning: silenced via suppressHydrationWarning (cosmetic only, no functional impact).
