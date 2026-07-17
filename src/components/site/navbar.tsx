@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSalonStore } from "@/lib/store";
-import { serviceCategories } from "@/lib/salon-data";
 import { cn } from "@/lib/utils";
 import {
   Menu, CalendarHeart, ChevronDown, Sparkles, Phone,
@@ -22,38 +21,13 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { label: "Home", href: "/" },
-  {
-    label: "Services",
-    href: "/services",
-    children: serviceCategories.slice(0, 8).map((c) => ({
-      label: c.name,
-      href: "/services",
-      description: c.blurb,
-    })),
-  },
+  { label: "Services", href: "/services" },
   { label: "Bridal", href: "/bridal" },
   { label: "Gallery", href: "/gallery" },
-  {
-    label: "Pricing",
-    href: "/pricing",
-    children: [
-      { label: "Service Pricing", href: "/pricing", description: "Transparent à la carte prices" },
-      { label: "Packages", href: "/packages", description: "Curated bundles & savings" },
-      { label: "Offers", href: "/offers", description: "Current promotions & discounts" },
-      { label: "Membership", href: "/membership", description: "Member perks & monthly plans" },
-    ],
-  },
+  { label: "Pricing", href: "/pricing" },
   { label: "Team", href: "/team" },
-  {
-    label: "About",
-    href: "/about",
-    children: [
-      { label: "Our Story", href: "/about", description: "Meet Lumière Beauty Lounge" },
-      { label: "Beauty Tips & Blog", href: "/blog", description: "Expert guides & trends" },
-      { label: "FAQs", href: "/faq", description: "Answers to common questions" },
-      { label: "Careers", href: "/careers", description: "Join our team" },
-    ],
-  },
+  { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
