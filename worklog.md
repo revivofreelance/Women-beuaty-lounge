@@ -309,3 +309,18 @@ Stage Summary:
 - Navbar: 9 plain links, 0 dropdowns (verified via Agent Browser — all hasDropdown: false).
 - Services page: 27 service card links, 21 shine effects, stats band, trust band, sticky search, category counts, "View details" hover pills — all confirmed.
 - Service detail pages already comprehensive (overview, process timeline, benefits, suitability, prep, aftercare, products, add-ons, tiered pricing, gallery, FAQ, results, recommended stylist, related services).
+
+---
+Task ID: FIX-RADIX-HYDRATION
+Agent: main (Z.ai Code)
+Task: Fix Radix UI hydration warning (server/client ID mismatch on accordion + sheet)
+
+Work Log:
+- Root cause: Radix UI components (Sheet in Navbar, Accordion in FAQ) generate random IDs via useId that differ between server and client renders. The error showed aria-controls="radix-_R_3plb_" (server) vs "radix-_R_f5lb_" (client) — a known Radix + Next.js SSR issue.
+- Created ClientShell wrapper (src/components/site/client-shell.tsx): renders children bare on server, then mounts the full SiteShell (with all Radix components) only after client-side mount. Uses lazy() + Suspense for code-splitting.
+- Updated layout.tsx to use ClientShell instead of SiteShell directly.
+
+Stage Summary:
+- Lint: 0 errors, 0 warnings. HTTP 200.
+- No hydration errors in browser console (verified via Agent Browser).
+- All content intact: navbar (9 links), footer, 6 accordion items, full page content.
