@@ -15,7 +15,7 @@ import { BeforeAfterSlider } from "@/components/site/before-after-slider";
 import {
   CalendarHeart, Phone, MapPin, Clock, ArrowRight, Sparkles,
   Heart, ShieldCheck, Leaf, Award, Users, Quote, CheckCircle2,
-  ArrowUpRight, Wand2, Instagram, Scissors,
+  ArrowUpRight, Wand2, Instagram, Scissors, Star,
 } from "lucide-react";
 
 export default function HomePage() {
@@ -135,7 +135,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-            <Link href="/services"><Button variant="outline" className="rounded-full">View all services <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
+            <Link href="/services"><Button variant="outline" className="group rounded-full">View all services <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link>
           </div>
         </div>
       </section>
@@ -184,18 +184,29 @@ export default function HomePage() {
             {featuredStylists.map((st, i) => (
               <Reveal key={st.slug} delay={i * 80}>
                 <Link href={`/team/${st.slug}`}>
-                  <Card className="group h-full cursor-pointer overflow-hidden border-border/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5">
+                  <Card className="group h-full cursor-pointer overflow-hidden border-border/70 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10">
                     <div className="relative aspect-[3/4] overflow-hidden">
-                      <img src={getImage(st.imageKey, st.imageIndex)} alt={st.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/20 to-transparent" />
+                      <img src={getImage(st.imageKey, st.imageIndex)} alt={st.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/30 to-transparent transition-opacity duration-500 group-hover:from-foreground/95" />
+                      {/* Shine sweep */}
+                      <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+                      {/* Top-right rating badge that appears on hover */}
+                      <div className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-background/90 px-2.5 py-1 text-xs font-bold text-foreground opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:opacity-100">
+                        <Star className="h-3 w-3 fill-salon-gold text-salon-gold" />
+                        {st.rating}
+                      </div>
                       <div className="absolute bottom-0 left-0 right-0 p-4 text-background">
                         <p className="text-xs uppercase tracking-wider text-background/70">{st.position}</p>
                         <h3 className="font-serif text-lg font-semibold">{st.name}</h3>
                         <div className="mt-1 flex items-center gap-1.5"><Stars rating={st.rating} size={12} /><span className="text-xs text-background/80">{st.rating} · {st.reviews}</span></div>
+                        {/* Hover-reveal "View profile" pill */}
+                        <div className="mt-2 flex items-center gap-1 text-xs font-medium text-salon-gold opacity-0 transition-all duration-500 group-hover:opacity-100">
+                          View profile <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+                        </div>
                       </div>
                     </div>
                     <CardContent className="p-4">
-                      <div className="flex flex-wrap gap-1.5">{st.expertise.slice(0, 2).map((e) => (<Badge key={e} variant="secondary" className="text-xs">{e}</Badge>))}</div>
+                      <div className="flex flex-wrap gap-1.5">{st.expertise.slice(0, 2).map((e) => (<Badge key={e} variant="secondary" className="text-xs transition-colors group-hover:bg-primary/10 group-hover:text-primary">{e}</Badge>))}</div>
                     </CardContent>
                   </Card>
                 </Link>
@@ -203,7 +214,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-            <Link href="/team"><Button variant="outline" className="rounded-full">Meet the whole team <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
+            <Link href="/team"><Button variant="outline" className="rounded-full group">Meet the whole team <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link>
           </div>
         </div>
       </section>
@@ -223,7 +234,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-10 flex justify-center">
-            <Link href="/gallery"><Button variant="outline" className="rounded-full border-background/30 text-background hover:bg-background/10 hover:text-background">See full gallery <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
+            <Link href="/gallery"><Button variant="outline" className="group rounded-full border-background/30 text-background hover:bg-background/10 hover:text-background">See full gallery <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link>
           </div>
         </div>
       </section>
@@ -235,12 +246,15 @@ export default function HomePage() {
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {testimonials.slice(0, 6).map((t, i) => (
               <Reveal key={t.id} delay={i * 70}>
-                <Card className="h-full border-border/70">
+                <Card className="group h-full border-border/70 transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5">
                   <CardContent className="flex h-full flex-col p-6">
-                    <div className="flex items-center justify-between"><Quote className="h-8 w-8 text-primary/30" /><Badge variant="secondary" className="text-xs">{t.source}</Badge></div>
+                    <div className="flex items-center justify-between">
+                      <Quote className="h-8 w-8 text-primary/30 transition-colors duration-300 group-hover:text-primary/60" />
+                      <Badge variant="secondary" className="text-xs transition-colors group-hover:bg-primary/10 group-hover:text-primary">{t.source}</Badge>
+                    </div>
                     <p className="mt-4 flex-1 text-pretty text-sm leading-relaxed text-foreground/85">"{t.text}"</p>
                     <div className="mt-5 flex items-center gap-3 border-t border-border/60 pt-4">
-                      <img src={getImage(t.imageKey, t.imageIndex)} alt={t.name} className="h-10 w-10 rounded-full object-cover" />
+                      <img src={getImage(t.imageKey, t.imageIndex)} alt={t.name} className="h-10 w-10 rounded-full object-cover ring-2 ring-transparent transition-all duration-300 group-hover:ring-primary/30" />
                       <div className="flex-1"><p className="text-sm font-semibold">{t.name}</p><p className="text-xs text-muted-foreground">{t.service} · {t.date}</p></div>
                       <Stars rating={t.rating} size={12} />
                     </div>
@@ -259,27 +273,33 @@ export default function HomePage() {
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {featuredPackages.map((p, i) => (
               <Reveal key={p.slug} delay={i * 80}>
-                <Card className={`relative h-full overflow-hidden border-border/70 ${p.popular ? "ring-2 ring-primary" : ""}`}>
+                <Card className={`group relative h-full overflow-hidden border-border/70 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10 ${p.popular ? "ring-2 ring-primary" : ""}`}>
                   {p.popular && (<div className="absolute right-4 top-4 z-10"><Badge className="bg-primary text-primary-foreground">Most popular</Badge></div>)}
                   <div className="relative aspect-[16/10] overflow-hidden">
-                    <img src={getImage(p.imageKey, p.imageIndex)} alt={p.name} className="h-full w-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 to-transparent" />
+                    <img src={getImage(p.imageKey, p.imageIndex)} alt={p.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 to-transparent transition-opacity duration-500 group-hover:from-foreground/85" />
+                    {/* Shine sweep */}
+                    <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
                     <div className="absolute bottom-3 left-4 text-background"><span className="text-xs uppercase tracking-wider text-background/80">{p.duration}</span></div>
+                    {/* Hover-reveal savings badge */}
+                    <div className="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-full bg-salon-gold px-2.5 py-1 text-xs font-bold text-foreground opacity-0 transition-all duration-500 group-hover:opacity-100" style={{ marginTop: p.popular ? "2rem" : "0" }}>
+                      <Sparkles className="h-3 w-3" /> Save {p.save}%
+                    </div>
                   </div>
                   <CardContent className="p-6">
                     <h3 className="font-serif text-xl font-semibold">{p.name}</h3>
                     <p className="mt-1.5 text-sm text-muted-foreground">{p.description}</p>
-                    <ul className="mt-4 space-y-2">{p.services.slice(0, 4).map((s) => (<li key={s} className="flex items-start gap-2 text-sm"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" /><span className="text-foreground/80">{s}</span></li>))}</ul>
+                    <ul className="mt-4 space-y-2">{p.services.slice(0, 4).map((s) => (<li key={s} className="flex items-start gap-2 text-sm"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary transition-transform duration-300 group-hover:scale-110" /><span className="text-foreground/80">{s}</span></li>))}</ul>
                     <div className="mt-5 flex items-end justify-between border-t border-border/60 pt-4">
                       <div><span className="text-xs text-muted-foreground line-through">${p.originalPrice}</span><p className="font-serif text-2xl font-bold text-primary">${p.price}</p><span className="text-xs font-medium text-green-600">Save {p.save}%</span></div>
-                      <Button size="sm" onClick={() => openBooking({ service: p.slug })} className="rounded-full bg-primary">Book</Button>
+                      <Button size="sm" onClick={() => openBooking({ service: p.slug })} className="rounded-full bg-primary transition-transform duration-300 group-hover:scale-105">Book</Button>
                     </div>
                   </CardContent>
                 </Card>
               </Reveal>
             ))}
           </div>
-          <div className="mt-10 flex justify-center"><Link href="/packages"><Button variant="outline" className="rounded-full">View all packages <ArrowRight className="ml-2 h-4 w-4" /></Button></Link></div>
+          <div className="mt-10 flex justify-center"><Link href="/packages"><Button variant="outline" className="group rounded-full">View all packages <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link></div>
         </div>
       </section>
 
@@ -290,23 +310,25 @@ export default function HomePage() {
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {featuredOffers.map((o, i) => (
               <Reveal key={o.id} delay={i * 80}>
-                <Card className="group h-full overflow-hidden border-border/70 transition-shadow hover:shadow-lg">
+                <Card className="group h-full overflow-hidden border-border/70 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10">
                   <div className="relative aspect-[16/10] overflow-hidden">
-                    <img src={getImage(o.imageKey, o.imageIndex)} alt={o.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-tr from-foreground/80 to-foreground/20" />
-                    <div className="absolute left-4 top-4"><Badge className="bg-salon-gold text-foreground">{o.badge}</Badge></div>
+                    <img src={getImage(o.imageKey, o.imageIndex)} alt={o.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-gradient-to-tr from-foreground/80 to-foreground/20 transition-opacity duration-500 group-hover:from-foreground/90" />
+                    {/* Shine sweep */}
+                    <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+                    <div className="absolute left-4 top-4"><Badge className="bg-salon-gold text-foreground transition-transform duration-300 group-hover:scale-110">{o.badge}</Badge></div>
                     <div className="absolute bottom-4 left-4 right-4"><p className="font-serif text-2xl font-bold text-background">{o.discount}</p><p className="text-sm text-background/85">{o.title}</p></div>
                   </div>
                   <CardContent className="p-5">
                     <p className="text-sm text-muted-foreground">{o.description}</p>
-                    <div className="mt-4 flex items-center justify-between rounded-lg bg-secondary/60 px-3 py-2"><span className="text-xs text-muted-foreground">Code</span><code className="font-mono text-sm font-semibold text-primary">{o.code}</code></div>
+                    <div className="mt-4 flex items-center justify-between rounded-lg bg-secondary/60 px-3 py-2 transition-colors group-hover:bg-primary/5"><span className="text-xs text-muted-foreground">Code</span><code className="font-mono text-sm font-semibold text-primary transition-transform duration-300 group-hover:scale-105">{o.code}</code></div>
                     <p className="mt-2 text-xs text-muted-foreground">{o.validUntil}</p>
                   </CardContent>
                 </Card>
               </Reveal>
             ))}
           </div>
-          <div className="mt-10 flex justify-center"><Link href="/offers"><Button variant="outline" className="rounded-full">See all offers <ArrowRight className="ml-2 h-4 w-4" /></Button></Link></div>
+          <div className="mt-10 flex justify-center"><Link href="/offers"><Button variant="outline" className="group rounded-full">See all offers <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link></div>
         </div>
       </section>
 
@@ -315,7 +337,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Premium brands we trust</p></Reveal>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-            {brandsUsed.map((b, i) => (<Reveal key={b} delay={i * 40}><span className="font-serif text-lg font-medium text-foreground/70 transition-colors hover:text-primary sm:text-xl">{b}</span></Reveal>))}
+            {brandsUsed.map((b, i) => (<Reveal key={b} delay={i * 40}><span className="font-serif text-lg font-medium text-foreground/70 transition-all duration-300 hover:scale-110 hover:text-primary sm:text-xl">{b}</span></Reveal>))}
           </div>
         </div>
       </section>
@@ -327,9 +349,11 @@ export default function HomePage() {
           <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {instagramShots.map((src, i) => (
               <Reveal key={i} delay={i * 50}>
-                <a href={salonInfo.social.instagram} target="_blank" rel="noopener noreferrer" className="group relative block aspect-square overflow-hidden rounded-xl">
-                  <img src={src} alt={`Instagram post ${i + 1}`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                  <div className="absolute inset-0 flex items-center justify-center bg-foreground/60 opacity-0 transition-opacity group-hover:opacity-100"><Instagram className="h-6 w-6 text-background" /></div>
+                <a href={salonInfo.social.instagram} target="_blank" rel="noopener noreferrer" className="group relative block aspect-square overflow-hidden rounded-xl ring-2 ring-transparent transition-all duration-500 hover:ring-primary/40 hover:shadow-xl">
+                  <img src={src} alt={`Instagram post ${i + 1}`} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 flex items-center justify-center bg-foreground/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <Instagram className="h-6 w-6 text-background transition-transform duration-300 group-hover:scale-125" />
+                  </div>
                 </a>
               </Reveal>
             ))}
@@ -345,14 +369,16 @@ export default function HomePage() {
             {blogPosts.slice(0, 3).map((p, i) => (
               <Reveal key={p.slug} delay={i * 80}>
                 <Link href={`/blog/${p.slug}`}>
-                  <Card className="group h-full cursor-pointer overflow-hidden border-border/70 transition-all hover:-translate-y-1 hover:shadow-lg">
+                  <Card className="group h-full cursor-pointer overflow-hidden border-border/70 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10">
                     <div className="relative aspect-[16/10] overflow-hidden">
-                      <img src={getImage(p.imageKey, p.imageIndex)} alt={p.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                      <Badge className="absolute left-3 top-3 bg-background/90 text-foreground hover:bg-background">{p.category}</Badge>
+                      <img src={getImage(p.imageKey, p.imageIndex)} alt={p.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                      {/* Shine sweep */}
+                      <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+                      <Badge className="absolute left-3 top-3 bg-background/90 text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">{p.category}</Badge>
                     </div>
                     <CardContent className="p-5">
                       <div className="flex items-center gap-2 text-xs text-muted-foreground"><span>{p.date}</span><span>·</span><span className="flex items-center gap-1"><Clock className="h-3 w-3" />{p.readTime}</span></div>
-                      <h3 className="mt-2 font-serif text-lg font-semibold leading-snug">{p.title}</h3>
+                      <h3 className="mt-2 font-serif text-lg font-semibold leading-snug transition-colors group-hover:text-primary">{p.title}</h3>
                       <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{p.excerpt}</p>
                       <p className="mt-4 text-xs text-muted-foreground">By {p.author}</p>
                     </CardContent>
@@ -361,7 +387,7 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
-          <div className="mt-10 flex justify-center"><Link href="/blog"><Button variant="outline" className="rounded-full">Read the blog <ArrowRight className="ml-2 h-4 w-4" /></Button></Link></div>
+          <div className="mt-10 flex justify-center"><Link href="/blog"><Button variant="outline" className="group rounded-full">Read the blog <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link></div>
         </div>
       </section>
 
@@ -377,7 +403,7 @@ export default function HomePage() {
               </AccordionItem>
             ))}
           </Accordion>
-          <div className="mt-8 flex justify-center"><Link href="/faq"><Button variant="outline" className="rounded-full">View all FAQs <ArrowRight className="ml-2 h-4 w-4" /></Button></Link></div>
+          <div className="mt-8 flex justify-center"><Link href="/faq"><Button variant="outline" className="group rounded-full">View all FAQs <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link></div>
         </div>
       </section>
 
