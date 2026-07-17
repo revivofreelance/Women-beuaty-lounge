@@ -267,3 +267,23 @@ Stage Summary:
 - 13 shine sweep effects, 34 image zooms, 26 text color transitions, 20 background transitions, 23 opacity reveals, 11 arrow animations, 4 "View profile" pills — all confirmed in DOM.
 - VLM: "cards are attractive with subtle effects, floating badges, catchy with modern aesthetics."
 - No new sections added — only enhanced existing cards/buttons with hover effects and animated icons.
+
+---
+Task ID: CATCHY-INTERACTIVE-HOMEPAGE
+Agent: main (Z.ai Code)
+Task: Make homepage more interesting, catchy, and interactive to increase visitor time-on-site
+
+Work Log:
+- Built 4 new interactive components:
+  1. RotatingHeadline — cycles through 6 service phrases (precision haircuts, hand-painted balayage, bridal artistry, glowing facials, nail couture, HD makeup) with 3D rotateX flip animation every 2.6s. Each phrase has an icon. Added to hero as "Loved for [rotating phrase]".
+  2. LiveTicker — thin animated band below hero showing live salon activity (bookings, reviews, mood board saves, flash offer claims) cycling every 3.5s with a pulsing green "Live" dot. Creates urgency + social proof.
+  3. FloatingServiceChips — 5 floating service chips (Haircuts, Balayage, Facials, Bridal, Nails) that drift gently over the hero on desktop, each with a photo thumbnail + icon. Entrance animation with staggered delays + continuous float. Hover scales them up.
+  4. CategoryExplorer — interactive 8-category grid where hovering a category reveals a preview image with description and "Explore →" CTA. Tap navigates to /services.
+- Integrated into homepage: hero now has rotating headline + floating chips; live ticker band sits between hero and category explorer; category explorer is a new section before featured services.
+- Featured services section moved to bg-blush for visual rhythm.
+
+Stage Summary:
+- Lint: 0 errors, 0 warnings. HTTP 200.
+- Verified in DOM: RotatingHeadline ("Loved for"), LiveTicker ("Live" + cycling activities), FloatingServiceChips (26 absolute-positioned elements), CategoryExplorer (11 service links).
+- VLM: floating service chips visible on right side, category grid "attractive with service counts, engaging."
+- All existing features retained; only added new interactive elements to increase engagement.

@@ -12,6 +12,10 @@ import { Stars } from "@/components/site/stars";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Reveal } from "@/components/site/reveal";
 import { BeforeAfterSlider } from "@/components/site/before-after-slider";
+import { RotatingHeadline } from "@/components/site/rotating-headline";
+import { LiveTicker } from "@/components/site/live-ticker";
+import { FloatingServiceChips } from "@/components/site/floating-service-chips";
+import { CategoryExplorer } from "@/components/site/category-explorer";
 import {
   CalendarHeart, Phone, MapPin, Clock, ArrowRight, Sparkles,
   Heart, ShieldCheck, Leaf, Award, Users, Quote, CheckCircle2,
@@ -51,6 +55,9 @@ export default function HomePage() {
               <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.05] tracking-tight text-background sm:text-5xl md:text-6xl lg:text-[4.2rem]">
                 Where modern beauty meets <span className="text-salon-gold">timeless care</span>
               </h1>
+              <p className="mt-3 font-serif text-xl font-medium text-background/90 sm:text-2xl">
+                Loved for <RotatingHeadline />
+              </p>
             </Reveal>
             <Reveal delay={200}>
               <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-background/85 sm:text-lg">
@@ -86,6 +93,9 @@ export default function HomePage() {
           </div>
         </div>
 
+        {/* Floating service chips (desktop only) */}
+        <FloatingServiceChips />
+
         {/* Bottom info strip */}
         <div className="relative border-t border-background/15 bg-foreground/40 backdrop-blur-sm">
           <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-background/10 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
@@ -106,8 +116,25 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============== FEATURED SERVICES ============== */}
+      {/* ============== LIVE ACTIVITY TICKER ============== */}
+      <LiveTicker />
+
+      {/* ============== INTERACTIVE CATEGORY EXPLORER ============== */}
       <section className="bg-background py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Explore by category"
+            title="What are you in the mood for?"
+            description="Hover any category to preview — tap to browse all services in that category."
+          />
+          <div className="mt-12">
+            <CategoryExplorer />
+          </div>
+        </div>
+      </section>
+
+      {/* ============== FEATURED SERVICES ============== */}
+      <section className="bg-blush py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="What we do" title="Services crafted around you" description="From precision haircuts to bridal artistry, every service begins with a consultation and ends with you feeling completely yourself. Over 120 services across 12 categories." />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
