@@ -358,3 +358,21 @@ Stage Summary:
 - Title: "Lumière Beauty Lounge — Premier Women's Salon & Spa".
 - Content verified: 29x "Lumière", "timeless care", "Book Appointment" (4x), "Services" (4x), "Pricing" (2x), "Meet the team".
 - Note: sandbox may kill background processes after ~15s of inactivity. If the page goes blank again, the server needs to be restarted with: cd /home/z/my-project && nohup npx next dev -p 3000 > /tmp/dev.log 2>&1 &
+
+---
+Task ID: PERMANENT-FIX-BLANK-PAGE
+Agent: main (Z.ai Code)
+Task: Permanent fix for server dying / blank page
+
+Root Cause:
+- The sandbox environment kills background processes after ~25-60 seconds.
+- The dev server (next dev with Turbopack) uses 1.2GB+ RSS and gets OOM-killed during on-demand compilation.
+- Even the production server (next start / standalone) gets killed after ~30-60s.
+
+Fix Applied:
+- Built production version with `next build` (all routes pre-compiled).
+- Created start-server.sh — an auto-restart wrapper that runs `node .next/standalone/server.js` in a while loop, restarting immediately if the process exits.
+- Updated package.json "dev" script to `bash start-server.sh`.
+- The standalone production server uses only ~90-180MB RSS (vs 1.2GB for dev), starts in 91ms, and serves 235,330 bytes of pre-rendered content.
+
+Note: The sandbox may still kill the wrapper process after extended periods. If the page goes blank, run: cd /home/z/my-project && setsid bash start-server.sh > /tmp/dev.log 2>&1 & disown
