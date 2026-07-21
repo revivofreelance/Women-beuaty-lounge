@@ -107,7 +107,7 @@ export default function PricingPage() {
       </section>
 
       {/* ============== STYLIST TIER EXPLAINER ============== */}
-      <section className="bg-background py-10">
+      <section className="bg-background py-6 md:py-8 lg:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mb-8 text-center">
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-salon-rose">
@@ -115,7 +115,7 @@ export default function PricingPage() {
               Stylist seniority
               <span className="h-px w-6 bg-salon-rose/50" />
             </span>
-            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-3 font-serif font-semibold tracking-tight text-foreground text-xl md:text-2xl lg:text-3xl">
               Pricing by stylist seniority
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -130,7 +130,7 @@ export default function PricingPage() {
             {stylistTiers.map((tier, i) => (
               <Reveal key={tier.tier} delay={i * 80}>
                 <Card className="h-full border-border/70 bg-card hover:-translate-y-1 hover:shadow-md">
-                  <CardContent className="flex h-full flex-col p-5">
+                  <CardContent className="flex h-full flex-col p-3 md:p-4 lg:p-5">
                     <div className="mb-3 flex items-center gap-2">
                       <span className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-xs font-bold text-primary">
                         {i + 1}
@@ -157,7 +157,7 @@ export default function PricingPage() {
       </section>
 
       {/* ============== PRICING TABLES BY CATEGORY ============== */}
-      <section className="bg-background py-14 sm:py-16">
+      <section className="bg-background py-6 md:py-10 lg:py-14">
         <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
           {serviceCategories.map((cat) => {
             const catServices = services.filter(
@@ -171,7 +171,7 @@ export default function PricingPage() {
                   {/* Category header */}
                   <div className="flex flex-col gap-2 border-b border-border/60 pb-5 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                      <h3 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                      <h3 className="font-serif font-semibold tracking-tight text-foreground text-lg md:text-xl lg:text-2xl">
                         {cat.name}
                       </h3>
                       <p className="mt-1 max-w-xl text-sm text-muted-foreground">
@@ -261,7 +261,7 @@ export default function PricingPage() {
       <section className="bg-background pb-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="rounded-2xl border border-dashed border-border bg-secondary/30 p-6 sm:p-8">
+            <div className="rounded-2xl border border-dashed border-border bg-secondary/30 p-4 md:p-5 lg:p-6">
               <h3 className="font-serif text-xl font-semibold text-foreground">
                 A note on pricing
               </h3>
@@ -297,7 +297,7 @@ export default function PricingPage() {
       </section>
 
       {/* ============== PACKAGES TEASER ============== */}
-      <section className="border-t border-border/60 bg-blush py-16 sm:py-20">
+      <section className="border-t border-border/60 bg-blush py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Save more"
@@ -326,7 +326,7 @@ export default function PricingPage() {
                       Save {p.save}%
                     </Badge>
                   </div>
-                  <CardContent className="flex flex-col gap-3 p-5">
+                  <CardContent className="flex flex-col gap-3 p-3 md:p-4 lg:p-5">
                     <h4 className="font-serif text-xl font-semibold text-foreground">
                       {p.name}
                     </h4>
@@ -337,7 +337,7 @@ export default function PricingPage() {
                       <span className="text-sm text-muted-foreground line-through">
                         ${p.originalPrice}
                       </span>
-                      <span className="font-serif text-2xl font-bold text-primary">
+                      <span className="font-serif font-bold text-primary text-lg md:text-xl lg:text-2xl">
                         ${p.price}
                       </span>
                       <Badge

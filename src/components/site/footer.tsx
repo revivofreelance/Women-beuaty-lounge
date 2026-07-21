@@ -40,11 +40,11 @@ export function Footer() {
 
   return (
     <footer className="mt-auto border-t border-border/60 bg-foreground text-background">
-      <div className="mx-auto max-w-7xl px-4 py-10 md:py-14 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 md:py-8 lg:py-10">
         {/* Newsletter */}
-        <div className="mb-12 grid gap-6 rounded-3xl bg-background/5 p-6 ring-1 ring-background/10 sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-10">
+        <div className="mb-12 grid gap-6 rounded-3xl bg-background/5 ring-1 ring-background/10 lg:grid-cols-2 lg:items-center lg:gap-10 p-4 md:p-5 lg:p-6">
           <div>
-            <h3 className="font-serif text-2xl font-semibold text-background sm:text-3xl">
+            <h3 className="font-serif font-semibold text-background text-lg md:text-xl lg:text-2xl">
               Beauty in your inbox
             </h3>
             <p className="mt-2 text-sm text-background/70 sm:text-base">
@@ -68,7 +68,7 @@ export function Footer() {
           </form>
         </div>
 
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-10">
           {/* Brand */}
           <div className="lg:pr-6">
             <Link href="/" className="flex items-center gap-2.5">

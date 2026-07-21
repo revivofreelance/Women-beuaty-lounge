@@ -58,7 +58,7 @@ export default function MembershipPage() {
       </PageHero>
 
       {/* ============== TIERS GRID ============== */}
-      <section className="bg-background py-16 sm:py-20">
+      <section className="bg-background py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {membershipTiers.map((tier, i) => {
@@ -93,7 +93,7 @@ export default function MembershipPage() {
                         >
                           <Icon className="h-6 w-6" />
                         </span>
-                        <h3 className="font-serif text-2xl font-semibold tracking-tight text-foreground">
+                        <h3 className="font-serif font-semibold tracking-tight text-foreground text-lg md:text-xl lg:text-2xl">
                           {tier.name}
                         </h3>
                       </div>
@@ -104,7 +104,7 @@ export default function MembershipPage() {
 
                       {/* Price */}
                       <div className="mt-5 flex items-baseline gap-1">
-                        <span className="font-serif text-4xl font-bold text-foreground">
+                        <span className="font-serif font-bold text-foreground text-lg md:text-xl lg:text-2xl">
                           ${tier.price}
                         </span>
                         <span className="text-sm font-medium text-muted-foreground">
@@ -151,7 +151,7 @@ export default function MembershipPage() {
       <section className="bg-background pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="rounded-3xl bg-secondary/40 p-8 sm:p-10">
+            <div className="rounded-3xl bg-secondary/40 p-4 md:p-6 lg:p-8">
               <SectionHeading
                 eyebrow="Member love"
                 title="Why members love Lumière"
@@ -160,7 +160,7 @@ export default function MembershipPage() {
               <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
                 {memberLove.map((item, i) => (
                   <Reveal key={item.title} delay={i * 90}>
-                    <div className="flex h-full flex-col gap-3 rounded-2xl bg-background p-5">
+                    <div className="flex h-full flex-col gap-3 rounded-2xl bg-background p-3 md:p-4 lg:p-5">
                       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-primary">
                         <item.icon className="h-5 w-5" />
                       </span>
@@ -183,9 +183,9 @@ export default function MembershipPage() {
       <section className="bg-background pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col items-start gap-6 rounded-3xl bg-foreground p-8 text-background sm:p-10 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col items-start gap-6 rounded-3xl bg-foreground text-background md:flex-row md:items-center md:justify-between p-4 md:p-6 lg:p-8">
               <div>
-                <h2 className="font-serif text-2xl font-semibold tracking-tight text-background sm:text-3xl">
+                <h2 className="font-serif font-semibold tracking-tight text-background text-lg md:text-xl lg:text-2xl">
                   Not sure which plan?
                 </h2>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-background/80">

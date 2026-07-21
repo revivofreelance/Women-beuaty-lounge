@@ -54,7 +54,7 @@ export default function FaqPage() {
         </div>
       </PageHero>
 
-      <main className="bg-background py-14 sm:py-16">
+      <main className="bg-background py-6 md:py-10 lg:py-14">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           {categories.map((category, cIdx) => {
             const items = faqs.filter((f) => f.category === category);
@@ -69,7 +69,7 @@ export default function FaqPage() {
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
                     <HelpCircle className="h-5 w-5" />
                   </span>
-                  <h2 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                  <h2 className="font-serif font-semibold tracking-tight text-foreground text-lg md:text-xl lg:text-2xl">
                     {category}
                   </h2>
                 </div>
@@ -99,11 +99,11 @@ export default function FaqPage() {
 
           {/* Still have questions? */}
           <Reveal delay={120}>
-            <section className="mt-12 rounded-3xl bg-foreground p-8 text-center text-background sm:p-10">
+            <section className="mt-12 rounded-3xl bg-foreground text-center text-background p-4 md:p-6 lg:p-8">
               <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-background/10">
                 <MessageCircle className="h-6 w-6 text-salon-gold" />
               </span>
-              <h2 className="mt-4 font-serif text-2xl font-semibold sm:text-3xl">
+              <h2 className="mt-4 font-serif font-semibold text-lg md:text-xl lg:text-2xl">
                 Still have questions?
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-pretty text-sm leading-relaxed text-background/80 sm:text-base">

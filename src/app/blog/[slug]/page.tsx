@@ -56,11 +56,11 @@ export default function BlogDetailPage() {
       </nav>
 
       {/* ============== ARTICLE ============== */}
-      <article className="bg-background py-12 sm:py-16">
+      <article className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <Badge className="bg-secondary text-secondary-foreground">{post.category}</Badge>
-            <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl">
+            <h1 className="mt-4 font-serif font-semibold leading-tight tracking-tight text-foreground text-xl md:text-2xl lg:text-3xl">
               {post.title}
             </h1>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
@@ -127,7 +127,7 @@ export default function BlogDetailPage() {
       <section className="bg-background pb-12 sm:pb-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <Card className="border-border/70 bg-secondary/30 p-6 sm:p-8">
+            <Card className="border-border/70 bg-secondary/30 p-4 md:p-5 lg:p-6">
               <CardContent className="flex flex-col items-start gap-4 p-0 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
                   <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-background text-primary">
@@ -155,10 +155,10 @@ export default function BlogDetailPage() {
       </section>
 
       {/* ============== RELATED ============== */}
-      <section className="border-t border-border/60 bg-secondary/30 py-14 sm:py-16">
+      <section className="border-t border-border/60 bg-secondary/30 py-6 md:py-10 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <h2 className="font-serif text-2xl font-semibold text-foreground sm:text-3xl">
+            <h2 className="font-serif font-semibold text-foreground text-lg md:text-xl lg:text-2xl">
               More to read
             </h2>
           </Reveal>

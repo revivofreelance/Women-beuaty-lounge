@@ -69,7 +69,7 @@ export default function OffersPage() {
       </PageHero>
 
       {/* ============== OFFERS GRID ============== */}
-      <section className="bg-background py-16 sm:py-20">
+      <section className="bg-background py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {offers.map((offer, i) => {
@@ -91,7 +91,7 @@ export default function OffersPage() {
                         {offer.badge}
                       </Badge>
                       <div className="absolute bottom-3 left-4 right-4">
-                        <p className="font-serif text-3xl font-bold text-background">
+                        <p className="font-serif font-bold text-background text-xl md:text-2xl lg:text-3xl">
                           {offer.discount}
                         </p>
                         <h3 className="mt-1 font-serif text-xl font-semibold text-background">
@@ -100,7 +100,7 @@ export default function OffersPage() {
                       </div>
                     </div>
 
-                    <CardContent className="flex flex-1 flex-col gap-4 p-6">
+                    <CardContent className="flex flex-1 flex-col gap-4 p-4 md:p-5 lg:p-6">
                       <p className="text-sm leading-relaxed text-muted-foreground">
                         {offer.description}
                       </p>
@@ -163,7 +163,7 @@ export default function OffersPage() {
       <section className="bg-background pb-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="rounded-2xl border border-dashed border-border bg-secondary/30 p-6 sm:p-8">
+            <div className="rounded-2xl border border-dashed border-border bg-secondary/30 p-4 md:p-5 lg:p-6">
               <h3 className="font-serif text-xl font-semibold text-foreground">
                 Offer terms
               </h3>

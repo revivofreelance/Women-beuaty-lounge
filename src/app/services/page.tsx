@@ -160,14 +160,14 @@ export default function ServicesPage() {
       </section>
 
       {/* ============== SERVICES GRID ============== */}
-      <section id="services-grid" className="bg-background py-10 md:py-14 sm:py-16">
+      <section id="services-grid" className="bg-background py-6 md:py-8 lg:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {filtered.length === 0 ? (
-            <div className="mx-auto flex max-w-md flex-col items-center gap-4 rounded-3xl border border-dashed border-border/70 bg-secondary/30 px-6 py-16 text-center">
+            <div className="mx-auto flex max-w-md flex-col items-center gap-4 rounded-3xl border border-dashed border-border/70 bg-secondary/30 px-6 text-center py-6 md:py-10 lg:py-16">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Search className="h-6 w-6" />
               </div>
-              <h3 className="font-serif text-2xl font-semibold text-foreground">No services found</h3>
+              <h3 className="font-serif font-semibold text-foreground text-lg md:text-xl lg:text-2xl">No services found</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 We couldn&apos;t find a service matching your search. Try a different keyword or browse all categories.
               </p>
@@ -271,7 +271,7 @@ export default function ServicesPage() {
       </section>
 
       {/* ============== TRUST BAND ============== */}
-      <section className="border-y border-border/60 bg-secondary/40 py-10">
+      <section className="border-y border-border/60 bg-secondary/40 py-6 md:py-8 lg:py-10">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
           {[
             { icon: ShieldCheck, title: "Hygiene guaranteed", desc: "UV-sterilised tools, single-use applicators, 90°C-laundered towels." },
@@ -292,7 +292,7 @@ export default function ServicesPage() {
       </section>
 
       {/* ============== CTA ============== */}
-      <section className="bg-blush py-12 md:py-16 sm:py-20">
+      <section className="bg-blush py-6 md:py-10 lg:py-12">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-4 text-center sm:px-6 lg:px-8">
           <Reveal className="flex flex-col items-center gap-5">
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-salon-rose">
@@ -300,7 +300,7 @@ export default function ServicesPage() {
               Still exploring?
               <span className="h-px w-6 bg-salon-rose/50" />
             </span>
-            <h2 className="font-serif text-3xl font-semibold text-foreground sm:text-4xl">
+            <h2 className="font-serif font-semibold text-foreground text-xl md:text-2xl lg:text-3xl">
               Can&apos;t find what you&apos;re looking for?
             </h2>
             <p className="max-w-xl text-pretty text-base leading-relaxed text-muted-foreground">

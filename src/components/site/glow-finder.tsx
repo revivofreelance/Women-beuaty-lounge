@@ -110,7 +110,7 @@ export function GlowFinder() {
       <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-salon-gold/20 blur-3xl" />
 
-      <div className="relative p-5 sm:p-8 md:p-10">
+      <div className="relative p-3 md:p-4 lg:p-5">
         {/* Progress */}
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
@@ -132,7 +132,7 @@ export function GlowFinder() {
         <AnimatePresence mode="wait">
           {step === 0 && (
             <motion.div key="q1" variants={stepVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.35 }}>
-              <h3 className="mt-5 font-serif text-2xl font-semibold sm:text-3xl">What brings you in?</h3>
+              <h3 className="mt-5 font-serif font-semibold text-lg md:text-xl lg:text-2xl">What brings you in?</h3>
               <p className="mt-1.5 text-sm text-muted-foreground">Two quick questions — we'll match you with your perfect appointment.</p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {OCCASIONS.map((o) => (
@@ -157,7 +157,7 @@ export function GlowFinder() {
 
           {step === 1 && (
             <motion.div key="q2" variants={stepVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.35 }}>
-              <h3 className="mt-5 font-serif text-2xl font-semibold sm:text-3xl">Lovely. What's the focus?</h3>
+              <h3 className="mt-5 font-serif font-semibold text-lg md:text-xl lg:text-2xl">Lovely. What's the focus?</h3>
               <p className="mt-1.5 text-sm text-muted-foreground">Pick what matters most today.</p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {FOCUSES.map((f) => (
@@ -198,7 +198,7 @@ export function GlowFinder() {
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
                     {result.tag}
                   </span>
-                  <h3 className="mt-3 font-serif text-2xl font-semibold sm:text-3xl">{result.name}</h3>
+                  <h3 className="mt-3 font-serif font-semibold text-lg md:text-xl lg:text-2xl">{result.name}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{result.description}</p>
                   <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
                     <span className="inline-flex items-center gap-1.5 text-muted-foreground"><Tag className="h-4 w-4 text-salon-gold" /> from <span className="font-serif text-lg font-semibold text-primary">${result.price}</span></span>

@@ -35,7 +35,7 @@ export function PageHero({
       </div>
       <div
         className={cn(
-          "mx-auto flex min-h-[44vh] max-w-7xl flex-col justify-center px-4 py-16 sm:px-6 lg:min-h-[50vh] lg:px-8 lg:py-24",
+          "mx-auto flex min-h-[44vh] max-w-7xl flex-col justify-center px-4 sm:px-6 lg:min-h-[50vh] lg:px-8 py-6 md:py-10 lg:py-16",
           align === "center" && "items-center text-center"
         )}
       >
@@ -45,7 +45,7 @@ export function PageHero({
               {eyebrow}
             </span>
           )}
-          <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight tracking-tight text-background sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 font-serif font-semibold leading-tight tracking-tight text-background text-lg md:text-xl lg:text-2xl">
             {title}
           </h1>
           {description && (

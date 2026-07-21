@@ -154,13 +154,13 @@ export default function ContactPage() {
         </Button>
       </PageHero>
 
-      <main className="bg-background py-10 md:py-14 sm:py-20">
+      <main className="bg-background py-6 md:py-8 lg:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-2">
+          <div className="grid lg:grid-cols-2 gap-6 md:gap-8 lg:gap-10">
             {/* LEFT — info */}
             <Reveal>
               <section className="flex flex-col">
-                <h2 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                <h2 className="font-serif font-semibold tracking-tight text-foreground text-lg md:text-xl lg:text-2xl">
                   Visit, call or message
                 </h2>
                 <p className="mt-3 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -308,7 +308,7 @@ export default function ContactPage() {
                         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-green-600">
                           <CheckCircle2 className="h-9 w-9" />
                         </span>
-                        <h3 className="mt-5 font-serif text-2xl font-semibold text-foreground">
+                        <h3 className="mt-5 font-serif font-semibold text-foreground text-lg md:text-xl lg:text-2xl">
                           Message sent!
                         </h3>
                         <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
@@ -422,7 +422,7 @@ export default function ContactPage() {
                   <iframe
                     title="Lumière Beauty Lounge location"
                     src={salonInfo.mapEmbed}
-                    className="h-72 w-full"
+                    className="h-60 md:h-72 w-full"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   />

@@ -136,7 +136,7 @@ export default function BookPage() {
   return (
     <div className="flex flex-col bg-blush">
       {/* LIGHT HERO */}
-      <section className="bg-blush py-12 text-center sm:py-14">
+      <section className="bg-blush text-center py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <Badge
@@ -145,7 +145,7 @@ export default function BookPage() {
             >
               Booking
             </Badge>
-            <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+            <h1 className="mt-4 font-serif font-semibold tracking-tight text-foreground text-lg md:text-xl lg:text-2xl">
               Book your appointment
             </h1>
             <p className="mx-auto mt-3 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -158,7 +158,7 @@ export default function BookPage() {
       {/* MAIN BOOKING CARD */}
       <section className="bg-blush pb-16 sm:pb-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="relative z-10 -mt-4 rounded-3xl border border-border/70 bg-background p-6 shadow-xl sm:p-8">
+          <div className="relative z-10 -mt-4 rounded-3xl border border-border/70 bg-background shadow-xl p-4 md:p-5 lg:p-6">
             {/* STEP INDICATOR */}
             {!done && (
               <div className="mb-7 flex items-center gap-2">
@@ -208,7 +208,7 @@ export default function BookPage() {
                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-green-600">
                   <PartyPopper className="h-9 w-9" />
                 </span>
-                <h3 className="mt-5 font-serif text-2xl font-semibold text-foreground sm:text-3xl">
+                <h3 className="mt-5 font-serif font-semibold text-foreground text-lg md:text-xl lg:text-2xl">
                   You&apos;re all set, {name.split(" ")[0] || "friend"}!
                 </h3>
                 <p className="mx-auto mt-2 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground">
@@ -483,7 +483,7 @@ export default function BookPage() {
                 {/* STEP 2 — CONFIRM */}
                 {step === 2 && (
                   <div className="space-y-4">
-                    <div className="rounded-2xl border border-border/70 bg-secondary/40 p-5">
+                    <div className="rounded-2xl border border-border/70 bg-secondary/40 p-3 md:p-4 lg:p-5">
                       <h4 className="font-serif text-lg font-semibold">
                         Review your booking
                       </h4>

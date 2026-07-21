@@ -42,7 +42,7 @@ export function SectionHeading({
       )}
       <h2
         className={cn(
-          "font-serif text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-[2.6rem]",
+          "font-serif font-semibold leading-tight tracking-tight text-xl md:text-2xl lg:text-3xl",
           light ? "text-primary-foreground" : "text-foreground"
         )}
       >

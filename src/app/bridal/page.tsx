@@ -74,7 +74,7 @@ export default function BridalPage() {
       </PageHero>
 
       {/* ============== INTRO STATS ============== */}
-      <section className="bg-background py-12">
+      <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             {introStats.map((stat, i) => (
@@ -85,7 +85,7 @@ export default function BridalPage() {
                 {stat.isStars ? (
                   <Stars rating={5} size={18} className="mt-4" />
                 ) : null}
-                <span className="mt-3 font-serif text-2xl font-bold text-foreground sm:text-3xl">
+                <span className="mt-3 font-serif font-bold text-foreground text-lg md:text-xl lg:text-2xl">
                   {stat.value}
                 </span>
                 <span className="mt-1 text-sm text-muted-foreground">{stat.label}</span>
@@ -96,7 +96,7 @@ export default function BridalPage() {
       </section>
 
       {/* ============== BRIDAL SERVICES ============== */}
-      <section className="bg-blush py-16 sm:py-20">
+      <section className="bg-blush py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Bridal services"
@@ -139,7 +139,7 @@ export default function BridalPage() {
       </section>
 
       {/* ============== PROCESS ============== */}
-      <section className="bg-background py-16 sm:py-20">
+      <section className="bg-background py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="The journey"
@@ -149,8 +149,8 @@ export default function BridalPage() {
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step, i) => (
               <Reveal key={step.num} delay={i * 80}>
-                <div className="relative h-full rounded-2xl border border-border/70 bg-secondary/30 p-6">
-                  <span className="font-serif text-4xl font-semibold text-primary/30">
+                <div className="relative h-full rounded-2xl border border-border/70 bg-secondary/30 p-4 md:p-5 lg:p-6">
+                  <span className="font-serif font-semibold text-primary/30 text-lg md:text-xl lg:text-2xl">
                     {step.num}
                   </span>
                   <h3 className="mt-3 font-serif text-lg font-semibold text-foreground">
@@ -171,9 +171,9 @@ export default function BridalPage() {
 
       {/* ============== LEAD ARTIST ============== */}
       {kavya && (
-        <section className="border-y border-border/60 bg-foreground py-16 text-background sm:py-20">
+        <section className="border-y border-border/60 bg-foreground text-background py-6 md:py-10 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="grid items-center lg:grid-cols-2 gap-6 md:gap-8 lg:gap-10">
               <Reveal className="relative mx-auto w-full max-w-sm">
                 <div className="aspect-[4/5] overflow-hidden rounded-3xl shadow-2xl">
                   <img loading="lazy" decoding="async"
@@ -183,7 +183,7 @@ export default function BridalPage() {
                   />
                 </div>
                 <div className="absolute -bottom-5 -right-5 rounded-2xl bg-salon-gold px-5 py-3 text-center shadow-xl">
-                  <p className="font-serif text-2xl font-bold text-foreground">
+                  <p className="font-serif font-bold text-foreground text-lg md:text-xl lg:text-2xl">
                     {kavya.reviews}+
                   </p>
                   <p className="text-xs font-medium uppercase tracking-wider text-foreground/80">
@@ -194,7 +194,7 @@ export default function BridalPage() {
 
               <Reveal delay={120}>
                 <Badge className="bg-salon-gold text-foreground">Lead bridal artist</Badge>
-                <h2 className="mt-4 font-serif text-3xl font-semibold sm:text-4xl">
+                <h2 className="mt-4 font-serif font-semibold text-xl md:text-2xl lg:text-3xl">
                   {kavya.name}
                 </h2>
                 <p className="mt-1 text-background/70">{kavya.position}</p>
@@ -236,7 +236,7 @@ export default function BridalPage() {
       )}
 
       {/* ============== BRIDAL PACKAGES ============== */}
-      <section className="bg-background py-16 sm:py-20">
+      <section className="bg-background py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Bridal packages"
@@ -260,7 +260,7 @@ export default function BridalPage() {
                       )}
                       <Badge className="bg-primary text-primary-foreground">Save {p.save}%</Badge>
                     </div>
-                    <h3 className="absolute bottom-4 left-4 right-4 font-serif text-2xl font-semibold text-background">
+                    <h3 className="absolute bottom-4 left-4 right-4 font-serif font-semibold text-background text-lg md:text-xl lg:text-2xl">
                       {p.name}
                     </h3>
                   </div>
@@ -279,7 +279,7 @@ export default function BridalPage() {
                         <span className="text-sm text-muted-foreground line-through">
                           ${p.originalPrice}
                         </span>
-                        <span className="ml-2 font-serif text-3xl font-semibold text-primary">
+                        <span className="ml-2 font-serif font-semibold text-primary text-xl md:text-2xl lg:text-3xl">
                           ${p.price}
                         </span>
                       </div>
@@ -299,7 +299,7 @@ export default function BridalPage() {
       </section>
 
       {/* ============== TESTIMONIALS ============== */}
-      <section className="bg-blush py-16 sm:py-20">
+      <section className="bg-blush py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Bride stories"
@@ -338,7 +338,7 @@ export default function BridalPage() {
       </section>
 
       {/* ============== FINAL CTA ============== */}
-      <section className="relative isolate overflow-hidden bg-primary py-20 text-primary-foreground">
+      <section className="relative isolate overflow-hidden bg-primary text-primary-foreground py-8 md:py-12 lg:py-20">
         <div className="absolute inset-0 -z-10">
           <img loading="lazy" decoding="async"
             src={getImage("bridal2", 1)}
@@ -351,7 +351,7 @@ export default function BridalPage() {
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-background/15 text-salon-gold ring-1 ring-background/20">
               <Gem className="h-7 w-7" />
             </span>
-            <h2 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
+            <h2 className="font-serif font-semibold leading-tight text-xl md:text-2xl lg:text-3xl">
               Let&apos;s plan your wedding-day look
             </h2>
             <p className="max-w-xl text-pretty text-base leading-relaxed text-primary-foreground/85 sm:text-lg">

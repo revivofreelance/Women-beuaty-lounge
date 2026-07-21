@@ -12,7 +12,7 @@ function Row({ items, direction, duration }: { items: typeof testimonials; direc
       {items.map((t) => (
         <figure
           key={t.id}
-          className="flex w-[320px] shrink-0 flex-col rounded-2xl border border-border/70 bg-card p-5 shadow-sm transition-shadow hover:shadow-lg sm:w-[360px]"
+          className="flex w-[320px] shrink-0 flex-col rounded-2xl border border-border/70 bg-card shadow-sm transition-shadow hover:shadow-lg sm:w-[360px] p-3 md:p-4 lg:p-5"
         >
           <div className="flex items-center justify-between">
             <Quote className="h-6 w-6 text-primary/35" />

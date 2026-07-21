@@ -76,7 +76,7 @@ export default function AboutPage() {
       </PageHero>
 
       {/* ============== STATS ============== */}
-      <section className="bg-background py-12">
+      <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             {stats.map((stat, i) => (
@@ -84,7 +84,7 @@ export default function AboutPage() {
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-primary">
                   <stat.icon className="h-6 w-6" />
                 </span>
-                <span className="mt-3 font-serif text-2xl font-bold text-foreground sm:text-3xl">
+                <span className="mt-3 font-serif font-bold text-foreground text-lg md:text-xl lg:text-2xl">
                   {stat.value}
                 </span>
                 <span className="mt-1 text-sm text-muted-foreground">{stat.label}</span>
@@ -95,9 +95,9 @@ export default function AboutPage() {
       </section>
 
       {/* ============== STORY + IMAGE ============== */}
-      <section className="bg-blush py-16 sm:py-20">
+      <section className="bg-blush py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="grid items-center lg:grid-cols-2 gap-6 md:gap-8 lg:gap-10">
             <Reveal className="grid grid-cols-2 gap-4">
               <div className="rounded-arch aspect-[3/4] overflow-hidden shadow-lg">
                 <img loading="lazy" decoding="async"
@@ -138,7 +138,7 @@ export default function AboutPage() {
       </section>
 
       {/* ============== MISSION & VISION ============== */}
-      <section className="bg-background py-16 sm:py-20">
+      <section className="bg-background py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">
             <Reveal>
@@ -147,7 +147,7 @@ export default function AboutPage() {
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary">
                     <Target className="h-6 w-6" />
                   </span>
-                  <h3 className="font-serif text-2xl font-semibold text-foreground">Our mission</h3>
+                  <h3 className="font-serif font-semibold text-foreground text-lg md:text-xl lg:text-2xl">Our mission</h3>
                   <p className="text-pretty leading-relaxed text-muted-foreground">
                     To make expert beauty care accessible, transparent and genuinely caring — so every client leaves feeling more like herself, not less.
                   </p>
@@ -160,7 +160,7 @@ export default function AboutPage() {
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary">
                     <Eye className="h-6 w-6" />
                   </span>
-                  <h3 className="font-serif text-2xl font-semibold text-foreground">Our vision</h3>
+                  <h3 className="font-serif font-semibold text-foreground text-lg md:text-xl lg:text-2xl">Our vision</h3>
                   <p className="text-pretty leading-relaxed text-muted-foreground">
                     To be San Francisco&apos;s most trusted salon — known for our craft, our care, and the calm, hygienic space we offer every client who walks through our doors.
                   </p>
@@ -172,7 +172,7 @@ export default function AboutPage() {
       </section>
 
       {/* ============== VALUES ============== */}
-      <section className="bg-blush py-16 sm:py-20">
+      <section className="bg-blush py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="What we stand for"
@@ -184,7 +184,7 @@ export default function AboutPage() {
               const Icon = valueIcons[v.icon] ?? Heart;
               return (
                 <Reveal key={v.title} delay={i * 80}>
-                  <Card className="h-full border-border/70 p-6">
+                  <Card className="h-full border-border/70 p-4 md:p-5 lg:p-6">
                     <CardContent className="flex h-full flex-col gap-4 p-0">
                       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary">
                         <Icon className="h-6 w-6" />
@@ -201,7 +201,7 @@ export default function AboutPage() {
       </section>
 
       {/* ============== TIMELINE ============== */}
-      <section className="bg-background py-16 sm:py-20">
+      <section className="bg-background py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Our journey"
@@ -211,9 +211,9 @@ export default function AboutPage() {
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {salonTimeline.map((entry, i) => (
               <Reveal key={entry.year} delay={i * 70}>
-                <Card className="h-full border-border/70 p-6">
+                <Card className="h-full border-border/70 p-4 md:p-5 lg:p-6">
                   <CardContent className="flex h-full flex-col gap-2 p-0">
-                    <span className="font-serif text-2xl font-semibold text-primary">{entry.year}</span>
+                    <span className="font-serif font-semibold text-primary text-lg md:text-xl lg:text-2xl">{entry.year}</span>
                     <h3 className="font-serif text-lg font-semibold text-foreground">{entry.title}</h3>
                     <p className="text-sm leading-relaxed text-muted-foreground">{entry.description}</p>
                   </CardContent>
@@ -226,9 +226,9 @@ export default function AboutPage() {
 
       {/* ============== FOUNDER'S MESSAGE ============== */}
       {founder && (
-        <section className="bg-foreground py-16 text-background sm:py-20">
+        <section className="bg-foreground text-background py-6 md:py-10 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-10 lg:grid-cols-3 lg:gap-16">
+            <div className="grid items-center lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10">
               <Reveal className="mx-auto w-full max-w-xs">
                 <div className="aspect-[4/5] overflow-hidden rounded-3xl shadow-2xl">
                   <img loading="lazy" decoding="async"
@@ -240,7 +240,7 @@ export default function AboutPage() {
               </Reveal>
               <Reveal delay={120} className="lg:col-span-2">
                 <Quote className="h-10 w-10 text-salon-gold" />
-                <blockquote className="mt-5 font-serif text-2xl font-medium leading-snug sm:text-3xl">
+                <blockquote className="mt-5 font-serif font-medium leading-snug text-lg md:text-xl lg:text-2xl">
                   “Beauty isn&apos;t about trends or transformations — it&apos;s about listening. Every great cut, every flawless colour, every radiant bride begins with a conversation. We listen first. Then we craft the kind of standard our clients come back for, year after year.”
                 </blockquote>
                 <div className="mt-6 flex flex-col gap-1">
@@ -254,11 +254,11 @@ export default function AboutPage() {
       )}
 
       {/* ============== CERTIFICATIONS & AWARDS ============== */}
-      <section className="bg-background py-16 sm:py-20">
+      <section className="bg-background py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 md:grid-cols-2">
+          <div className="grid md:grid-cols-2 gap-6 md:gap-8 lg:gap-10">
             <Reveal>
-              <h2 className="font-serif text-2xl font-semibold text-foreground sm:text-3xl">Certifications</h2>
+              <h2 className="font-serif font-semibold text-foreground text-lg md:text-xl lg:text-2xl">Certifications</h2>
               <ul className="mt-6 space-y-3">
                 {certifications.map((c) => (
                   <li key={c} className="flex items-start gap-3">
@@ -269,7 +269,7 @@ export default function AboutPage() {
               </ul>
             </Reveal>
             <Reveal delay={120}>
-              <h2 className="font-serif text-2xl font-semibold text-foreground sm:text-3xl">Awards &amp; press</h2>
+              <h2 className="font-serif font-semibold text-foreground text-lg md:text-xl lg:text-2xl">Awards &amp; press</h2>
               <ul className="mt-6 space-y-3">
                 {awards.map((a) => (
                   <li key={a.title} className="flex items-start gap-3">
@@ -286,7 +286,7 @@ export default function AboutPage() {
       </section>
 
       {/* ============== BRANDS ============== */}
-      <section className="bg-blush py-16 sm:py-20">
+      <section className="bg-blush py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Premium products"
@@ -307,7 +307,7 @@ export default function AboutPage() {
       </section>
 
       {/* ============== HYGIENE ============== */}
-      <section className="bg-background py-16 sm:py-20">
+      <section className="bg-background py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Non-negotiable"
@@ -317,7 +317,7 @@ export default function AboutPage() {
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {hygienePoints.map((h, i) => (
               <Reveal key={h.title} delay={i * 70}>
-                <Card className="h-full border-border/70 p-5">
+                <Card className="h-full border-border/70 p-3 md:p-4 lg:p-5">
                   <CardContent className="flex h-full flex-col gap-3 p-0">
                     <span className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-primary">
                       <h.icon className="h-5 w-5" />
@@ -333,7 +333,7 @@ export default function AboutPage() {
       </section>
 
       {/* ============== SUSTAINABILITY ============== */}
-      <section className="bg-blush py-16 sm:py-20">
+      <section className="bg-blush py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Gentle on the planet"
@@ -343,7 +343,7 @@ export default function AboutPage() {
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {sustainabilityInitiatives.map((s, i) => (
               <Reveal key={s.title} delay={i * 80}>
-                <Card className="h-full border-border/70 p-6">
+                <Card className="h-full border-border/70 p-4 md:p-5 lg:p-6">
                   <CardContent className="flex h-full flex-col gap-3 p-0">
                     <span className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-primary">
                       <Recycle className="h-5 w-5" />
@@ -359,13 +359,13 @@ export default function AboutPage() {
       </section>
 
       {/* ============== COMMUNITY ============== */}
-      <section className="bg-background py-16 text-center sm:py-20">
+      <section className="bg-background text-center py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col items-center gap-5">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-primary">
               <HandHeart className="h-7 w-7" />
             </span>
-            <h2 className="font-serif text-3xl font-semibold text-foreground sm:text-4xl">
+            <h2 className="font-serif font-semibold text-foreground text-xl md:text-2xl lg:text-3xl">
               Giving back to San Francisco
             </h2>
             <p className="text-pretty leading-relaxed text-muted-foreground">
@@ -373,7 +373,7 @@ export default function AboutPage() {
             </p>
             <div className="mt-2 grid w-full gap-4 text-left sm:grid-cols-2">
               {communityWork.map((c) => (
-                <div key={c.title} className="rounded-2xl border border-border/70 bg-card p-5">
+                <div key={c.title} className="rounded-2xl border border-border/70 bg-card p-3 md:p-4 lg:p-5">
                   <h3 className="font-serif text-base font-semibold text-foreground">{c.title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{c.description}</p>
                 </div>

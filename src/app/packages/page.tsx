@@ -40,7 +40,7 @@ export default function PackagesPage() {
       </PageHero>
 
       {/* ============== PACKAGES GRID ============== */}
-      <section className="bg-background py-16 sm:py-20">
+      <section className="bg-background py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {packages.map((p, i) => {
@@ -77,7 +77,7 @@ export default function PackagesPage() {
 
                       {/* Bottom-left name + duration */}
                       <div className="absolute bottom-3 left-4 right-4">
-                        <h3 className="font-serif text-2xl font-semibold text-background">
+                        <h3 className="font-serif font-semibold text-background text-lg md:text-xl lg:text-2xl">
                           {p.name}
                         </h3>
                         <div className="mt-1 flex items-center gap-1.5 text-xs font-medium text-background/85">
@@ -87,7 +87,7 @@ export default function PackagesPage() {
                       </div>
                     </div>
 
-                    <CardContent className="flex flex-1 flex-col gap-4 p-6">
+                    <CardContent className="flex flex-1 flex-col gap-4 p-4 md:p-5 lg:p-6">
                       <p className="text-sm leading-relaxed text-muted-foreground">
                         {p.description}
                       </p>
@@ -121,7 +121,7 @@ export default function PackagesPage() {
                             <span className="text-sm text-muted-foreground line-through">
                               ${p.originalPrice}
                             </span>
-                            <span className="font-serif text-3xl font-bold text-primary">
+                            <span className="font-serif font-bold text-primary text-xl md:text-2xl lg:text-3xl">
                               ${p.price}
                             </span>
                           </div>
@@ -150,13 +150,13 @@ export default function PackagesPage() {
       <section className="bg-background pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col items-start gap-6 rounded-3xl bg-foreground p-8 text-background sm:p-10 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col items-start gap-6 rounded-3xl bg-foreground text-background md:flex-row md:items-center md:justify-between p-4 md:p-6 lg:p-8">
               <div className="flex items-start gap-4">
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-salon-gold text-salon-espresso">
                   <Gift className="h-7 w-7" />
                 </span>
                 <div>
-                  <h2 className="font-serif text-2xl font-semibold tracking-tight text-background sm:text-3xl">
+                  <h2 className="font-serif font-semibold tracking-tight text-background text-lg md:text-xl lg:text-2xl">
                     Gift a Lumière moment
                   </h2>
                   <p className="mt-2 max-w-xl text-sm leading-relaxed text-background/80">

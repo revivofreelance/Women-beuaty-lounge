@@ -96,9 +96,9 @@ export default function StylistDetailPage() {
       </nav>
 
       {/* ============== HERO ============== */}
-      <section className="bg-background py-12 sm:py-16">
+      <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-10 lg:grid-cols-2">
+          <div className="grid items-start lg:grid-cols-2 gap-6 md:gap-8 lg:gap-10">
             {/* Portrait */}
             <Reveal>
               <div className="relative">
@@ -110,7 +110,7 @@ export default function StylistDetailPage() {
                 <div className="absolute -bottom-5 -right-5 flex flex-col items-center rounded-2xl bg-primary px-6 py-4 text-primary-foreground shadow-lg">
                   <div className="flex items-center gap-1.5">
                     <Star className="h-5 w-5 fill-current text-salon-gold" />
-                    <span className="font-serif text-2xl font-semibold leading-none">
+                    <span className="font-serif font-semibold leading-none text-lg md:text-xl lg:text-2xl">
                       {st.rating.toFixed(1)}
                     </span>
                   </div>
@@ -130,7 +130,7 @@ export default function StylistDetailPage() {
                 >
                   {st.position} · {st.tier}
                 </Badge>
-                <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
+                <h1 className="font-serif font-semibold leading-tight tracking-tight text-foreground text-lg md:text-xl lg:text-2xl">
                   {st.name}
                 </h1>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
@@ -155,7 +155,7 @@ export default function StylistDetailPage() {
 
               {/* Certifications, Languages, Availability cards */}
               <div className="grid gap-3 sm:grid-cols-2">
-                <Card className="border-border/70 p-5 shadow-sm">
+                <Card className="border-border/70 shadow-sm p-3 md:p-4 lg:p-5">
                   <CardContent className="flex flex-col gap-3 p-0">
                     <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-salon-rose">
                       <Award className="h-4 w-4" /> Certifications
@@ -174,7 +174,7 @@ export default function StylistDetailPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-border/70 p-5 shadow-sm">
+                <Card className="border-border/70 shadow-sm p-3 md:p-4 lg:p-5">
                   <CardContent className="flex flex-col gap-3 p-0">
                     <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-salon-rose">
                       <Languages className="h-4 w-4" /> Languages
@@ -275,7 +275,7 @@ export default function StylistDetailPage() {
       </section>
 
       {/* ============== PORTFOLIO ============== */}
-      <section className="border-t border-border/60 bg-secondary/30 py-14 sm:py-16">
+      <section className="border-t border-border/60 bg-secondary/30 py-6 md:py-10 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mb-8 flex flex-col gap-2 text-center">
             <span className="mx-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-salon-rose">
@@ -283,7 +283,7 @@ export default function StylistDetailPage() {
               Recent work
               <span className="h-px w-6 bg-salon-rose/50" />
             </span>
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-serif font-semibold tracking-tight text-foreground text-xl md:text-2xl lg:text-3xl">
               {firstName}'s portfolio
             </h2>
             <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">
@@ -317,7 +317,7 @@ export default function StylistDetailPage() {
       </section>
 
       {/* ============== REVIEWS ============== */}
-      <section className="bg-background py-14 sm:py-16">
+      <section className="bg-background py-6 md:py-10 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mb-10 flex flex-col gap-2 text-center">
             <span className="mx-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-salon-rose">
@@ -325,7 +325,7 @@ export default function StylistDetailPage() {
               Client love
               <span className="h-px w-6 bg-salon-rose/50" />
             </span>
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-serif font-semibold tracking-tight text-foreground text-xl md:text-2xl lg:text-3xl">
               What clients say about {firstName}
             </h2>
             <div className="mx-auto mt-1 flex items-center gap-2 text-sm text-muted-foreground">
@@ -340,7 +340,7 @@ export default function StylistDetailPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {stylistReviews.map((t, i) => (
               <Reveal key={t.id} delay={i * 80} as="article">
-                <Card className="h-full border-border/70 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <Card className="h-full border-border/70 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg p-4 md:p-5 lg:p-6">
                   <CardContent className="flex h-full flex-col gap-4 p-0">
                     <div className="flex items-center justify-between">
                       <Quote className="h-7 w-7 text-primary/30" />
@@ -378,7 +378,7 @@ export default function StylistDetailPage() {
       </section>
 
       {/* ============== SERVICES BY THIS STYLIST ============== */}
-      <section className="border-t border-border/60 bg-secondary/30 py-14 sm:py-16">
+      <section className="border-t border-border/60 bg-secondary/30 py-6 md:py-10 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mb-10 flex flex-col gap-2 text-center">
             <span className="mx-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-salon-rose">
@@ -386,7 +386,7 @@ export default function StylistDetailPage() {
               Book with {firstName}
               <span className="h-px w-6 bg-salon-rose/50" />
             </span>
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-serif font-semibold tracking-tight text-foreground text-xl md:text-2xl lg:text-3xl">
               Services by {firstName}
             </h2>
             <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">
@@ -419,7 +419,7 @@ export default function StylistDetailPage() {
                           {s.category}
                         </span>
                       </div>
-                      <CardContent className="flex flex-col gap-2 p-5">
+                      <CardContent className="flex flex-col gap-2 p-3 md:p-4 lg:p-5">
                         <h3 className="font-serif text-lg font-semibold text-foreground">
                           {s.name}
                         </h3>

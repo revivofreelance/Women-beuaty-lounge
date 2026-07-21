@@ -72,7 +72,7 @@ export default function CareersPage() {
       />
 
       {/* WHY WORK WITH US */}
-      <section className="bg-background py-14 sm:py-20">
+      <section className="bg-background py-6 md:py-10 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Why Lumière"
@@ -82,7 +82,7 @@ export default function CareersPage() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {perks.map((p, i) => (
               <Reveal key={p.title} delay={i * 70}>
-                <Card className="h-full border-border/70 p-6 shadow-sm transition-shadow hover:shadow-md">
+                <Card className="h-full border-border/70 shadow-sm transition-shadow hover:shadow-md p-4 md:p-5 lg:p-6">
                   <CardContent className="flex h-full flex-col gap-4 p-0">
                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                       <p.icon className="h-6 w-6" />
@@ -104,7 +104,7 @@ export default function CareersPage() {
       </section>
 
       {/* OPEN ROLES */}
-      <section className="bg-blush py-14 sm:py-20">
+      <section className="bg-blush py-6 md:py-10 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Open positions"
@@ -114,7 +114,7 @@ export default function CareersPage() {
           <div className="mx-auto mt-10 flex max-w-4xl flex-col gap-4">
             {careers.map((r, i) => (
               <Reveal key={r.title} delay={i * 50}>
-                <Card className="border-border/70 p-6 shadow-sm transition-shadow hover:shadow-md">
+                <Card className="border-border/70 shadow-sm transition-shadow hover:shadow-md p-4 md:p-5 lg:p-6">
                   <CardContent className="flex flex-col gap-5 p-0 md:flex-row md:items-center md:justify-between">
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center gap-3">
@@ -167,13 +167,13 @@ export default function CareersPage() {
 
           {/* GENERAL APPLICATION */}
           <Reveal delay={120}>
-            <section className="mt-10 flex flex-col gap-6 rounded-3xl bg-foreground p-8 text-background sm:p-10 md:flex-row md:items-center md:justify-between">
+            <section className="mt-10 flex flex-col gap-6 rounded-3xl bg-foreground text-background md:flex-row md:items-center md:justify-between p-4 md:p-6 lg:p-8">
               <div className="flex flex-1 flex-col gap-4">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-salon-gold text-foreground">
                   <Heart className="h-6 w-6" />
                 </span>
                 <div>
-                  <h2 className="font-serif text-2xl font-semibold sm:text-3xl">
+                  <h2 className="font-serif font-semibold text-lg md:text-xl lg:text-2xl">
                     Don&apos;t see your role?
                   </h2>
                   <p className="mt-2 max-w-xl text-pretty text-sm leading-relaxed text-background/80 sm:text-base">
@@ -202,10 +202,10 @@ export default function CareersPage() {
       </section>
 
       {/* VISIT / TOUR CTA */}
-      <section className="bg-background py-14 sm:py-20">
+      <section className="bg-background py-6 md:py-10 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="grid gap-8 overflow-hidden rounded-3xl border border-border/70 bg-card p-6 shadow-sm sm:p-8 md:grid-cols-2 md:items-center">
+            <div className="grid overflow-hidden rounded-3xl border border-border/70 bg-card shadow-sm md:grid-cols-2 md:items-center p-4 md:p-5 lg:p-6 gap-4 md:gap-6 lg:gap-8">
               <div className="order-2 md:order-1">
                 <SectionHeading
                   eyebrow="Visit Lumière"
@@ -236,7 +236,7 @@ export default function CareersPage() {
                 <img
                   src={getImage("salonInterior2", 3)}
                   alt="Inside Lumière Beauty Lounge"
-                  className="h-64 w-full object-cover sm:h-72"
+                  className="h-48 md:h-64 w-full object-cover sm:h-72"
                   loading="lazy"
                 />
               </div>

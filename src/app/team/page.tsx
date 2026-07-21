@@ -42,7 +42,7 @@ export default function TeamPage() {
       </PageHero>
 
       {/* ============== TEAM GRID ============== */}
-      <section className="bg-background py-16 sm:py-24">
+      <section className="bg-background py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mb-10 flex flex-col gap-3 text-center">
             <span className="mx-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-salon-rose">
@@ -50,7 +50,7 @@ export default function TeamPage() {
               The Lumière family
               <span className="h-px w-6 bg-salon-rose/50" />
             </span>
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-serif font-semibold tracking-tight text-foreground text-xl md:text-2xl lg:text-3xl">
               Certified, passionate, here for you
             </h2>
             <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -72,7 +72,7 @@ export default function TeamPage() {
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/15 to-transparent" />
-                      <div className="absolute inset-x-0 bottom-0 p-5">
+                      <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 lg:p-5">
                         <span className="text-xs font-semibold uppercase tracking-[0.18em] text-background/80">
                           {st.position}
                         </span>
@@ -124,13 +124,13 @@ export default function TeamPage() {
       </section>
 
       {/* ============== JOIN OUR TEAM CTA ============== */}
-      <section className="border-t border-border/60 bg-blush py-16 sm:py-20">
+      <section className="border-t border-border/60 bg-blush py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal className="flex flex-col items-center gap-5">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
               <Sparkles className="h-6 w-6" />
             </span>
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-serif font-semibold tracking-tight text-foreground text-xl md:text-2xl lg:text-3xl">
               Want to join our team?
             </h2>
             <p className="max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">

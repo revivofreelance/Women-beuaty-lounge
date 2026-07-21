@@ -47,7 +47,7 @@ export default function HomePage() {
           alt="Lumière Beauty Lounge salon interior"
         />
 
-        <div className="mx-auto flex min-h-[75vh] md:min-h-[88vh] max-w-7xl flex-col justify-center px-4 py-12 md:py-20 sm:px-6 lg:px-8 lg:min-h-[92vh]">
+        <div className="mx-auto flex min-h-[75vh] md:min-h-[88vh] max-w-7xl flex-col justify-center px-4 sm:px-6 lg:px-8 lg:min-h-[92vh] py-6 md:py-10 lg:py-12">
           <div className="max-w-2xl">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full bg-background/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-background backdrop-blur-sm ring-1 ring-background/20">
@@ -56,7 +56,7 @@ export default function HomePage() {
               </span>
             </Reveal>
             <Reveal delay={100}>
-              <h1 className="mt-5 font-serif text-3xl font-semibold leading-[1.05] tracking-tight text-background sm:text-5xl md:text-6xl lg:text-[4.2rem]">
+              <h1 className="mt-5 font-serif font-semibold leading-[1.05] tracking-tight text-background text-xl md:text-2xl lg:text-3xl">
                 Where modern beauty meets <span className="text-shimmer-gold">timeless care</span>
               </h1>
               <p className="mt-3 font-serif text-lg font-medium text-background/90 sm:text-2xl">
@@ -130,7 +130,7 @@ export default function HomePage() {
       <LiveTicker />
 
       {/* ============== INTERACTIVE CATEGORY EXPLORER ============== */}
-      <section className="bg-background py-12 md:py-20 lg:py-24">
+      <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Explore by category"
@@ -144,7 +144,7 @@ export default function HomePage() {
       </section>
 
       {/* ============== FEATURED SERVICES ============== */}
-      <section className="bg-blush py-12 md:py-20 lg:py-24">
+      <section className="bg-blush py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="What we do" title="Services crafted around you" description="From precision haircuts to bridal artistry, every service begins with a consultation and ends with you feeling completely yourself. Over 120 services across 12 categories." />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -178,9 +178,9 @@ export default function HomePage() {
       </section>
 
       {/* ============== WHY CHOOSE US ============== */}
-      <section className="bg-blush py-12 md:py-20 lg:py-24">
+      <section className="bg-blush py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="grid items-center lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12">
             <div>
               <SectionHeading eyebrow="Why Lumière" title="A salon you can trust" description="We've built Lumière around what real customers want — expertise, hygiene, honest pricing and a genuinely caring team." align="left" />
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -205,7 +205,7 @@ export default function HomePage() {
                 <img loading="lazy" decoding="async" src={getImage("salonReception", 0)} alt="Salon reception" className="mt-10 aspect-[3/4] w-full rounded-2xl object-cover shadow-lg" />
               </div>
               <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 rounded-2xl bg-primary px-6 py-4 text-center text-primary-foreground shadow-xl">
-                <p className="font-serif text-3xl font-bold">{salonInfo.stats.rating}/5</p>
+                <p className="font-serif font-bold text-xl md:text-2xl lg:text-3xl">{salonInfo.stats.rating}/5</p>
                 <p className="text-xs uppercase tracking-wider text-primary-foreground/80">{salonInfo.stats.reviews}+ Google reviews</p>
               </div>
             </Reveal>
@@ -214,7 +214,7 @@ export default function HomePage() {
       </section>
 
       {/* ============== NUMBERS BAND ============== */}
-      <section className="border-y border-border/60 bg-background py-10 md:py-14 sm:py-16">
+      <section className="border-y border-border/60 bg-background py-6 md:py-8 lg:py-10">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
           {[
             { value: 28000, suffix: "+", label: "Happy clients" },
@@ -224,7 +224,7 @@ export default function HomePage() {
           ].map((s, i) => (
             <Reveal key={s.label} delay={i * 80} className="relative flex flex-col items-center gap-1 text-center">
               {i > 0 && <span className="absolute left-0 top-1/2 hidden h-12 w-px -translate-y-1/2 bg-border lg:block" />}
-              <span className="font-serif text-3xl font-bold text-primary sm:text-4xl md:text-5xl">
+              <span className="font-serif font-bold text-primary text-xl md:text-2xl lg:text-3xl">
                 <StatCounter value={s.value} suffix={s.suffix} />
               </span>
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{s.label}</span>
@@ -234,7 +234,7 @@ export default function HomePage() {
       </section>
 
       {/* ============== MEET OUR STYLISTS ============== */}
-      <section className="bg-background py-12 md:py-20 lg:py-24">
+      <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Meet the team" title="Stylists who genuinely care" description="Each of our stylists brings years of training and a personal touch. Find the one who's right for your next look." />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -252,7 +252,7 @@ export default function HomePage() {
                       <Star className="h-3 w-3 fill-salon-gold text-salon-gold" />
                       {st.rating}
                     </div>
-                    <div className="absolute bottom-0 left-0 right-0 p-5 text-center text-background">
+                    <div className="absolute bottom-0 left-0 right-0 text-center text-background p-3 md:p-4 lg:p-5">
                       <p className="text-[0.65rem] uppercase tracking-[0.18em] text-background/70">{st.position}</p>
                       <h3 className="mt-0.5 font-serif text-lg font-semibold">{st.name}</h3>
                       <div className="mt-1.5 flex items-center justify-center gap-1.5"><Stars rating={st.rating} size={12} /><span className="text-xs text-background/80">{st.rating} · {st.reviews}</span></div>
@@ -275,7 +275,7 @@ export default function HomePage() {
       </section>
 
       {/* ============== BEFORE & AFTER ============== */}
-      <section className="bg-foreground py-12 text-background md:py-20 sm:py-24">
+      <section className="bg-foreground text-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Real transformations" title="Before & after" description="Drag the slider to see the difference a Lumière appointment makes. Real clients, real results — no filters." light />
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -295,7 +295,7 @@ export default function HomePage() {
       </section>
 
       {/* ============== GLOW FINDER QUIZ ============== */}
-      <section className="bg-background py-12 md:py-20 lg:py-24">
+      <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Not sure where to start?" title="Find your glow in 20 seconds" description="Answer two quick questions and we'll match you with the perfect service — no scrolling through menus." />
           <Reveal delay={120} className="mt-10">
@@ -315,7 +315,7 @@ export default function HomePage() {
       </section>
 
       {/* ============== PACKAGES ============== */}
-      <section className="bg-blush py-12 md:py-20 lg:py-24">
+      <section className="bg-blush py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Curated bundles" title="Popular beauty packages" description="Combine your favourite services and save. Perfect for brides, party prep and monthly self-care." />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -339,7 +339,7 @@ export default function HomePage() {
                     <p className="mt-1.5 text-sm text-muted-foreground">{p.description}</p>
                     <ul className="mt-4 space-y-2">{p.services.slice(0, 4).map((s) => (<li key={s} className="flex items-start gap-2 text-sm"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary transition-transform duration-300 group-hover:scale-110" /><span className="text-foreground/80">{s}</span></li>))}</ul>
                     <div className="mt-5 flex items-end justify-between border-t border-border/60 pt-4">
-                      <div><span className="text-xs text-muted-foreground line-through">${p.originalPrice}</span><p className="font-serif text-2xl font-bold text-primary">${p.price}</p><span className="text-xs font-medium text-green-600">Save {p.save}%</span></div>
+                      <div><span className="text-xs text-muted-foreground line-through">${p.originalPrice}</span><p className="font-serif font-bold text-primary text-lg md:text-xl lg:text-2xl">${p.price}</p><span className="text-xs font-medium text-green-600">Save {p.save}%</span></div>
                       <Button size="sm" onClick={() => openBooking({ service: p.slug })} className="rounded-full bg-primary transition-transform duration-300 group-hover:scale-105">Book</Button>
                     </div>
                   </CardContent>
@@ -352,7 +352,7 @@ export default function HomePage() {
       </section>
 
       {/* ============== OFFERS ============== */}
-      <section className="bg-background py-12 md:py-20 lg:py-24">
+      <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Save more" title="Current offers" description="Promotions running right now — for new clients, students, brides and referrals." />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -365,7 +365,7 @@ export default function HomePage() {
                     {/* Shine sweep */}
                     <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
                     <div className="absolute left-4 top-4"><Badge className="bg-salon-gold text-foreground transition-transform duration-300 group-hover:scale-110">{o.badge}</Badge></div>
-                    <div className="absolute bottom-4 left-4 right-4"><p className="font-serif text-2xl font-bold text-background">{o.discount}</p><p className="text-sm text-background/85">{o.title}</p></div>
+                    <div className="absolute bottom-4 left-4 right-4"><p className="font-serif font-bold text-background text-lg md:text-xl lg:text-2xl">{o.discount}</p><p className="text-sm text-background/85">{o.title}</p></div>
                   </div>
                   <CardContent className="p-4 sm:p-5">
                     <p className="text-sm text-muted-foreground">{o.description}</p>
@@ -381,7 +381,7 @@ export default function HomePage() {
       </section>
 
       {/* ============== PRODUCTS USED ============== */}
-      <section className="border-y border-border/60 bg-secondary/40 py-10 md:py-16">
+      <section className="border-y border-border/60 bg-secondary/40 py-6 md:py-8 lg:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Premium brands we trust</p></Reveal>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
@@ -391,7 +391,7 @@ export default function HomePage() {
       </section>
 
       {/* ============== INSTAGRAM GALLERY ============== */}
-      <section className="bg-background py-12 md:py-20 lg:py-24">
+      <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Follow us @lumierebeauty" title="From our Instagram" description="A peek at our latest work. Tap any image to see more on our feed." />
           <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -410,7 +410,7 @@ export default function HomePage() {
       </section>
 
       {/* ============== BLOG TEASER ============== */}
-      <section className="bg-blush py-12 md:py-20 lg:py-24">
+      <section className="bg-blush py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Beauty tips & blog" title="Expert guides for everyday glow" description="Hair care, skincare, bridal prep and seasonal routines — written by our stylists and therapists." />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -440,7 +440,7 @@ export default function HomePage() {
       </section>
 
       {/* ============== FAQ ============== */}
-      <section className="bg-background py-12 md:py-20 lg:py-24">
+      <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Good to know" title="Frequently asked questions" description="Everything you need to know before your visit. Can't find your answer? Just call us." />
           <Accordion type="single" collapsible className="mt-10 space-y-3">
@@ -456,8 +456,8 @@ export default function HomePage() {
       </section>
 
       {/* ============== LOCATION / HOURS / CONTACT ============== */}
-      <section className="bg-blush py-12 md:py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
+      <section className="bg-blush py-6 md:py-10 lg:py-12">
+        <div className="mx-auto grid max-w-7xl px-4 sm:px-6 lg:grid-cols-2 lg:px-8 gap-6 md:gap-8 lg:gap-10">
           <div>
             <SectionHeading eyebrow="Find us" title="Visit Lumière" align="left" />
             <div className="mt-8 space-y-5">
@@ -473,7 +473,7 @@ export default function HomePage() {
           </div>
           <Reveal delay={150}>
             <div className="overflow-hidden rounded-3xl border border-border/70 shadow-lg">
-              <iframe title="Lumière Beauty Lounge location" src={salonInfo.mapEmbed} className="h-[420px] w-full border-0 lg:h-full lg:min-h-[520px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <iframe title="Lumière Beauty Lounge location" src={salonInfo.mapEmbed} className="h-[300px] md:h-[420px] w-full border-0 lg:h-full lg:min-h-[520px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             </div>
           </Reveal>
         </div>
@@ -486,12 +486,12 @@ export default function HomePage() {
       />
 
       {/* ============== FINAL CTA ============== */}
-      <section className="relative isolate overflow-hidden bg-primary py-12 text-primary-foreground md:py-20 sm:py-24">
+      <section className="relative isolate overflow-hidden bg-primary text-primary-foreground py-6 md:py-10 lg:py-12">
         <div className="absolute inset-0 -z-10 opacity-20"><img loading="lazy" decoding="async" src={getImage("ambiance", 0)} alt="" className="h-full w-full object-cover" /></div>
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal>
             <Wand2 className="mx-auto h-10 w-10 text-salon-gold" />
-            <h2 className="mt-5 font-serif text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">Ready for your Lumière moment?</h2>
+            <h2 className="mt-5 font-serif font-semibold leading-tight text-xl md:text-2xl lg:text-3xl">Ready for your Lumière moment?</h2>
             <p className="mx-auto mt-4 max-w-xl text-pretty text-primary-foreground/85">Book online in under two minutes, or call us — we'll find a time and stylist that's perfect for you.</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Button onClick={() => openBooking()} size="lg" className="rounded-full bg-background px-7 text-base text-primary hover:bg-background/90"><CalendarHeart className="mr-2 h-5 w-5" /> Book Appointment</Button>

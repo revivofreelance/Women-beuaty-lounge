@@ -58,7 +58,7 @@ export default function BlogPage() {
       </PageHero>
 
       {/* ============== FEATURED POST ============== */}
-      <section className="bg-background py-16 sm:py-20">
+      <section className="bg-background py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <Link href={`/blog/${featured.slug}`} className="group block">
@@ -81,7 +81,7 @@ export default function BlogPage() {
                         <Clock className="h-3.5 w-3.5" /> {featured.readTime}
                       </span>
                     </div>
-                    <h2 className="font-serif text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
+                    <h2 className="font-serif font-semibold leading-tight text-foreground text-lg md:text-xl lg:text-2xl">
                       {featured.title}
                     </h2>
                     <p className="text-pretty leading-relaxed text-muted-foreground">
@@ -108,7 +108,7 @@ export default function BlogPage() {
       </section>
 
       {/* ============== SEARCH + FILTER ============== */}
-      <section className="bg-blush py-12">
+      <section className="bg-blush py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-5">
             <Reveal className="relative max-w-xl">
@@ -143,10 +143,10 @@ export default function BlogPage() {
       </section>
 
       {/* ============== POSTS GRID ============== */}
-      <section className="bg-background py-16 sm:py-20">
+      <section className="bg-background py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {filtered.length === 0 ? (
-            <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed border-border/80 bg-secondary/30 py-20 text-center">
+            <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed border-border/80 bg-secondary/30 text-center py-8 md:py-12 lg:py-20">
               <Search className="h-10 w-10 text-muted-foreground" />
               <h3 className="font-serif text-xl font-semibold text-foreground">No articles found</h3>
               <p className="max-w-sm text-sm text-muted-foreground">

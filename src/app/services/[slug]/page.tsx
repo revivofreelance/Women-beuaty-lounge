@@ -25,7 +25,7 @@ function SectionTitle({
   children: React.ReactNode;
 }) {
   return (
-    <h2 className="flex items-center gap-2.5 font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+    <h2 className="flex items-center gap-2.5 font-serif font-semibold tracking-tight text-foreground text-lg md:text-xl lg:text-2xl">
       <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary">
         <Icon className="h-4.5 w-4.5" />
       </span>
@@ -89,7 +89,7 @@ export default function ServiceDetailPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-foreground/92 via-foreground/75 to-foreground/45" />
         </div>
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 md:py-10 lg:py-16">
           <Reveal className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
               <Badge className="rounded-full border border-background/20 bg-background/15 text-background backdrop-blur-sm hover:bg-background/15">
@@ -102,7 +102,7 @@ export default function ServiceDetailPage() {
                 </Badge>
               )}
             </div>
-            <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight tracking-tight text-background sm:text-5xl">
+            <h1 className="mt-4 font-serif font-semibold leading-tight tracking-tight text-background text-lg md:text-xl lg:text-2xl">
               {service.name}
             </h1>
             <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-background/85 sm:text-lg">
@@ -146,9 +146,9 @@ export default function ServiceDetailPage() {
       </section>
 
       {/* ============== BODY ============== */}
-      <section className="py-16 sm:py-20">
+      <section className="py-6 md:py-10 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-3 lg:gap-12">
+          <div className="grid lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10">
             {/* ---------- MAIN ---------- */}
             <div className="space-y-14 lg:col-span-2">
               {/* Overview */}
@@ -169,7 +169,7 @@ export default function ServiceDetailPage() {
                     {service.process.map((step, i) => (
                       <li
                         key={step.title}
-                        className="relative rounded-2xl border border-border/70 bg-card p-5 pl-16 transition-colors hover:border-primary/30"
+                        className="relative rounded-2xl border border-border/70 bg-card pl-16 transition-colors hover:border-primary/30 p-3 md:p-4 lg:p-5"
                       >
                         <span className="absolute left-4 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-sm ring-4 ring-background">
                           {i + 1}
@@ -200,7 +200,7 @@ export default function ServiceDetailPage() {
                 <div className="space-y-6">
                   <SectionTitle icon={CheckCircle2}>Benefits &amp; suitability</SectionTitle>
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <Card className="border-border/70 p-5 shadow-none">
+                    <Card className="border-border/70 shadow-none p-3 md:p-4 lg:p-5">
                       <div className="mb-4 flex items-center gap-2">
                         <CheckCircle2 className="h-5 w-5 text-primary" />
                         <h3 className="font-serif text-lg font-semibold text-foreground">
@@ -216,7 +216,7 @@ export default function ServiceDetailPage() {
                         ))}
                       </ul>
                     </Card>
-                    <Card className="border-border/70 p-5 shadow-none">
+                    <Card className="border-border/70 shadow-none p-3 md:p-4 lg:p-5">
                       <div className="mb-4 flex items-center gap-2">
                         <User className="h-5 w-5 text-primary" />
                         <h3 className="font-serif text-lg font-semibold text-foreground">
@@ -256,7 +256,7 @@ export default function ServiceDetailPage() {
                 <div className="space-y-6">
                   <SectionTitle icon={Heart}>Preparation &amp; aftercare</SectionTitle>
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <Card className="border-border/70 p-5 shadow-none">
+                    <Card className="border-border/70 shadow-none p-3 md:p-4 lg:p-5">
                       <div className="mb-4 flex items-center gap-2">
                         <Info className="h-5 w-5 text-primary" />
                         <h3 className="font-serif text-lg font-semibold text-foreground">
@@ -272,7 +272,7 @@ export default function ServiceDetailPage() {
                         ))}
                       </ul>
                     </Card>
-                    <Card className="border-border/70 p-5 shadow-none">
+                    <Card className="border-border/70 shadow-none p-3 md:p-4 lg:p-5">
                       <div className="mb-4 flex items-center gap-2">
                         <Heart className="h-5 w-5 text-primary" />
                         <h3 className="font-serif text-lg font-semibold text-foreground">
@@ -357,14 +357,14 @@ export default function ServiceDetailPage() {
                         <div
                           key={tier.tier}
                           className={cn(
-                            "flex flex-col gap-1 bg-card p-5 text-center",
+                            "flex flex-col gap-1 bg-card text-center p-3 md:p-4 lg:p-5",
                             i === 0 && "bg-primary/5"
                           )}
                         >
                           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                             {tier.tier}
                           </span>
-                          <span className="font-serif text-2xl font-semibold text-foreground">
+                          <span className="font-serif font-semibold text-foreground text-lg md:text-xl lg:text-2xl">
                             ${tier.price}
                           </span>
                           {i === 0 && (
@@ -423,7 +423,7 @@ export default function ServiceDetailPage() {
               <Reveal>
                 <div className="space-y-6">
                   <SectionTitle icon={Info}>Frequently asked</SectionTitle>
-                  <Card className="border-border/70 p-5 shadow-none sm:p-6">
+                  <Card className="border-border/70 shadow-none p-3 md:p-4 lg:p-5">
                     <Accordion type="single" collapsible className="w-full">
                       {service.faqs.map((f, i) => (
                         <AccordionItem key={f.q} value={`faq-${i}`} className="border-border/60">
@@ -473,12 +473,12 @@ export default function ServiceDetailPage() {
             <aside className="lg:col-span-1">
               <div className="space-y-6 lg:sticky lg:top-24">
                 {/* Pricing card */}
-                <Card className="border-border/70 p-6 shadow-sm">
+                <Card className="border-border/70 shadow-sm p-4 md:p-5 lg:p-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                     Starting price
                   </p>
                   <div className="mt-1 flex items-baseline gap-2">
-                    <span className="font-serif text-3xl font-semibold text-primary">
+                    <span className="font-serif font-semibold text-primary text-xl md:text-2xl lg:text-3xl">
                       ${service.startingPrice}
                     </span>
                     <span className="text-sm text-muted-foreground">USD</span>
@@ -507,7 +507,7 @@ export default function ServiceDetailPage() {
                 </Card>
 
                 {/* Recommended stylist */}
-                <Card className="border-border/70 p-6 shadow-sm">
+                <Card className="border-border/70 shadow-sm p-4 md:p-5 lg:p-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                     Recommended stylist
                   </p>
@@ -548,7 +548,7 @@ export default function ServiceDetailPage() {
                 </Card>
 
                 {/* Price tier quick-reference */}
-                <Card className="border-border/70 p-6 shadow-sm">
+                <Card className="border-border/70 shadow-sm p-4 md:p-5 lg:p-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                     Price by stylist tier
                   </p>
@@ -579,7 +579,7 @@ export default function ServiceDetailPage() {
 
       {/* ============== RELATED ============== */}
       {related.length > 0 && (
-        <section className="border-t border-border/60 bg-secondary/30 py-14 sm:py-16">
+        <section className="border-t border-border/60 bg-secondary/30 py-6 md:py-10 lg:py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <Reveal>
@@ -587,7 +587,7 @@ export default function ServiceDetailPage() {
                   <span className="h-px w-6 bg-salon-rose/50" />
                   You may also like
                 </span>
-                <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                <h2 className="mt-2 font-serif font-semibold tracking-tight text-foreground text-lg md:text-xl lg:text-2xl">
                   Related services
                 </h2>
               </Reveal>
@@ -622,7 +622,7 @@ export default function ServiceDetailPage() {
                           {s.category}
                         </Badge>
                       </div>
-                      <CardContent className="p-5">
+                      <CardContent className="p-3 md:p-4 lg:p-5">
                         <h3 className="font-serif text-lg font-semibold leading-snug text-foreground">
                           {s.name}
                         </h3>

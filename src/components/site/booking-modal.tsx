@@ -150,7 +150,7 @@ export function BookingModal() {
     <Dialog open={bookingOpen} onOpenChange={(o) => !o && close()}>
       <DialogContent className="max-h-[92vh] w-[95vw] max-w-2xl overflow-y-auto scroll-elegant p-0 sm:rounded-3xl">
         <DialogHeader className="border-b border-border/60 bg-cream-gradient px-6 py-5">
-          <DialogTitle className="flex items-center gap-2 font-serif text-2xl">
+          <DialogTitle className="flex items-center gap-2 font-serif text-lg md:text-xl lg:text-2xl">
             <CalendarHeart className="h-5 w-5 text-primary" />
             Book an Appointment
           </DialogTitle>
@@ -185,11 +185,11 @@ export function BookingModal() {
         </DialogHeader>
 
         {done ? (
-          <div className="px-6 py-10 text-center">
+          <div className="px-6 text-center py-6 md:py-8 lg:py-10">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-green-600">
               <CheckCircle2 className="h-9 w-9" />
             </div>
-            <h3 className="mt-5 font-serif text-2xl font-semibold">You're all set, {name.split(" ")[0]}!</h3>
+            <h3 className="mt-5 font-serif font-semibold text-lg md:text-xl lg:text-2xl">You're all set, {name.split(" ")[0]}!</h3>
             <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
               Your appointment for <span className="font-semibold text-foreground">{selectedService?.name}</span> with{" "}
               <span className="font-semibold text-foreground">{selectedStylist?.name}</span> on{" "}
@@ -375,7 +375,7 @@ export function BookingModal() {
             {/* STEP 2 — Confirm */}
             {step === 2 && (
               <div className="space-y-4">
-                <div className="rounded-2xl border border-border/70 bg-secondary/40 p-5">
+                <div className="rounded-2xl border border-border/70 bg-secondary/40 p-3 md:p-4 lg:p-5">
                   <h4 className="font-serif text-lg font-semibold">Review your booking</h4>
                   <dl className="mt-3 divide-y divide-border/60 text-sm">
                     <div className="flex justify-between gap-4 py-2.5">
