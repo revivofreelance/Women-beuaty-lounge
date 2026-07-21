@@ -28,7 +28,7 @@ export default function PackagesPage() {
         title="Curated bundles, real savings"
         description="Hand-picked combinations of our most-loved services — bundled to save you up to 26% compared with à la carte pricing. One booking, one glow-up."
         imageKey="spa"
-        imageIndex={1}
+        imageIndex={5}
       >
         <Button
           onClick={() => openBooking()}

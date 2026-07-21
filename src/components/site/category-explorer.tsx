@@ -3,18 +3,18 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { getImage } from "@/lib/salon-images";
+import { getImage, type SalonImageKey } from "@/lib/salon-images";
 import { ArrowRight } from "lucide-react";
 
-const CATEGORIES = [
-  { name: "Hair", img: "galleryHaircut", idx: 0, count: 6, desc: "Cuts, styling & blow-dries" },
-  { name: "Hair Coloring", img: "galleryColor", idx: 0, count: 4, desc: "Global, highlights & balayage" },
-  { name: "Hair Treatments", img: "hairTreatment", idx: 0, count: 3, desc: "Keratin, spa & repair" },
-  { name: "Skin & Facial", img: "facial", idx: 0, count: 3, desc: "Facials & advanced skincare" },
-  { name: "Spa & Massage", img: "spa", idx: 0, count: 3, desc: "Relaxing body therapies" },
-  { name: "Makeup", img: "makeup", idx: 0, count: 2, desc: "Party, HD & editorial" },
-  { name: "Bridal", img: "bridal", idx: 0, count: 3, desc: "Complete bridal looks" },
-  { name: "Nails", img: "galleryNails", idx: 0, count: 3, desc: "Manicure, pedicure & nail art" },
+const CATEGORIES: { name: string; img: SalonImageKey; idx: number; count: number; desc: string }[] = [
+  { name: "Hair", img: "galleryHaircut", idx: 4, count: 6, desc: "Cuts, styling & blow-dries" },
+  { name: "Hair Coloring", img: "galleryColor", idx: 8, count: 4, desc: "Global, highlights & balayage" },
+  { name: "Hair Treatments", img: "hairTreatment", idx: 7, count: 3, desc: "Keratin, spa & repair" },
+  { name: "Skin & Facial", img: "facial", idx: 7, count: 3, desc: "Facials & advanced skincare" },
+  { name: "Spa & Massage", img: "spa", idx: 7, count: 3, desc: "Relaxing body therapies" },
+  { name: "Makeup", img: "makeup", idx: 3, count: 2, desc: "Party, HD & editorial" },
+  { name: "Bridal", img: "bridal", idx: 7, count: 3, desc: "Complete bridal looks" },
+  { name: "Nails", img: "galleryNails", idx: 4, count: 3, desc: "Manicure, pedicure & nail art" },
 ];
 
 /** Interactive category grid — hovering a category reveals a preview image. */
@@ -53,7 +53,7 @@ export function CategoryExplorer() {
                   transition={{ duration: 0.4 }}
                   className="absolute inset-0"
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={getImage(cat.img, cat.idx)}
                     alt={cat.name}
                     className="h-full w-full object-cover"

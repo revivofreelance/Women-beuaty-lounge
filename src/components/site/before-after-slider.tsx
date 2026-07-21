@@ -83,7 +83,7 @@ export function BeforeAfterSlider({
       }}
     >
       {/* After image (base layer, full width) */}
-      <img
+      <img loading="lazy" decoding="async"
         src={afterSrc}
         alt={`${alt} — after`}
         className="absolute inset-0 h-full w-full object-cover"
@@ -94,7 +94,7 @@ export function BeforeAfterSlider({
       </span>
 
       {/* Before image (clipped via clip-path — no ref access during render) */}
-      <img
+      <img loading="lazy" decoding="async"
         src={beforeSrc}
         alt={`${alt} — before`}
         className="absolute inset-0 h-full w-full object-cover"

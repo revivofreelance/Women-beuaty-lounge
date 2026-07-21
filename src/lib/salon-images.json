@@ -1,258 +1,332 @@
 {
   "hero": [
-    "https://sfile.chatglm.cn/images-ppt/b716ede1b686.jpg",
-    "https://sfile.chatglm.cn/images-ppt/991c1121f798.jpg",
-    "https://sfile.chatglm.cn/images-ppt/8fe8be556383.jpg",
-    "https://sfile.chatglm.cn/images-ppt/c10d8f6666f3.jpg",
-    "https://sfile.chatglm.cn/images-ppt/abc750d78ee8.jpg",
-    "https://sfile.chatglm.cn/images-ppt/e2133e966c5b.jpg"
+    "/images/hero-0.webp",
+    "/images/hero-1.webp",
+    "/images/hero-2.webp",
+    "/images/hero-3.webp",
+    "/images/hero-4.webp",
+    "/images/hero-5.webp"
   ],
   "salonReception": [
-    "https://sfile.chatglm.cn/images-ppt/ca1f70355666.jpg",
-    "https://sfile.chatglm.cn/images-ppt/c9883cf0b611.jpg",
-    "https://sfile.chatglm.cn/images-ppt/5b357f52b359.jpg",
-    "https://sfile.chatglm.cn/images-ppt/3d907ab872cd.jpg",
-    "https://sfile.chatglm.cn/images-ppt/6d4f1207b077.jpg",
-    "https://sfile.chatglm.cn/images-ppt/c7f79ee614a4.jpg"
+    "/images/salonReception-0.webp",
+    "/images/salonReception-1.webp",
+    "/images/salonReception-2.webp",
+    "/images/salonReception-3.webp",
+    "/images/salonReception-4.webp",
+    "/images/salonReception-5.webp"
   ],
   "salonInterior2": [
-    "https://sfile.chatglm.cn/images-ppt/200e2e330bb9.jpg",
-    "https://sfile.chatglm.cn/images-ppt/91b34421c08d.jpg",
-    "https://sfile.chatglm.cn/images-ppt/6a0df8f6043f.png",
-    "https://sfile.chatglm.cn/images-ppt/38923b7fc6c9.jpg",
-    "https://sfile.chatglm.cn/images-ppt/2c96bab7709d.jpg",
-    "https://sfile.chatglm.cn/images-ppt/3a6ad3cc5b07.jpg"
-  ],
-  "haircut": [
-    "https://sfile.chatglm.cn/images-ppt/9c998af8300f.jpg",
-    "https://sfile.chatglm.cn/images-ppt/733b27c822d2.jpg",
-    "https://sfile.chatglm.cn/images-ppt/e576f318ba66.jpg",
-    "https://sfile.chatglm.cn/images-ppt/b8482241a87d.jpg",
-    "https://sfile.chatglm.cn/images-ppt/e68bcd111270.jpg",
-    "https://sfile.chatglm.cn/images-ppt/f46af9467a6e.jpg"
-  ],
-  "hairColor": [
-    "https://sfile.chatglm.cn/images-ppt/f7e2a3c95851.jpg",
-    "https://sfile.chatglm.cn/images-ppt/f1a4a8d92f61.jpg",
-    "https://sfile.chatglm.cn/images-ppt/a08438e3940e.png",
-    "https://sfile.chatglm.cn/images-ppt/7edc14988b80.jpg",
-    "https://sfile.chatglm.cn/images-ppt/58e6cb09bffc.jpg",
-    "https://sfile.chatglm.cn/images-ppt/e87941a669a7.jpg"
-  ],
-  "hairTreatment": [
-    "https://sfile.chatglm.cn/images-ppt/5b73423645b8.jpg",
-    "https://sfile.chatglm.cn/images-ppt/42e745a3fbab.jpg",
-    "https://sfile.chatglm.cn/images-ppt/c67df526e24c.jpg",
-    "https://sfile.chatglm.cn/images-ppt/fc69ecc442e7.jpg",
-    "https://sfile.chatglm.cn/images-ppt/60968fe6aee8.png",
-    "https://sfile.chatglm.cn/images-ppt/7203bf3aabec.jpg"
-  ],
-  "facial": [
-    "https://sfile.chatglm.cn/images-ppt/248e66beb012.jpg",
-    "https://sfile.chatglm.cn/images-ppt/ff001a2dd368.jpg",
-    "https://sfile.chatglm.cn/images-ppt/c9ff024d3e72.jpg",
-    "https://sfile.chatglm.cn/images-ppt/b4730f6af6a8.jpeg",
-    "https://sfile.chatglm.cn/images-ppt/7fc01ef33c94.jpg",
-    "https://sfile.chatglm.cn/images-ppt/ab629b19f36e.webp"
-  ],
-  "makeup": [
-    "https://sfile.chatglm.cn/images-ppt/45ba6f87a139.jpg",
-    "https://sfile.chatglm.cn/images-ppt/d2eed6282725.jpg",
-    "https://sfile.chatglm.cn/images-ppt/04784dfeae4d.jpg",
-    "https://sfile.chatglm.cn/images-ppt/4b1db5d659dd.png",
-    "https://sfile.chatglm.cn/images-ppt/e1e0df1708df.jpg",
-    "https://sfile.chatglm.cn/images-ppt/22d0fcc8a99d.jpg"
-  ],
-  "bridal": [
-    "https://sfile.chatglm.cn/images-ppt/a696fc6e7929.jpg",
-    "https://sfile.chatglm.cn/images-ppt/1b6add46ff20.jpg",
-    "https://sfile.chatglm.cn/images-ppt/49e560ab7355.jpeg",
-    "https://sfile.chatglm.cn/images-ppt/0f09e9dff0df.jpg",
-    "https://sfile.chatglm.cn/images-ppt/1935a1098855.jpg",
-    "https://sfile.chatglm.cn/images-ppt/c22c8b79f834.jpg"
-  ],
-  "bridal2": [
-    "https://sfile.chatglm.cn/images-ppt/bd0e11c5ead6.jpg",
-    "https://sfile.chatglm.cn/images-ppt/1f5a8af3aa5f.jpg",
-    "https://sfile.chatglm.cn/images-ppt/4d94a9458c16.jpg",
-    "https://sfile.chatglm.cn/images-ppt/33ad37a3bab3.jpg",
-    "https://sfile.chatglm.cn/images-ppt/1f3c6557b5f1.jpg",
-    "https://sfile.chatglm.cn/images-ppt/b2837663a65a.jpg"
-  ],
-  "manicure": [
-    "https://sfile.chatglm.cn/images-ppt/b5610548e007.jpg",
-    "https://sfile.chatglm.cn/images-ppt/1c574e2598d9.jpg",
-    "https://sfile.chatglm.cn/images-ppt/531b6bda06a2.jpg",
-    "https://sfile.chatglm.cn/images-ppt/b15b88bf7188.jpg",
-    "https://sfile.chatglm.cn/images-ppt/3fcac80688bb.jpg",
-    "https://sfile.chatglm.cn/images-ppt/5ce33426399d.jpg"
-  ],
-  "spa": [
-    "https://sfile.chatglm.cn/images-ppt/0df4ff63b0da.jpg",
-    "https://sfile.chatglm.cn/images-ppt/9c150cff485c.jpg",
-    "https://sfile.chatglm.cn/images-ppt/6b956eb45633.jpg",
-    "https://sfile.chatglm.cn/images-ppt/dbb67f6fc78c.jpg",
-    "https://sfile.chatglm.cn/images-ppt/c9ff024d3e72.jpg",
-    "https://sfile.chatglm.cn/images-ppt/66ec90e6f88f.jpg"
-  ],
-  "threading": [
-    "https://sfile.chatglm.cn/images-ppt/218581e59eea.jpg",
-    "https://sfile.chatglm.cn/images-ppt/b4eacd262b03.jpg",
-    "https://sfile.chatglm.cn/images-ppt/195feb168c5a.jpg",
-    "https://sfile.chatglm.cn/images-ppt/1ba9669876fb.jpg",
-    "https://sfile.chatglm.cn/images-ppt/2bd1d3e9dc35.jpg",
-    "https://sfile.chatglm.cn/images-ppt/482f93b5e32d.jpg"
-  ],
-  "stylist1": [
-    "https://sfile.chatglm.cn/images-ppt/ce9da03f222f.jpg",
-    "https://sfile.chatglm.cn/images-ppt/20bee3bb0f5b.jpeg",
-    "https://sfile.chatglm.cn/images-ppt/f05dffa66593.jpg",
-    "https://sfile.chatglm.cn/images-ppt/fc5e28fb11df.jpg",
-    "https://sfile.chatglm.cn/images-ppt/0eac02b7a063.png",
-    "https://sfile.chatglm.cn/images-ppt/ab728bb12c59.jpg"
-  ],
-  "stylist2": [
-    "https://sfile.chatglm.cn/images-ppt/075d894f58c2.jpg",
-    "https://sfile.chatglm.cn/images-ppt/4d1cfdbe091c.jpg",
-    "https://sfile.chatglm.cn/images-ppt/e3a15238626b.jpg",
-    "https://sfile.chatglm.cn/images-ppt/bd13ef645af0.jpg",
-    "https://sfile.chatglm.cn/images-ppt/797f990c6d6b.jpg",
-    "https://sfile.chatglm.cn/images-ppt/ffec359b6797.jpg"
-  ],
-  "stylist3": [
-    "https://sfile.chatglm.cn/images-ppt/0086be38bcdf.jpg",
-    "https://sfile.chatglm.cn/images-ppt/0c9a952efb3e.jpg",
-    "https://sfile.chatglm.cn/images-ppt/04ecebbe5fc8.jpg",
-    "https://sfile.chatglm.cn/images-ppt/70051d6e98c8.jpg",
-    "https://sfile.chatglm.cn/images-ppt/33c10ad964c2.jpg",
-    "https://sfile.chatglm.cn/images-ppt/0d9925565a89.jpg"
-  ],
-  "stylist4": [
-    "https://sfile.chatglm.cn/images-ppt/37df04bb90b1.jpg",
-    "https://sfile.chatglm.cn/images-ppt/6c5bf2ad1de3.png",
-    "https://sfile.chatglm.cn/images-ppt/8b1a8c80b4d0.jpg",
-    "https://sfile.chatglm.cn/images-ppt/17e8c85b3adc.png",
-    "https://sfile.chatglm.cn/images-ppt/433b264d6a83.jpeg",
-    "https://sfile.chatglm.cn/images-ppt/ee61fad8d18e.jpg"
-  ],
-  "stylist5": [
-    "https://sfile.chatglm.cn/images-ppt/d3b0e98a8f88.png",
-    "https://sfile.chatglm.cn/images-ppt/6643a8e8ee82.jpg",
-    "https://sfile.chatglm.cn/images-ppt/2383fece624a.jpg",
-    "https://sfile.chatglm.cn/images-ppt/9e4ced243895.jpg",
-    "https://sfile.chatglm.cn/images-ppt/87ef741d4135.jpg",
-    "https://sfile.chatglm.cn/images-ppt/a475c4b111c4.jpg"
-  ],
-  "galleryHaircut": [
-    "https://sfile.chatglm.cn/images-ppt/4db0f06cee09.jpg",
-    "https://sfile.chatglm.cn/images-ppt/4a03decb0ed6.jpg",
-    "https://sfile.chatglm.cn/images-ppt/35633116a856.jpg",
-    "https://sfile.chatglm.cn/images-ppt/8b03cb518fdd.jpg",
-    "https://sfile.chatglm.cn/images-ppt/0fcd70d2313c.jpg",
-    "https://sfile.chatglm.cn/images-ppt/b55dd7a62b5e.jpg"
-  ],
-  "galleryBob": [
-    "https://sfile.chatglm.cn/images-ppt/5b98e63c8a98.jpg",
-    "https://sfile.chatglm.cn/images-ppt/99c55ebb600d.jpg",
-    "https://sfile.chatglm.cn/images-ppt/4b16a0614222.png",
-    "https://sfile.chatglm.cn/images-ppt/fb714dd1fb93.jpg",
-    "https://sfile.chatglm.cn/images-ppt/357f9f565fdd.jpg",
-    "https://sfile.chatglm.cn/images-ppt/c0d4e3cd4d0e.jpg"
-  ],
-  "galleryColor": [
-    "https://sfile.chatglm.cn/images-ppt/ef2a85aed5d5.jpg",
-    "https://sfile.chatglm.cn/images-ppt/3887148c4679.png",
-    "https://sfile.chatglm.cn/images-ppt/6360aee448dc.jpg",
-    "https://sfile.chatglm.cn/images-ppt/8c54719f61a8.jpg",
-    "https://sfile.chatglm.cn/images-ppt/d402b275bece.jpg",
-    "https://sfile.chatglm.cn/images-ppt/ead67d3fc5a6.jpg"
-  ],
-  "galleryMakeup": [
-    "https://sfile.chatglm.cn/images-ppt/6dc34bede86a.jpg",
-    "https://sfile.chatglm.cn/images-ppt/3e83233feb33.jpg",
-    "https://sfile.chatglm.cn/images-ppt/17ad240b8ede.jpg",
-    "https://sfile.chatglm.cn/images-ppt/9ee4e79b015a.jpg",
-    "https://sfile.chatglm.cn/images-ppt/052aa6f43435.jpg",
-    "https://sfile.chatglm.cn/images-ppt/4f36f123bec8.jpg"
-  ],
-  "galleryBridal": [
-    "https://sfile.chatglm.cn/images-ppt/70d647f85045.jpg",
-    "https://sfile.chatglm.cn/images-ppt/57f1aa513b73.jpg",
-    "https://sfile.chatglm.cn/images-ppt/2d7986ca6a11.jpg",
-    "https://sfile.chatglm.cn/images-ppt/ad2997da2745.jpg",
-    "https://sfile.chatglm.cn/images-ppt/5614b099d826.jpg",
-    "https://sfile.chatglm.cn/images-ppt/91bdaf3b6e1c.jpg"
-  ],
-  "galleryNails": [
-    "https://sfile.chatglm.cn/images-ppt/c2b94f590768.png",
-    "https://sfile.chatglm.cn/images-ppt/c677b7c77a58.webp",
-    "https://sfile.chatglm.cn/images-ppt/bce853d7fa3f.jpg",
-    "https://sfile.chatglm.cn/images-ppt/87e5dafb21a9.jpg",
-    "https://sfile.chatglm.cn/images-ppt/20058caf6efa.jpg",
-    "https://sfile.chatglm.cn/images-ppt/a979d6d41272.jpg"
-  ],
-  "galleryUpdo": [
-    "https://sfile.chatglm.cn/images-ppt/5ae1562d7225.jpg",
-    "https://sfile.chatglm.cn/images-ppt/7237b259b0b2.jpg",
-    "https://sfile.chatglm.cn/images-ppt/ef807c07c82b.jpg",
-    "https://sfile.chatglm.cn/images-ppt/b0a79787a38f.webp",
-    "https://sfile.chatglm.cn/images-ppt/41006b9ec791.jpeg",
-    "https://sfile.chatglm.cn/images-ppt/4e2cfb4a9302.jpg"
-  ],
-  "beforeAfter": [
-    "https://sfile.chatglm.cn/images-ppt/4762989e4371.jpg",
-    "https://sfile.chatglm.cn/images-ppt/23af8c42f7f0.jpg",
-    "https://sfile.chatglm.cn/images-ppt/a699cfe2f5b4.jpg",
-    "https://sfile.chatglm.cn/images-ppt/418cb079c5de.jpg",
-    "https://sfile.chatglm.cn/images-ppt/b69d5f2ae2b4.jpg",
-    "https://sfile.chatglm.cn/images-ppt/37205b57327f.jpg"
-  ],
-  "products": [
-    "https://sfile.chatglm.cn/images-ppt/49f446b3d9ef.jpg",
-    "https://sfile.chatglm.cn/images-ppt/abb20b07a7c7.jpg",
-    "https://sfile.chatglm.cn/images-ppt/f33e9870bf3a.jpg",
-    "https://sfile.chatglm.cn/images-ppt/b1419b16c835.jpg",
-    "https://sfile.chatglm.cn/images-ppt/489460325397.png",
-    "https://sfile.chatglm.cn/images-ppt/2f815883234b.png"
-  ],
-  "blogHair": [
-    "https://sfile.chatglm.cn/images-ppt/9814d7cf91a5.jpg",
-    "https://sfile.chatglm.cn/images-ppt/f3c5b84701d2.jpg",
-    "https://sfile.chatglm.cn/images-ppt/f25f3a5ca88a.jpg",
-    "https://sfile.chatglm.cn/images-ppt/20736a611f65.jpg",
-    "https://sfile.chatglm.cn/images-ppt/d204ea74512e.jpg",
-    "https://sfile.chatglm.cn/images-ppt/f04beebbd2de.jpg"
-  ],
-  "blogSkin": [
-    "https://sfile.chatglm.cn/images-ppt/2323f9768870.jpg",
-    "https://sfile.chatglm.cn/images-ppt/13f57b2fadec.jpg",
-    "https://sfile.chatglm.cn/images-ppt/4da8801f9c5b.jpg",
-    "https://sfile.chatglm.cn/images-ppt/bba4fbb4a043.jpg",
-    "https://sfile.chatglm.cn/images-ppt/e8f875e0fb6b.jpg",
-    "https://sfile.chatglm.cn/images-ppt/84559c817da9.jpg"
-  ],
-  "testimonial1": [
-    "https://sfile.chatglm.cn/images-ppt/dad53751d088.jpg",
-    "https://sfile.chatglm.cn/images-ppt/d364e2df7aa7.jpg",
-    "https://sfile.chatglm.cn/images-ppt/2e6a40b69c33.jpg",
-    "https://sfile.chatglm.cn/images-ppt/9254856c18e3.png",
-    "https://sfile.chatglm.cn/images-ppt/a8d59f37c7b5.jpg",
-    "https://sfile.chatglm.cn/images-ppt/6afca4c4e7e0.png"
-  ],
-  "testimonial2": [
-    "https://sfile.chatglm.cn/images-ppt/6938f4543543.jpg",
-    "https://sfile.chatglm.cn/images-ppt/0f709e028223.jpg",
-    "https://sfile.chatglm.cn/images-ppt/24f2348867fc.jpg",
-    "https://sfile.chatglm.cn/images-ppt/8971f7608196.jpg",
-    "https://sfile.chatglm.cn/images-ppt/0a02a68da8a5.jpg",
-    "https://sfile.chatglm.cn/images-ppt/5967efe51b1d.jpg"
+    "/images/salonInterior2-0.webp",
+    "/images/salonInterior2-1.webp",
+    "/images/salonInterior2-2.webp",
+    "/images/salonInterior2-3.webp",
+    "/images/salonInterior2-4.webp",
+    "/images/salonInterior2-5.webp"
   ],
   "ambiance": [
-    "https://sfile.chatglm.cn/images-ppt/0c1bc1a77b85.png",
-    "https://sfile.chatglm.cn/images-ppt/339fca4d80ab.jpeg",
-    "https://sfile.chatglm.cn/images-ppt/3fe70fc1f316.jpg",
-    "https://sfile.chatglm.cn/images-ppt/e56e22fa8956.jpg",
-    "https://sfile.chatglm.cn/images-ppt/a07b9deea9b1.jpg",
-    "https://sfile.chatglm.cn/images-ppt/e07e515b4d62.jpg"
+    "/images/ambiance-0.webp",
+    "/images/ambiance-1.webp",
+    "/images/ambiance-2.webp",
+    "/images/ambiance-3.webp",
+    "/images/ambiance-4.webp",
+    "/images/ambiance-5.webp"
+  ],
+  "team": [
+    "/images/team-0.webp",
+    "/images/team-1.webp",
+    "/images/team-2.webp",
+    "/images/team-3.webp"
+  ],
+  "haircut": [
+    "/images/haircut-0.webp",
+    "/images/haircut-1.webp",
+    "/images/haircut-2.webp",
+    "/images/haircut-3.webp",
+    "/images/haircut-4.webp",
+    "/images/haircut-5.webp"
+  ],
+  "kidsHaircut": [
+    "/images/kidsHaircut-0.webp",
+    "/images/kidsHaircut-1.webp",
+    "/images/kidsHaircut-2.webp",
+    "/images/kidsHaircut-3.webp"
+  ],
+  "hairSpa": [
+    "/images/hairSpa-0.webp",
+    "/images/hairSpa-1.webp",
+    "/images/hairSpa-2.webp",
+    "/images/hairSpa-3.webp",
+    "/images/hairSpa-4.webp",
+    "/images/hairSpa-5.webp"
+  ],
+  "hairExtensions": [
+    "/images/hairExtensions-0.webp",
+    "/images/hairExtensions-1.webp",
+    "/images/hairExtensions-2.webp",
+    "/images/hairExtensions-3.webp",
+    "/images/hairExtensions-4.webp",
+    "/images/hairExtensions-5.webp"
+  ],
+  "hairColor": [
+    "/images/hairColor-0.webp",
+    "/images/hairColor-1.webp",
+    "/images/hairColor-2.webp",
+    "/images/hairColor-3.webp",
+    "/images/hairColor-4.webp",
+    "/images/hairColor-5.webp"
+  ],
+  "foilHighlights": [
+    "/images/foilHighlights-0.webp",
+    "/images/foilHighlights-1.webp",
+    "/images/foilHighlights-2.webp",
+    "/images/foilHighlights-3.webp"
+  ],
+  "galleryColor": [
+    "/images/galleryColor-0.webp",
+    "/images/galleryColor-1.webp",
+    "/images/galleryColor-2.webp",
+    "/images/galleryColor-3.webp",
+    "/images/galleryColor-4.webp",
+    "/images/galleryColor-5.webp",
+    "/images/galleryColor-6.webp",
+    "/images/galleryColor-7.webp",
+    "/images/galleryColor-8.webp",
+    "/images/galleryColor-9.webp"
+  ],
+  "galleryBob": [
+    "/images/galleryBob-0.webp",
+    "/images/galleryBob-1.webp",
+    "/images/galleryBob-2.webp",
+    "/images/galleryBob-3.webp"
+  ],
+  "galleryHaircut": [
+    "/images/galleryHaircut-0.webp",
+    "/images/galleryHaircut-1.webp",
+    "/images/galleryHaircut-2.webp",
+    "/images/galleryHaircut-3.webp",
+    "/images/galleryHaircut-4.webp",
+    "/images/galleryHaircut-5.webp",
+    "/images/galleryHaircut-6.webp"
+  ],
+  "hairTreatment": [
+    "/images/hairTreatment-0.webp",
+    "/images/hairTreatment-1.webp",
+    "/images/hairTreatment-2.webp",
+    "/images/hairTreatment-3.webp",
+    "/images/hairTreatment-4.webp",
+    "/images/hairTreatment-5.webp",
+    "/images/hairTreatment-6.webp",
+    "/images/hairTreatment-7.webp"
+  ],
+  "facial": [
+    "/images/facial-0.webp",
+    "/images/facial-1.webp",
+    "/images/facial-2.webp",
+    "/images/facial-3.webp",
+    "/images/facial-4.webp",
+    "/images/facial-5.webp",
+    "/images/facial-6.webp",
+    "/images/facial-7.webp"
+  ],
+  "hydraFacial": [
+    "/images/hydraFacial-0.webp",
+    "/images/hydraFacial-1.webp",
+    "/images/hydraFacial-2.webp",
+    "/images/hydraFacial-3.webp"
+  ],
+  "deTanFacial": [
+    "/images/deTanFacial-0.webp",
+    "/images/deTanFacial-1.webp",
+    "/images/deTanFacial-2.webp",
+    "/images/deTanFacial-3.webp"
+  ],
+  "makeup": [
+    "/images/makeup-0.webp",
+    "/images/makeup-1.webp",
+    "/images/makeup-2.webp",
+    "/images/makeup-3.webp",
+    "/images/makeup-4.webp",
+    "/images/makeup-5.webp"
+  ],
+  "galleryMakeup": [
+    "/images/galleryMakeup-0.webp",
+    "/images/galleryMakeup-1.webp",
+    "/images/galleryMakeup-2.webp",
+    "/images/galleryMakeup-3.webp"
+  ],
+  "bridal": [
+    "/images/bridal-0.webp",
+    "/images/bridal-1.webp",
+    "/images/bridal-2.webp",
+    "/images/bridal-3.webp",
+    "/images/bridal-4.webp",
+    "/images/bridal-5.webp",
+    "/images/bridal-6.webp",
+    "/images/bridal-7.webp"
+  ],
+  "bridal2": [
+    "/images/bridal2-0.webp",
+    "/images/bridal2-1.webp",
+    "/images/bridal2-2.webp",
+    "/images/bridal2-3.webp"
+  ],
+  "galleryBridal": [
+    "/images/galleryBridal-0.webp",
+    "/images/galleryBridal-1.webp",
+    "/images/galleryBridal-2.webp",
+    "/images/galleryBridal-3.webp"
+  ],
+  "galleryUpdo": [
+    "/images/galleryUpdo-0.webp",
+    "/images/galleryUpdo-1.webp",
+    "/images/galleryUpdo-2.webp",
+    "/images/galleryUpdo-3.webp"
+  ],
+  "galleryNails": [
+    "/images/galleryNails-0.webp",
+    "/images/galleryNails-1.webp",
+    "/images/galleryNails-2.webp",
+    "/images/galleryNails-3.webp",
+    "/images/galleryNails-4.webp",
+    "/images/galleryNails-5.webp"
+  ],
+  "manicure": [
+    "/images/manicure-0.webp",
+    "/images/manicure-1.webp",
+    "/images/manicure-2.webp",
+    "/images/manicure-3.webp"
+  ],
+  "spa": [
+    "/images/spa-0.webp",
+    "/images/spa-1.webp",
+    "/images/spa-2.webp",
+    "/images/spa-3.webp",
+    "/images/spa-4.webp",
+    "/images/spa-5.webp",
+    "/images/spa-6.webp",
+    "/images/spa-7.webp"
+  ],
+  "deepTissue": [
+    "/images/deepTissue-0.webp",
+    "/images/deepTissue-1.webp",
+    "/images/deepTissue-2.webp",
+    "/images/deepTissue-3.webp"
+  ],
+  "reflexology": [
+    "/images/reflexology-0.webp",
+    "/images/reflexology-1.webp",
+    "/images/reflexology-2.webp",
+    "/images/reflexology-3.webp"
+  ],
+  "threading": [
+    "/images/threading-0.webp",
+    "/images/threading-1.webp",
+    "/images/threading-2.webp",
+    "/images/threading-3.webp"
+  ],
+  "waxing": [
+    "/images/waxing-0.webp",
+    "/images/waxing-1.webp",
+    "/images/waxing-2.webp",
+    "/images/waxing-3.webp"
+  ],
+  "products": [
+    "/images/products-0.webp",
+    "/images/products-1.webp",
+    "/images/products-2.webp",
+    "/images/products-3.webp",
+    "/images/products-4.webp",
+    "/images/products-5.webp"
+  ],
+  "blogHair": [
+    "/images/blogHair-0.webp",
+    "/images/blogHair-1.webp",
+    "/images/blogHair-2.webp",
+    "/images/blogHair-3.webp"
+  ],
+  "beforeAfter": [
+    "/images/beforeAfter-0.webp",
+    "/images/beforeAfter-1.webp",
+    "/images/beforeAfter-2.webp",
+    "/images/beforeAfter-3.webp",
+    "/images/beforeAfter-4.webp",
+    "/images/beforeAfter-5.webp"
+  ],
+  "blogSkin": [
+    "/images/blogSkin-0.webp",
+    "/images/blogSkin-1.webp",
+    "/images/blogSkin-2.webp",
+    "/images/blogSkin-3.webp"
+  ],
+  "testimonial1": [
+    "/images/testimonial1-0.webp",
+    "/images/testimonial1-1.webp",
+    "/images/testimonial1-2.webp",
+    "/images/testimonial1-3.webp",
+    "/images/testimonial1-4.webp",
+    "/images/testimonial1-5.webp",
+    "/images/testimonial1-6.webp"
+  ],
+  "testimonial2": [
+    "/images/testimonial2-0.webp",
+    "/images/testimonial2-1.webp",
+    "/images/testimonial2-2.webp",
+    "/images/testimonial2-3.webp",
+    "/images/testimonial2-4.webp",
+    "/images/testimonial2-5.webp"
+  ],
+  "stylist1": [
+    "/images/stylist1-0.webp",
+    "/images/stylist1-1.webp",
+    "/images/stylist1-2.webp",
+    "/images/stylist1-3.webp",
+    "/images/stylist1-4.webp",
+    "/images/stylist1-5.webp",
+    "/images/stylist1-6.webp"
+  ],
+  "stylist2": [
+    "/images/stylist2-0.webp",
+    "/images/stylist2-1.webp",
+    "/images/stylist2-2.webp",
+    "/images/stylist2-3.webp",
+    "/images/stylist2-4.webp",
+    "/images/stylist2-5.webp",
+    "/images/stylist2-6.webp"
+  ],
+  "stylist3": [
+    "/images/stylist3-0.webp",
+    "/images/stylist3-1.webp",
+    "/images/stylist3-2.webp",
+    "/images/stylist3-3.webp",
+    "/images/stylist3-4.webp",
+    "/images/stylist3-5.webp",
+    "/images/stylist3-6.webp"
+  ],
+  "stylist4": [
+    "/images/stylist4-0.webp",
+    "/images/stylist4-1.webp",
+    "/images/stylist4-2.webp",
+    "/images/stylist4-3.webp",
+    "/images/stylist4-4.webp",
+    "/images/stylist4-5.webp",
+    "/images/stylist4-6.webp"
+  ],
+  "stylist5": [
+    "/images/stylist5-0.webp",
+    "/images/stylist5-1.webp",
+    "/images/stylist5-2.webp",
+    "/images/stylist5-3.webp",
+    "/images/stylist5-4.webp",
+    "/images/stylist5-5.webp",
+    "/images/stylist5-6.webp"
+  ],
+  "stylist6": [
+    "/images/stylist6-0.webp",
+    "/images/stylist6-1.webp",
+    "/images/stylist6-2.webp",
+    "/images/stylist6-3.webp",
+    "/images/stylist6-4.webp",
+    "/images/stylist6-5.webp",
+    "/images/stylist6-6.webp"
   ]
 }

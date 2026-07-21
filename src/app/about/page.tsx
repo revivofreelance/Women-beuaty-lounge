@@ -99,15 +99,15 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <Reveal className="grid grid-cols-2 gap-4">
-              <div className="aspect-[3/4] overflow-hidden rounded-2xl shadow-lg">
-                <img
+              <div className="rounded-arch aspect-[3/4] overflow-hidden shadow-lg">
+                <img loading="lazy" decoding="async"
                   src={getImage("hero", 1)}
                   alt="Lumière salon interior"
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] overflow-hidden rounded-2xl shadow-lg mt-8">
-                <img
+              <div className="aspect-[3/4] overflow-hidden rounded-2xl shadow-lg mt-10">
+                <img loading="lazy" decoding="async"
                   src={getImage("ambiance", 1)}
                   alt="Salon ambiance"
                   className="h-full w-full object-cover"
@@ -231,7 +231,7 @@ export default function AboutPage() {
             <div className="grid items-center gap-10 lg:grid-cols-3 lg:gap-16">
               <Reveal className="mx-auto w-full max-w-xs">
                 <div className="aspect-[4/5] overflow-hidden rounded-3xl shadow-2xl">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={getImage(founder.imageKey, founder.imageIndex)}
                     alt={founder.name}
                     className="h-full w-full object-cover"

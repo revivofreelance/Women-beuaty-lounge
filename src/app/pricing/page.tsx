@@ -60,7 +60,7 @@ export default function PricingPage() {
         title="Clear prices, no surprises"
         description="À la carte pricing across every service, with four stylist seniority tiers so you can choose the experience that fits your budget. Every price you see is the price you pay."
         imageKey="salonReception"
-        imageIndex={0}
+        imageIndex={3}
       >
         <div className="flex flex-wrap items-center gap-3">
           <Button

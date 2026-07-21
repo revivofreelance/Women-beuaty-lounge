@@ -31,7 +31,7 @@ export default function FaqPage() {
         title="Frequently asked questions"
         description="Everything you need to know about booking, pricing, our services and what to expect at Lumière Beauty Lounge. Can't find what you're looking for? We're a quick call away."
         imageKey="salonReception"
-        imageIndex={1}
+        imageIndex={2}
       >
         <div className="flex flex-wrap items-center gap-3">
           <Button

@@ -57,7 +57,7 @@ export default function ServicesPage() {
         title="Beauty services for every you"
         description="Explore our full menu of hair, skin, makeup, bridal, spa and nail services. Each service includes a consultation, premium products, and aftercare guidance — delivered by certified stylists in our Hayes Valley studio."
         imageKey="salonInterior2"
-        imageIndex={0}
+        imageIndex={2}
       >
         <div className="flex flex-wrap items-center gap-3">
           <Button

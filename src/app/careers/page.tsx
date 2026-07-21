@@ -67,7 +67,7 @@ export default function CareersPage() {
         eyebrow="Careers"
         title="Build your craft with us"
         description="Lumière is where certified stylists, colourists, therapists and artists grow. We invest in your training, pay the city's best commission and create space for work you'll be proud of."
-        imageKey="stylist2"
+        imageKey="team"
         imageIndex={1}
       />
 
@@ -234,7 +234,7 @@ export default function CareersPage() {
               </div>
               <div className="order-1 overflow-hidden rounded-2xl md:order-2">
                 <img
-                  src={getImage("salonInterior2", 0)}
+                  src={getImage("salonInterior2", 3)}
                   alt="Inside Lumière Beauty Lounge"
                   className="h-64 w-full object-cover sm:h-72"
                   loading="lazy"

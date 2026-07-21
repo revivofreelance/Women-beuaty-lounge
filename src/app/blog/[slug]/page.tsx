@@ -78,7 +78,7 @@ export default function BlogDetailPage() {
 
           <Reveal delay={120} className="mt-8">
             <div className="aspect-[16/9] overflow-hidden rounded-2xl shadow-lg">
-              <img
+              <img loading="eager" decoding="async" fetchPriority="high"
                 src={getImage(post.imageKey, post.imageIndex)}
                 alt={post.title}
                 className="h-full w-full object-cover"
@@ -168,7 +168,7 @@ export default function BlogDetailPage() {
                 <Link href={`/blog/${rel.slug}`} className="group block h-full">
                   <Card className="h-full overflow-hidden border-border/70 bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                     <div className="relative aspect-[16/10] overflow-hidden">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={getImage(rel.imageKey, rel.imageIndex)}
                         alt={rel.title}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

@@ -34,11 +34,8 @@ export default function StylistDetailPage() {
   const st = stylists.find((s) => s.slug === params.slug) ?? stylists[0];
   const firstName = st.name.split(" ")[0];
 
-  // Portfolio: combine stylist's imageKey first 4 + galleryHaircut first 2
-  const portfolioImages = [
-    ...getImages(st.imageKey).slice(0, 4),
-    ...getImages("galleryHaircut").slice(0, 2),
-  ].slice(0, 6);
+  // Portfolio: the stylist's own work shots (index 0 is their portrait)
+  const portfolioImages = getImages(st.imageKey).slice(1, 7);
 
   // Services by this stylist: prefer recommendedStylistSlug match,
   // otherwise fall back to services whose name overlaps with signatureServices or expertise.
@@ -54,7 +51,9 @@ export default function StylistDetailPage() {
     )
   );
   const stylistServices =
-    recommended.length >= 3 ? recommended : [...recommended, ...fallback].slice(0, 6);
+    recommended.length >= 3
+      ? recommended
+      : [...recommended, ...fallback.filter((s) => !recommended.includes(s))].slice(0, 6);
 
   // Reviews: prefer testimonials whose service matches the stylist's signatureServices
   const matched = testimonials.filter(
@@ -103,7 +102,7 @@ export default function StylistDetailPage() {
             {/* Portrait */}
             <Reveal>
               <div className="relative">
-                <img
+                <img loading="eager" decoding="async" fetchPriority="high"
                   src={getImage(st.imageKey, st.imageIndex)}
                   alt={`${st.name} — ${st.position} at Lumière Beauty Lounge`}
                   className="aspect-[4/5] w-full rounded-3xl object-cover shadow-xl"
@@ -300,7 +299,7 @@ export default function StylistDetailPage() {
                   href="/gallery"
                   className="group relative block aspect-square overflow-hidden rounded-xl"
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={src}
                     alt={`${st.name} portfolio work ${i + 1}`}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -411,7 +410,7 @@ export default function StylistDetailPage() {
                   <Link href="/services" className="group block h-full">
                     <Card className="h-full overflow-hidden border-border/70 p-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                       <div className="relative aspect-[16/10] overflow-hidden">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={getImage(s.imageKey, 0)}
                           alt={s.name}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

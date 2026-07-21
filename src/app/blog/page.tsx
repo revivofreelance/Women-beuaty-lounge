@@ -25,6 +25,7 @@ export default function BlogPage() {
 
   const filtered = useMemo(() => {
     return blogPosts.filter((post) => {
+      if (post.slug === featured.slug && activeCategory === "All" && query.trim() === "") return false;
       const matchesCategory =
         activeCategory === "All" || post.category === activeCategory;
       const q = query.trim().toLowerCase();
@@ -64,7 +65,7 @@ export default function BlogPage() {
               <Card className="overflow-hidden border-border/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                 <div className="grid md:grid-cols-2">
                   <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto md:h-full">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={getImage(featured.imageKey, featured.imageIndex)}
                       alt={featured.title}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -169,7 +170,7 @@ export default function BlogPage() {
                   <Link href={`/blog/${post.slug}`} className="group block h-full">
                     <Card className="h-full overflow-hidden border-border/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                       <div className="relative aspect-[16/10] overflow-hidden">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={getImage(post.imageKey, post.imageIndex)}
                           alt={post.title}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

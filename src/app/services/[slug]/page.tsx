@@ -43,8 +43,10 @@ export default function ServiceDetailPage() {
   const stylistFirstName = stylist.name.split(" ")[0];
 
   const related = services.filter((s) => service.relatedSlugs.includes(s.slug)).slice(0, 3);
+  const excluded = [getImage(service.imageKey, 0), ...related.map((s) => getImage(s.imageKey, 0))];
   const galleryImages = service.galleryKeys
     .flatMap((k) => getImages(k))
+    .filter((src) => !excluded.includes(src))
     .slice(0, 4);
 
   return (
@@ -80,7 +82,7 @@ export default function ServiceDetailPage() {
       {/* ============== HERO ============== */}
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <img
+          <img loading="eager" decoding="async" fetchPriority="high"
             src={getImage(service.imageKey, 0)}
             alt={service.name}
             className="h-full w-full object-cover"
@@ -513,7 +515,7 @@ export default function ServiceDetailPage() {
                     href={`/team/${stylist.slug}`}
                     className="group mt-3 flex items-center gap-4"
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={getImage(stylist.imageKey, stylist.imageIndex)}
                       alt={stylist.name}
                       className="h-14 w-14 rounded-full border-2 border-background object-cover shadow-sm ring-1 ring-border/60 transition-transform group-hover:scale-105"

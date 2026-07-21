@@ -51,7 +51,7 @@ export default function BridalPage() {
         title="Your most beautiful day, beautifully you"
         description="Wedding-day artistry crafted to last tears, hugs and 14+ hours of celebration — with on-location service across the Bay Area, a pre-wedding trial, and a lead artist who has styled over 640 brides."
         imageKey="bridal"
-        imageIndex={0}
+        imageIndex={5}
       >
         <div className="flex flex-wrap items-center gap-3">
           <Button
@@ -109,7 +109,7 @@ export default function BridalPage() {
                 <Link href={`/services/${s.slug}`} className="group block h-full">
                   <Card className="h-full overflow-hidden border-border/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                     <div className="relative aspect-[16/10] overflow-hidden">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={getImage(s.imageKey, 0)}
                         alt={s.name}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -176,7 +176,7 @@ export default function BridalPage() {
             <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
               <Reveal className="relative mx-auto w-full max-w-sm">
                 <div className="aspect-[4/5] overflow-hidden rounded-3xl shadow-2xl">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={getImage(kavya.imageKey, kavya.imageIndex)}
                     alt={kavya.name}
                     className="h-full w-full object-cover"
@@ -248,7 +248,7 @@ export default function BridalPage() {
               <Reveal key={p.slug} delay={i * 100}>
                 <Card className="h-full overflow-hidden border-border/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                   <div className="relative aspect-[16/9] overflow-hidden">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={getImage(p.imageKey, p.imageIndex)}
                       alt={p.name}
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
@@ -317,7 +317,7 @@ export default function BridalPage() {
                     </p>
                     <div className="mt-2 flex items-center gap-3 border-t border-border/60 pt-4">
                       <div className="h-11 w-11 overflow-hidden rounded-full ring-2 ring-secondary">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={getImage(t.imageKey, t.imageIndex)}
                           alt={t.name}
                           className="h-full w-full object-cover"
@@ -340,7 +340,7 @@ export default function BridalPage() {
       {/* ============== FINAL CTA ============== */}
       <section className="relative isolate overflow-hidden bg-primary py-20 text-primary-foreground">
         <div className="absolute inset-0 -z-10">
-          <img
+          <img loading="lazy" decoding="async"
             src={getImage("bridal2", 1)}
             alt=""
             className="h-full w-full object-cover opacity-15"

@@ -143,7 +143,7 @@ export default function ContactPage() {
         title="We'd love to hear from you"
         description="Questions, feedback or just saying hello — drop us a line and our team will respond within 24 hours. For appointment requests, use the booking button below."
         imageKey="salonReception"
-        imageIndex={0}
+        imageIndex={1}
       >
         <Button
           onClick={() => openBooking()}

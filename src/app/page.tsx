@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSalonStore } from "@/lib/store";
-import { services, stylists, testimonials, packages, offers, faqs, salonInfo, beforeAfter, blogPosts, brandsUsed } from "@/lib/salon-data";
+import { services, stylists, packages, offers, faqs, salonInfo, beforeAfter, blogPosts, brandsUsed } from "@/lib/salon-data";
 import { getImage } from "@/lib/salon-images";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -16,9 +16,14 @@ import { RotatingHeadline } from "@/components/site/rotating-headline";
 import { LiveTicker } from "@/components/site/live-ticker";
 import { FloatingServiceChips } from "@/components/site/floating-service-chips";
 import { CategoryExplorer } from "@/components/site/category-explorer";
+import { HeroSlideshow } from "@/components/site/hero-slideshow";
+import { MarqueeRibbon } from "@/components/site/marquee-ribbon";
+import { StatCounter } from "@/components/site/stat-counter";
+import { TestimonialMarquee } from "@/components/site/testimonial-marquee";
+import { GlowFinder } from "@/components/site/glow-finder";
 import {
   CalendarHeart, Phone, MapPin, Clock, ArrowRight, Sparkles,
-  Heart, ShieldCheck, Leaf, Award, Users, Quote, CheckCircle2,
+  Heart, ShieldCheck, Leaf, Award, Users, CheckCircle2,
   ArrowUpRight, Wand2, Instagram, Scissors, Star,
 } from "lucide-react";
 
@@ -29,7 +34,7 @@ export default function HomePage() {
   const featuredPackages = packages.filter((p) => p.popular).concat(packages.filter((p) => !p.popular)).slice(0, 3);
   const featuredOffers = offers.slice(0, 3);
   const instagramShots = [
-    getImage("galleryHaircut", 0), getImage("galleryColor", 0), getImage("galleryBridal", 0),
+    getImage("galleryHaircut", 0), getImage("galleryColor", 1), getImage("galleryBridal", 0),
     getImage("galleryMakeup", 0), getImage("galleryNails", 0), getImage("galleryUpdo", 0),
   ];
 
@@ -37,11 +42,10 @@ export default function HomePage() {
     <div className="flex flex-col">
       {/* ============== HERO ============== */}
       <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <img src={getImage("hero", 0)} alt="Lumière Beauty Lounge salon interior" className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-foreground/85 via-foreground/55 to-foreground/20" />
-          <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-transparent to-transparent" />
-        </div>
+        <HeroSlideshow
+          images={[getImage("hero", 0), getImage("hero", 4), getImage("hero", 5)]}
+          alt="Lumière Beauty Lounge salon interior"
+        />
 
         <div className="mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-center px-4 py-20 sm:px-6 lg:px-8 lg:min-h-[92vh]">
           <div className="max-w-2xl">
@@ -53,7 +57,7 @@ export default function HomePage() {
             </Reveal>
             <Reveal delay={100}>
               <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.05] tracking-tight text-background sm:text-5xl md:text-6xl lg:text-[4.2rem]">
-                Where modern beauty meets <span className="text-salon-gold">timeless care</span>
+                Where modern beauty meets <span className="text-shimmer-gold">timeless care</span>
               </h1>
               <p className="mt-3 font-serif text-xl font-medium text-background/90 sm:text-2xl">
                 Loved for <RotatingHeadline />
@@ -116,6 +120,12 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ============== EDITORIAL RIBBON ============== */}
+      <MarqueeRibbon
+        tilt
+        words={["Hair", "Skin", "Bridal", "Spa", "Nails", "Makeup", "Balayage", "Keratin"]}
+      />
+
       {/* ============== LIVE ACTIVITY TICKER ============== */}
       <LiveTicker />
 
@@ -143,7 +153,7 @@ export default function HomePage() {
                 <Link href={`/services/${s.slug}`}>
                   <Card className="group h-full cursor-pointer overflow-hidden border-border/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5">
                     <div className="relative aspect-[16/10] overflow-hidden">
-                      <img src={getImage(s.imageKey, 0)} alt={s.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      <img loading="lazy" decoding="async" src={getImage(s.imageKey, 0)} alt={s.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                       <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
                       <Badge className="absolute left-3 top-3 bg-background/90 text-foreground hover:bg-background">{s.category}</Badge>
                       <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-background"><Clock className="h-3.5 w-3.5" /><span className="text-xs font-medium">{s.duration}</span></div>
@@ -191,8 +201,8 @@ export default function HomePage() {
             </div>
             <Reveal delay={150} className="relative">
               <div className="grid grid-cols-2 gap-4">
-                <img src={getImage("salonInterior2", 0)} alt="Salon styling stations" className="aspect-[3/4] w-full rounded-2xl object-cover shadow-lg" />
-                <img src={getImage("salonReception", 0)} alt="Salon reception" className="mt-8 aspect-[3/4] w-full rounded-2xl object-cover shadow-lg" />
+                <img loading="lazy" decoding="async" src={getImage("salonInterior2", 0)} alt="Salon styling stations" className="rounded-arch aspect-[3/4] w-full object-cover shadow-lg" />
+                <img loading="lazy" decoding="async" src={getImage("salonReception", 0)} alt="Salon reception" className="mt-10 aspect-[3/4] w-full rounded-2xl object-cover shadow-lg" />
               </div>
               <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 rounded-2xl bg-primary px-6 py-4 text-center text-primary-foreground shadow-xl">
                 <p className="font-serif text-3xl font-bold">{salonInfo.stats.rating}/5</p>
@@ -203,6 +213,26 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ============== NUMBERS BAND ============== */}
+      <section className="border-y border-border/60 bg-background py-14 sm:py-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+          {[
+            { value: 28000, suffix: "+", label: "Happy clients" },
+            { value: 640, suffix: "+", label: "Brides styled" },
+            { value: 18, suffix: "", label: "Expert stylists" },
+            { value: 11, suffix: "", label: "Years of care" },
+          ].map((s, i) => (
+            <Reveal key={s.label} delay={i * 80} className="relative flex flex-col items-center gap-1 text-center">
+              {i > 0 && <span className="absolute left-0 top-1/2 hidden h-12 w-px -translate-y-1/2 bg-border lg:block" />}
+              <span className="font-serif text-4xl font-bold text-primary sm:text-5xl">
+                <StatCounter value={s.value} suffix={s.suffix} />
+              </span>
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{s.label}</span>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* ============== MEET OUR STYLISTS ============== */}
       <section className="bg-background py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -210,32 +240,30 @@ export default function HomePage() {
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featuredStylists.map((st, i) => (
               <Reveal key={st.slug} delay={i * 80}>
-                <Link href={`/team/${st.slug}`}>
-                  <Card className="group h-full cursor-pointer overflow-hidden border-border/70 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10">
-                    <div className="relative aspect-[3/4] overflow-hidden">
-                      <img src={getImage(st.imageKey, st.imageIndex)} alt={st.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/30 to-transparent transition-opacity duration-500 group-hover:from-foreground/95" />
-                      {/* Shine sweep */}
-                      <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
-                      {/* Top-right rating badge that appears on hover */}
-                      <div className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-background/90 px-2.5 py-1 text-xs font-bold text-foreground opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:opacity-100">
-                        <Star className="h-3 w-3 fill-salon-gold text-salon-gold" />
-                        {st.rating}
-                      </div>
-                      <div className="absolute bottom-0 left-0 right-0 p-4 text-background">
-                        <p className="text-xs uppercase tracking-wider text-background/70">{st.position}</p>
-                        <h3 className="font-serif text-lg font-semibold">{st.name}</h3>
-                        <div className="mt-1 flex items-center gap-1.5"><Stars rating={st.rating} size={12} /><span className="text-xs text-background/80">{st.rating} · {st.reviews}</span></div>
-                        {/* Hover-reveal "View profile" pill */}
-                        <div className="mt-2 flex items-center gap-1 text-xs font-medium text-salon-gold opacity-0 transition-all duration-500 group-hover:opacity-100">
-                          View profile <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
-                        </div>
+                <Link href={`/team/${st.slug}`} className="group block">
+                  {/* Arch portrait — the boutique-salon signature */}
+                  <div className="rounded-arch relative aspect-[3/4] overflow-hidden shadow-md transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-primary/15">
+                    <img loading="lazy" decoding="async" src={getImage(st.imageKey, st.imageIndex)} alt={st.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/15 to-transparent transition-opacity duration-500 group-hover:from-foreground/95" />
+                    {/* Shine sweep */}
+                    <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+                    {/* Rating badge */}
+                    <div className="absolute right-4 top-6 flex items-center gap-1 rounded-full bg-background/90 px-2.5 py-1 text-xs font-bold text-foreground opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:opacity-100">
+                      <Star className="h-3 w-3 fill-salon-gold text-salon-gold" />
+                      {st.rating}
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 p-5 text-center text-background">
+                      <p className="text-[0.65rem] uppercase tracking-[0.18em] text-background/70">{st.position}</p>
+                      <h3 className="mt-0.5 font-serif text-lg font-semibold">{st.name}</h3>
+                      <div className="mt-1.5 flex items-center justify-center gap-1.5"><Stars rating={st.rating} size={12} /><span className="text-xs text-background/80">{st.rating} · {st.reviews}</span></div>
+                      <div className="mt-2 flex items-center justify-center gap-1 text-xs font-medium text-salon-gold opacity-0 transition-all duration-500 group-hover:opacity-100">
+                        View profile <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                       </div>
                     </div>
-                    <CardContent className="p-4">
-                      <div className="flex flex-wrap gap-1.5">{st.expertise.slice(0, 2).map((e) => (<Badge key={e} variant="secondary" className="text-xs transition-colors group-hover:bg-primary/10 group-hover:text-primary">{e}</Badge>))}</div>
-                    </CardContent>
-                  </Card>
+                  </div>
+                  <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+                    {st.expertise.slice(0, 2).map((e) => (<Badge key={e} variant="secondary" className="text-xs transition-colors group-hover:bg-primary/10 group-hover:text-primary">{e}</Badge>))}
+                  </div>
                 </Link>
               </Reveal>
             ))}
@@ -266,30 +294,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============== TESTIMONIALS ============== */}
+      {/* ============== GLOW FINDER QUIZ ============== */}
       <section className="bg-background py-20 sm:py-24">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading eyebrow="Not sure where to start?" title="Find your glow in 20 seconds" description="Answer two quick questions and we'll match you with the perfect service — no scrolling through menus." />
+          <Reveal delay={120} className="mt-10">
+            <GlowFinder />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ============== TESTIMONIALS — WALL OF LOVE ============== */}
+      <section className="overflow-hidden bg-background pb-20 pt-4 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow="Loved by clients" title="What our clients say" description={`Over ${salonInfo.stats.reviews} reviews across Google, Yelp and Instagram. Here are a few of our favourites.`} />
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {testimonials.slice(0, 6).map((t, i) => (
-              <Reveal key={t.id} delay={i * 70}>
-                <Card className="group h-full border-border/70 transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5">
-                  <CardContent className="flex h-full flex-col p-6">
-                    <div className="flex items-center justify-between">
-                      <Quote className="h-8 w-8 text-primary/30 transition-colors duration-300 group-hover:text-primary/60" />
-                      <Badge variant="secondary" className="text-xs transition-colors group-hover:bg-primary/10 group-hover:text-primary">{t.source}</Badge>
-                    </div>
-                    <p className="mt-4 flex-1 text-pretty text-sm leading-relaxed text-foreground/85">"{t.text}"</p>
-                    <div className="mt-5 flex items-center gap-3 border-t border-border/60 pt-4">
-                      <img src={getImage(t.imageKey, t.imageIndex)} alt={t.name} className="h-10 w-10 rounded-full object-cover ring-2 ring-transparent transition-all duration-300 group-hover:ring-primary/30" />
-                      <div className="flex-1"><p className="text-sm font-semibold">{t.name}</p><p className="text-xs text-muted-foreground">{t.service} · {t.date}</p></div>
-                      <Stars rating={t.rating} size={12} />
-                    </div>
-                  </CardContent>
-                </Card>
-              </Reveal>
-            ))}
-          </div>
+          <SectionHeading eyebrow="Loved by clients" title="A wall of love" description={`Over ${salonInfo.stats.reviews} reviews across Google, Yelp and Instagram — drifting by below. Hover to pause and read.`} />
+        </div>
+        <div className="mt-12">
+          <TestimonialMarquee />
         </div>
       </section>
 
@@ -303,7 +324,7 @@ export default function HomePage() {
                 <Card className={`group relative h-full overflow-hidden border-border/70 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10 ${p.popular ? "ring-2 ring-primary" : ""}`}>
                   {p.popular && (<div className="absolute right-4 top-4 z-10"><Badge className="bg-primary text-primary-foreground">Most popular</Badge></div>)}
                   <div className="relative aspect-[16/10] overflow-hidden">
-                    <img src={getImage(p.imageKey, p.imageIndex)} alt={p.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <img loading="lazy" decoding="async" src={getImage(p.imageKey, p.imageIndex)} alt={p.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 to-transparent transition-opacity duration-500 group-hover:from-foreground/85" />
                     {/* Shine sweep */}
                     <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
@@ -339,7 +360,7 @@ export default function HomePage() {
               <Reveal key={o.id} delay={i * 80}>
                 <Card className="group h-full overflow-hidden border-border/70 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10">
                   <div className="relative aspect-[16/10] overflow-hidden">
-                    <img src={getImage(o.imageKey, o.imageIndex)} alt={o.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <img loading="lazy" decoding="async" src={getImage(o.imageKey, o.imageIndex)} alt={o.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-tr from-foreground/80 to-foreground/20 transition-opacity duration-500 group-hover:from-foreground/90" />
                     {/* Shine sweep */}
                     <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
@@ -377,7 +398,7 @@ export default function HomePage() {
             {instagramShots.map((src, i) => (
               <Reveal key={i} delay={i * 50}>
                 <a href={salonInfo.social.instagram} target="_blank" rel="noopener noreferrer" className="group relative block aspect-square overflow-hidden rounded-xl ring-2 ring-transparent transition-all duration-500 hover:ring-primary/40 hover:shadow-xl">
-                  <img src={src} alt={`Instagram post ${i + 1}`} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <img loading="lazy" decoding="async" src={src} alt={`Instagram post ${i + 1}`} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 flex items-center justify-center bg-foreground/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                     <Instagram className="h-6 w-6 text-background transition-transform duration-300 group-hover:scale-125" />
                   </div>
@@ -398,7 +419,7 @@ export default function HomePage() {
                 <Link href={`/blog/${p.slug}`}>
                   <Card className="group h-full cursor-pointer overflow-hidden border-border/70 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10">
                     <div className="relative aspect-[16/10] overflow-hidden">
-                      <img src={getImage(p.imageKey, p.imageIndex)} alt={p.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                      <img loading="lazy" decoding="async" src={getImage(p.imageKey, p.imageIndex)} alt={p.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                       {/* Shine sweep */}
                       <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
                       <Badge className="absolute left-3 top-3 bg-background/90 text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">{p.category}</Badge>
@@ -458,9 +479,15 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ============== GOLD RIBBON ============== */}
+      <MarqueeRibbon
+        variant="gold"
+        words={["Book today", "Walk-ins welcome", "Open 7 days", "Hayes Valley", "Since 2014"]}
+      />
+
       {/* ============== FINAL CTA ============== */}
       <section className="relative isolate overflow-hidden bg-primary py-20 text-primary-foreground sm:py-24">
-        <div className="absolute inset-0 -z-10 opacity-20"><img src={getImage("ambiance", 0)} alt="" className="h-full w-full object-cover" /></div>
+        <div className="absolute inset-0 -z-10 opacity-20"><img loading="lazy" decoding="async" src={getImage("ambiance", 0)} alt="" className="h-full w-full object-cover" /></div>
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal>
             <Wand2 className="mx-auto h-10 w-10 text-salon-gold" />

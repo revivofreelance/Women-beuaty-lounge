@@ -46,7 +46,7 @@ export default function MembershipPage() {
         title="Beauty that pays you back"
         description="Up to 35% off every service, complimentary monthly treatments, priority booking and member-only perks. Cancel anytime — no lock-in, no surprises."
         imageKey="ambiance"
-        imageIndex={0}
+        imageIndex={2}
       >
         <Button
           onClick={() => openBooking()}

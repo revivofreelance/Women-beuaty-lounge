@@ -251,6 +251,86 @@
   100% { background-position: 200% 0; }
 }
 
+/* Gold shimmer text — animated gradient sweep for hero keywords */
+.text-shimmer-gold {
+  background: linear-gradient(
+    110deg,
+    oklch(0.8 0.105 82) 20%,
+    oklch(0.93 0.09 90) 40%,
+    oklch(0.8 0.105 82) 60%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+/* Editorial marquee ribbon */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.animate-marquee-left {
+  animation: marquee-left var(--marquee-duration, 40s) linear infinite;
+}
+.animate-marquee-right {
+  animation: marquee-right var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-paused:hover .animate-marquee-left,
+.marquee-paused:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Ken Burns slow zoom for hero slideshow */
+@keyframes kenburns {
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.09) translate(-0.6%, -0.8%); }
+}
+.animate-kenburns {
+  animation: kenburns 9s ease-out both;
+}
+
+/* Film grain — subtle photographic texture over hero/dark sections */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+}
+
+/* Arch-top image mask — the signature boutique-salon portrait shape */
+.rounded-arch {
+  border-radius: 999px 999px 1.25rem 1.25rem;
+}
+.rounded-arch-tight {
+  border-radius: 999px 999px 0.75rem 0.75rem;
+}
+
+/* Scroll-down cue in hero */
+@keyframes scroll-cue {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(20px); opacity: 0; }
+}
+.animate-scroll-cue {
+  animation: scroll-cue 1.8s ease-in-out infinite;
+}
+
+/* Slow spin for decorative badges */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

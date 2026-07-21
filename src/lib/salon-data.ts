@@ -418,8 +418,8 @@ export const services: Service[] = [
     ],
     relatedSlugs: ["balayage-highlights", "global-hair-color"],
     recommendedStylistSlug: "meera-nair",
-    imageKey: "hairColor",
-    galleryKeys: ["galleryColor", "hairColor"],
+    imageKey: "foilHighlights",
+    galleryKeys: ["foilHighlights", "galleryColor"],
   },
   {
     slug: "keratin-smoothing",
@@ -545,8 +545,8 @@ export const services: Service[] = [
     ],
     relatedSlugs: ["keratin-smoothing", "global-hair-color", "womens-haircut-styling"],
     recommendedStylistSlug: "ananya-rao",
-    imageKey: "hairTreatment",
-    galleryKeys: ["galleryHaircut", "hairTreatment"],
+    imageKey: "hairSpa",
+    galleryKeys: ["hairSpa", "hairTreatment"],
     popular: true,
   },
   {
@@ -610,8 +610,8 @@ export const services: Service[] = [
     ],
     relatedSlugs: ["balayage-highlights", "womens-haircut-styling", "hair-spa-treatment"],
     recommendedStylistSlug: "meera-nair",
-    imageKey: "galleryHaircut",
-    galleryKeys: ["galleryHaircut", "galleryColor"],
+    imageKey: "hairExtensions",
+    galleryKeys: ["hairExtensions", "galleryColor"],
   },
   {
     slug: "signature-facial",
@@ -731,8 +731,8 @@ export const services: Service[] = [
     ],
     relatedSlugs: ["signature-facial", "de-tan-facial", "bridal-makeup"],
     recommendedStylistSlug: "priya-shetty",
-    imageKey: "facial",
-    galleryKeys: ["facial", "blogSkin"],
+    imageKey: "hydraFacial",
+    galleryKeys: ["hydraFacial", "blogSkin"],
   },
   {
     slug: "de-tan-facial",
@@ -776,8 +776,8 @@ export const services: Service[] = [
     ],
     relatedSlugs: ["signature-facial", "hydra-glow-facial"],
     recommendedStylistSlug: "priya-shetty",
-    imageKey: "facial",
-    galleryKeys: ["facial", "blogSkin"],
+    imageKey: "deTanFacial",
+    galleryKeys: ["deTanFacial", "blogSkin"],
   },
   {
     slug: "spa-relaxation",
@@ -867,8 +867,8 @@ export const services: Service[] = [
     ],
     relatedSlugs: ["spa-relaxation", "spa-foot-reflexology"],
     recommendedStylistSlug: "priya-shetty",
-    imageKey: "spa",
-    galleryKeys: ["spa", "ambiance"],
+    imageKey: "deepTissue",
+    galleryKeys: ["deepTissue", "ambiance"],
   },
   {
     slug: "spa-foot-reflexology",
@@ -903,8 +903,8 @@ export const services: Service[] = [
     ],
     relatedSlugs: ["spa-relaxation", "manicure-pedicure"],
     recommendedStylistSlug: "priya-shetty",
-    imageKey: "spa",
-    galleryKeys: ["spa", "ambiance"],
+    imageKey: "reflexology",
+    galleryKeys: ["reflexology", "ambiance"],
   },
   {
     slug: "party-makeup-hd",
@@ -1102,8 +1102,8 @@ export const services: Service[] = [
     ],
     relatedSlugs: ["eyebrow-threading", "signature-facial"],
     recommendedStylistSlug: "priya-shetty",
-    imageKey: "threading",
-    galleryKeys: ["threading"],
+    imageKey: "waxing",
+    galleryKeys: ["waxing", "threading"],
   },
   {
     slug: "eyebrow-threading",
@@ -1261,8 +1261,8 @@ export const services: Service[] = [
     ],
     relatedSlugs: ["womens-haircut-styling"],
     recommendedStylistSlug: "ananya-rao",
-    imageKey: "haircut",
-    galleryKeys: ["galleryHaircut"],
+    imageKey: "kidsHaircut",
+    galleryKeys: ["kidsHaircut"],
   },
 ];
 
@@ -1397,8 +1397,8 @@ export const stylists: Stylist[] = [
     position: "Senior Stylist & Nail Artist",
     tier: "Senior",
     experience: "6 years",
-    imageKey: "stylist3",
-    imageIndex: 1,
+    imageKey: "stylist6",
+    imageIndex: 0,
     certifications: ["OPI Certified", "Gelish Pro", "L'Oréal Cutting Diploma"],
     expertise: ["Nail Art", "Manicure & Pedicure", "Blow-Dries", "Updos"],
     favoriteStyles: ["Chrome nails", "Minimalist line art", "Soft blow-dries"],
@@ -1446,28 +1446,28 @@ export const galleryItems: GalleryItem[] = [
   { id: "g2", title: "Modern Bob", category: "Haircuts", imageKey: "galleryBob", imageIndex: 0, stylistSlug: "ananya-rao" },
   { id: "g3", title: "Curtain Bangs & Waves", category: "Haircuts", imageKey: "galleryHaircut", imageIndex: 1, stylistSlug: "ananya-rao" },
   { id: "g4", title: "Long Layered Blowout", category: "Haircuts", imageKey: "galleryHaircut", imageIndex: 2, stylistSlug: "sara-chen" },
-  { id: "g5", title: "Caramel Balayage", category: "Hair Coloring", imageKey: "galleryColor", imageIndex: 0, stylistSlug: "meera-nair" },
+  { id: "g5", title: "Caramel Balayage", category: "Hair Coloring", imageKey: "galleryColor", imageIndex: 5, stylistSlug: "meera-nair" },
   { id: "g6", title: "Toffee Money Piece", category: "Hair Coloring", imageKey: "galleryColor", imageIndex: 1, stylistSlug: "meera-nair" },
   { id: "g7", title: "Soft Copper Global", category: "Hair Coloring", imageKey: "galleryColor", imageIndex: 2, stylistSlug: "meera-nair" },
-  { id: "g8", title: "Sun-kissed Highlights", category: "Hair Coloring", imageKey: "hairColor", imageIndex: 0, stylistSlug: "meera-nair" },
+  { id: "g8", title: "Sun-kissed Highlights", category: "Hair Coloring", imageKey: "hairColor", imageIndex: 2, stylistSlug: "meera-nair" },
   { id: "g9", title: "South Asian Bride", category: "Bridal Looks", imageKey: "galleryBridal", imageIndex: 0, stylistSlug: "kavya-reddy" },
   { id: "g10", title: "Romantic Bridal Updo", category: "Bridal Looks", imageKey: "galleryUpdo", imageIndex: 0, stylistSlug: "kavya-reddy" },
-  { id: "g11", title: "Modern Bride", category: "Bridal Looks", imageKey: "bridal", imageIndex: 0, stylistSlug: "kavya-reddy" },
-  { id: "g12", title: "Western Bridal Glow", category: "Bridal Looks", imageKey: "bridal2", imageIndex: 0, stylistSlug: "kavya-reddy" },
+  { id: "g11", title: "Modern Bride", category: "Bridal Looks", imageKey: "bridal", imageIndex: 3, stylistSlug: "kavya-reddy" },
+  { id: "g12", title: "Western Bridal Glow", category: "Bridal Looks", imageKey: "bridal2", imageIndex: 2, stylistSlug: "kavya-reddy" },
   { id: "g13", title: "Evening Smokey Eye", category: "Makeup", imageKey: "galleryMakeup", imageIndex: 0, stylistSlug: "kavya-reddy" },
   { id: "g14", title: "Dewy Party Look", category: "Makeup", imageKey: "galleryMakeup", imageIndex: 1, stylistSlug: "kavya-reddy" },
-  { id: "g15", title: "Glam Reception Makeup", category: "Makeup", imageKey: "makeup", imageIndex: 0, stylistSlug: "kavya-reddy" },
-  { id: "g16", title: "Floral Nail Art", category: "Nail Art", imageKey: "galleryNails", imageIndex: 0, stylistSlug: "sara-chen" },
+  { id: "g15", title: "Glam Reception Makeup", category: "Makeup", imageKey: "makeup", imageIndex: 2, stylistSlug: "kavya-reddy" },
+  { id: "g16", title: "Floral Nail Art", category: "Nail Art", imageKey: "galleryNails", imageIndex: 2, stylistSlug: "sara-chen" },
   { id: "g17", title: "Chrome Finish Set", category: "Nail Art", imageKey: "galleryNails", imageIndex: 1, stylistSlug: "sara-chen" },
-  { id: "g18", title: "Gel Extension Set", category: "Nail Art", imageKey: "manicure", imageIndex: 0, stylistSlug: "sara-chen" },
-  { id: "g19", title: "Signature Glow Facial", category: "Facials", imageKey: "facial", imageIndex: 0, stylistSlug: "priya-shetty" },
+  { id: "g18", title: "Gel Extension Set", category: "Nail Art", imageKey: "manicure", imageIndex: 1, stylistSlug: "sara-chen" },
+  { id: "g19", title: "Signature Glow Facial", category: "Facials", imageKey: "facial", imageIndex: 2, stylistSlug: "priya-shetty" },
   { id: "g20", title: "Hydra-Glow Result", category: "Facials", imageKey: "facial", imageIndex: 1, stylistSlug: "priya-shetty" },
-  { id: "g21", title: "Keratin Smooth Finish", category: "Hair Treatments", imageKey: "hairTreatment", imageIndex: 0, stylistSlug: "rohan-kapoor" },
+  { id: "g21", title: "Keratin Smooth Finish", category: "Hair Treatments", imageKey: "hairTreatment", imageIndex: 6, stylistSlug: "rohan-kapoor" },
   { id: "g22", title: "Glass-Hair Blowout", category: "Hair Treatments", imageKey: "hairTreatment", imageIndex: 1, stylistSlug: "rohan-kapoor" },
   { id: "g23", title: "Hair Spa Shine", category: "Hair Treatments", imageKey: "hairTreatment", imageIndex: 2, stylistSlug: "rohan-kapoor" },
-  { id: "g24", title: "Aromatherapy Spa", category: "Spa", imageKey: "spa", imageIndex: 0, stylistSlug: "priya-shetty" },
+  { id: "g24", title: "Aromatherapy Spa", category: "Spa", imageKey: "spa", imageIndex: 4, stylistSlug: "priya-shetty" },
   { id: "g25", title: "Relaxation Therapy", category: "Spa", imageKey: "spa", imageIndex: 1, stylistSlug: "priya-shetty" },
-  { id: "g26", title: "Festive Special Look", category: "Special Events", imageKey: "bridal", imageIndex: 1, stylistSlug: "kavya-reddy" },
+  { id: "g26", title: "Festive Special Look", category: "Special Events", imageKey: "bridal", imageIndex: 6, stylistSlug: "kavya-reddy" },
   { id: "g27", title: "Seasonal Glam", category: "Special Events", imageKey: "galleryMakeup", imageIndex: 2, stylistSlug: "kavya-reddy" },
   { id: "g28", title: "Editorial Updo", category: "Special Events", imageKey: "galleryUpdo", imageIndex: 1, stylistSlug: "sara-chen" },
 ];
@@ -1483,11 +1483,11 @@ export interface BeforeAfter {
   afterIndex: number;
 }
 export const beforeAfter: BeforeAfter[] = [
-  { id: "ba1", title: "Balayage Transformation", service: "Balayage & Highlights", beforeKey: "beforeAfter", beforeIndex: 0, afterKey: "galleryColor", afterIndex: 0 },
-  { id: "ba2", title: "Hair Cut Makeover", service: "Women's Haircut & Styling", beforeKey: "beforeAfter", beforeIndex: 1, afterKey: "galleryBob", afterIndex: 0 },
-  { id: "ba3", title: "Colour Refresh", service: "Global Hair Color", beforeKey: "beforeAfter", beforeIndex: 2, afterKey: "galleryHaircut", afterIndex: 0 },
-  { id: "ba4", title: "Keratin Smoothing", service: "Keratin Smoothing Treatment", beforeKey: "beforeAfter", beforeIndex: 3, afterKey: "hairTreatment", afterIndex: 0 },
-  { id: "ba5", title: "Bridal Glow Up", service: "Bridal Makeup & Trial", beforeKey: "beforeAfter", beforeIndex: 4, afterKey: "galleryBridal", afterIndex: 0 },
+  { id: "ba1", title: "Balayage Transformation", service: "Balayage & Highlights", beforeKey: "beforeAfter", beforeIndex: 0, afterKey: "galleryColor", afterIndex: 4 },
+  { id: "ba2", title: "Hair Cut Makeover", service: "Women's Haircut & Styling", beforeKey: "beforeAfter", beforeIndex: 1, afterKey: "galleryBob", afterIndex: 1 },
+  { id: "ba3", title: "Colour Refresh", service: "Global Hair Color", beforeKey: "beforeAfter", beforeIndex: 2, afterKey: "galleryColor", afterIndex: 3 },
+  { id: "ba4", title: "Keratin Smoothing", service: "Keratin Smoothing Treatment", beforeKey: "beforeAfter", beforeIndex: 3, afterKey: "hairTreatment", afterIndex: 3 },
+  { id: "ba5", title: "Bridal Glow Up", service: "Bridal Makeup & Trial", beforeKey: "beforeAfter", beforeIndex: 4, afterKey: "galleryBridal", afterIndex: 1 },
 ];
 
 /* ============================================================
@@ -1533,7 +1533,7 @@ export const packages: SalonPackage[] = [
     duration: "Over 4 weeks",
     save: 22,
     imageKey: "facial",
-    imageIndex: 0,
+    imageIndex: 3,
     bestFor: "Brides prepping skin & hair",
   },
   {
@@ -1560,7 +1560,7 @@ export const packages: SalonPackage[] = [
     duration: "3 hours",
     save: 24,
     imageKey: "spa",
-    imageIndex: 0,
+    imageIndex: 3,
     bestFor: "Self-care days",
   },
   {
@@ -1586,7 +1586,7 @@ export const packages: SalonPackage[] = [
     duration: "Monthly",
     save: 26,
     imageKey: "facial",
-    imageIndex: 1,
+    imageIndex: 4,
     bestFor: "Regulars",
   },
   {
@@ -1599,7 +1599,7 @@ export const packages: SalonPackage[] = [
     duration: "Half day",
     save: 23,
     imageKey: "galleryColor",
-    imageIndex: 2,
+    imageIndex: 6,
     bestFor: "A fresh new look",
   },
   {
@@ -1612,7 +1612,7 @@ export const packages: SalonPackage[] = [
     duration: "2.5 hours",
     save: 23,
     imageKey: "spa",
-    imageIndex: 2,
+    imageIndex: 6,
     bestFor: "Couples & friends",
   },
 ];
@@ -1637,9 +1637,9 @@ export const offers: Offer[] = [
   { id: "o1", title: "First Visit 20% Off", description: "New to Lumière? Enjoy 20% off your first service — any category, any stylist.", code: "FIRSTGLOW20", discount: "20% OFF", validUntil: "Ongoing for new clients", badge: "New Clients", imageKey: "hero", imageIndex: 2, terms: "Applies to first service only. Not valid with other offers. One per client." },
   { id: "o2", title: "Midweek Spa Tuesdays", description: "Book any spa or facial on a Tuesday and save 25%. Perfect midweek unwind.", code: "TUESDAY25", discount: "25% OFF", validUntil: "Every Tuesday", badge: "Weekly", imageKey: "spa", imageIndex: 2, terms: "Tuesday appointments only. Cannot be combined with other offers." },
   { id: "o3", title: "Student Salon Days", description: "Show a valid student ID and get 15% off haircuts, hair spa and nails — Mon to Thu.", code: "STUDENT15", discount: "15% OFF", validUntil: "Mon–Thu", badge: "Students", imageKey: "haircut", imageIndex: 1, terms: "Valid student ID required. Monday–Thursday only. Excludes bridal." },
-  { id: "o4", title: "Refer a Friend, Both Get $15", description: "Refer a friend and you'll both receive $15 off your next service.", code: "REFER15", discount: "$15 OFF", validUntil: "Ongoing", badge: "Referral", imageKey: "testimonial1", imageIndex: 0, terms: "Friend must be a new client. Credit issued after their first visit." },
+  { id: "o4", title: "Refer a Friend, Both Get $15", description: "Refer a friend and you'll both receive $15 off your next service.", code: "REFER15", discount: "$15 OFF", validUntil: "Ongoing", badge: "Referral", imageKey: "testimonial1", imageIndex: 6, terms: "Friend must be a new client. Credit issued after their first visit." },
   { id: "o5", title: "Festive Bridal Early Bird", description: "Book your bridal package 4 months in advance and save 15% on the total.", code: "EARLYBRIDE15", discount: "15% OFF", validUntil: "Limited dates", badge: "Bridal", imageKey: "bridal", imageIndex: 2, terms: "Booking must be 4+ months in advance. Bridal packages only." },
-  { id: "o6", title: "Birthday Month Treat", description: "It's your birthday month! Enjoy a complimentary hair spa with any colour service.", code: "HBDSPAFREE", discount: "Free Hair Spa", validUntil: "Your birthday month", badge: "Birthday", imageKey: "hairTreatment", imageIndex: 1, terms: "ID required for birthday verification. With any colour service." },
+  { id: "o6", title: "Birthday Month Treat", description: "It's your birthday month! Enjoy a complimentary hair spa with any colour service.", code: "HBDSPAFREE", discount: "Free Hair Spa", validUntil: "Your birthday month", badge: "Birthday", imageKey: "hairTreatment", imageIndex: 4, terms: "ID required for birthday verification. With any colour service." },
 ];
 
 /* ============================================================
@@ -1709,14 +1709,14 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
-  { slug: "balayage-for-indian-hair", title: "Balayage for Every Skin Tone: A Complete Guide", excerpt: "Everything you need to know about balayage — tones that flatter your skin, maintenance, and what to expect at your appointment.", category: "Hair Care", author: "Meera Nair", date: "Oct 12, 2025", readTime: "6 min read", imageKey: "galleryColor", imageIndex: 1, tags: ["Balayage", "Hair Color", "Trends"], content: ["Balayage has become one of the most-requested colour services at Lumière, and for good reason. Unlike traditional foils that create uniform brightness from the root, balayage is a freehand painting technique that produces soft, sun-kissed dimension with no harsh regrowth line. It is the lowest-maintenance way to add brightness and movement to your hair.", "For warm skin tones specifically, we recommend warm tones — caramel, toffee, soft copper and honey — over ashy or platinum shades. Warm tones complement the yellow and olive undertones in your skin and grow out softly. Ash tones, by contrast, can clash and require more upkeep to avoid brassiness.", "A typical balayage appointment takes 2.5 to 3 hours. We start with a consultation to understand the look you want and your maintenance preference. Your colourist then hand-paints each strand, focusing lightness around your face and ends. The colour is processed, toned to neutralise brass, and finished with a gloss and blow-dry.", "To keep your balayage looking fresh, use a purple shampoo once a week, deep condition every two weeks, and book a gloss refresh every 6–8 weeks. With proper care, a balayage can last 4–6 months before needing a full repaint.", "Considering balayage? Book a free consultation with our colour team — we'll assess your hair, discuss your options, and create a look that's uniquely yours."] },
+  { slug: "balayage-for-indian-hair", title: "Balayage for Every Skin Tone: A Complete Guide", excerpt: "Everything you need to know about balayage — tones that flatter your skin, maintenance, and what to expect at your appointment.", category: "Hair Care", author: "Meera Nair", date: "Oct 12, 2025", readTime: "6 min read", imageKey: "galleryColor", imageIndex: 9, tags: ["Balayage", "Hair Color", "Trends"], content: ["Balayage has become one of the most-requested colour services at Lumière, and for good reason. Unlike traditional foils that create uniform brightness from the root, balayage is a freehand painting technique that produces soft, sun-kissed dimension with no harsh regrowth line. It is the lowest-maintenance way to add brightness and movement to your hair.", "For warm skin tones specifically, we recommend warm tones — caramel, toffee, soft copper and honey — over ashy or platinum shades. Warm tones complement the yellow and olive undertones in your skin and grow out softly. Ash tones, by contrast, can clash and require more upkeep to avoid brassiness.", "A typical balayage appointment takes 2.5 to 3 hours. We start with a consultation to understand the look you want and your maintenance preference. Your colourist then hand-paints each strand, focusing lightness around your face and ends. The colour is processed, toned to neutralise brass, and finished with a gloss and blow-dry.", "To keep your balayage looking fresh, use a purple shampoo once a week, deep condition every two weeks, and book a gloss refresh every 6–8 weeks. With proper care, a balayage can last 4–6 months before needing a full repaint.", "Considering balayage? Book a free consultation with our colour team — we'll assess your hair, discuss your options, and create a look that's uniquely yours."] },
   { slug: "winter-skincare-routine", title: "Your Winter Skincare Routine, Simplified", excerpt: "Cold weather strips moisture from skin. Here's a simple, effective routine to keep skin hydrated and glowing all winter.", category: "Seasonal", author: "Priya Shetty", date: "Nov 3, 2025", readTime: "5 min read", imageKey: "blogSkin", imageIndex: 0, tags: ["Skin Care", "Winter", "Hydration"], content: ["Winter air — both cold outdoors and dry from indoor heating — pulls moisture from your skin, leaving it tight, dull and sometimes flaky. The fix isn't a dozen new products; it's a few smart swaps.", "Swap your gel cleanser for a cream or oil-based one. Gel cleansers are great in humidity but strip winter skin. A cream cleanser removes makeup and grime while leaving your lipid barrier intact.", "Layer a hydrating serum with hyaluronic acid under your moisturiser. Apply it to slightly damp skin — hyaluronic acid needs water to bind to. Follow with a richer moisturiser than you'd use in summer.", "Don't skip SPF. UV rays are present year-round and winter sun can still cause pigmentation. Choose a broad-spectrum SPF 50 and reapply if you're outdoors.", "Once a week, exfoliate gently with lactic acid or a mild enzyme mask to remove dead cell buildup. Avoid harsh scrubs that can worsen winter sensitivity. And book a hydrating facial monthly — professional hydration makes a visible difference you can't get at home."] },
-  { slug: "pre-bridal-timeline", title: "The 3-Month Pre-Bridal Beauty Timeline", excerpt: "A month-by-month guide to skin, hair and self-care for the bride-to-be. Start early, glow naturally.", category: "Bridal", author: "Kavya Reddy", date: "Sep 20, 2025", readTime: "7 min read", imageKey: "bridal", imageIndex: 0, tags: ["Bridal", "Skincare", "Planning"], content: ["The secret to that effortless bridal glow isn't a last-minute facial — it's a steady, months-long routine. Here's the timeline we recommend to every bride who books with us.", "Three months out: Start monthly facials with your therapist. This is also the time to begin any hair treatments like keratin or colour, so they settle before the wedding. Begin a consistent home skincare routine with your therapist's guidance.", "Two months out: Schedule your bridal makeup trial. Bring your outfit swatches, jewellery and reference photos. Finalise the look so the wedding-day appointment is stress-free. Book hair spa every two weeks.", "One month out: Avoid any new treatments or products — this is not the time to experiment. Stick to what your skin knows. Get your final facial 5–7 days before the wedding. Avoid waxing or threading in the last 3 days.", "The week of: Hydrate well, sleep 8 hours, and avoid salt and alcohol to reduce puffiness. On the day, arrive with clean, moisturised skin. Your artist will handle the rest — relax and enjoy the most beautiful day."] },
-  { slug: "curly-hair-routine", title: "Caring for Curly Hair: A Stylist's Routine", excerpt: "Curls need moisture, gentle handling and the right cut. Here's how to keep your curls defined and frizz-free.", category: "Hair Care", author: "Ananya Rao", date: "Aug 28, 2025", readTime: "6 min read", imageKey: "galleryHaircut", imageIndex: 1, tags: ["Curly Hair", "Hair Care", "Routine"], content: ["Curly hair is drier than straight hair because natural oils from the scalp take longer to travel down the curl pattern. The foundation of curl care is moisture — lots of it, and often.", "Wash with a sulphate-free shampoo no more than twice a week. Sulphates strip natural oils that curls desperately need. Co-wash (conditioner-only wash) in between if your scalp feels fine.", "Apply a leave-in conditioner and a curl cream to soaking-wet hair, scrunching upward. Never towel-rub — use a cotton t-shirt or microfibre towel to gently squeeze out water. Diffuse on low or air-dry.", "Refresh curls on day two and three with a spray bottle of water and a little leave-in. Avoid touching dry curls — that causes frizz. Sleep on a silk pillowcase to reduce friction.", "Most importantly, get a cut specifically for curls. A dry cut, curl-by-curl, lets your stylist see each curl's natural pattern and shape your hair accordingly. Book with a curl-trained stylist every 10–12 weeks."] },
-  { slug: "festival-beauty-tips", title: "Festival-Proof Beauty: Looks That Last All Night", excerpt: "From sweat-proof makeup to quick touch-ups, here's how to stay radiant through every festival celebration.", category: "Trends", author: "Kavya Reddy", date: "Oct 20, 2025", readTime: "5 min read", imageKey: "galleryMakeup", imageIndex: 0, tags: ["Makeup", "Festival", "Long-wear"], content: ["Festival season means long hours, dancing and cameras — your beauty look needs to keep up. Here are our pro tips for festival-proof makeup.", "Start with a mattifying primer on the T-zone and a hydrating one on the cheeks. This balances oil control with a natural glow. Use a long-wear foundation and set with a thin layer of translucent powder only where you shine.", "For eyes, use a cream shadow as a base, then layer powder shadow on top — this doubles the wear. Waterproof mascara and liner are non-negotiable. Finish with a setting spray.", "Carry a small touch-up kit: blotting papers, a mini powder, your lipstick. Blot first, then powder — never powder over sweat, or you'll get a cakey finish.", "For hair, prep with a texturising spray so styles hold longer. An updo or half-up style survives dancing better than loose hair. Finish with a flexible-hold hairspray.", "Most importantly, hydrate from within. Drink water through the day — dehydrated skin looks dull no matter how good the makeup. Book a hydrating facial a few days before for that lit-from-within glow."] },
+  { slug: "pre-bridal-timeline", title: "The 3-Month Pre-Bridal Beauty Timeline", excerpt: "A month-by-month guide to skin, hair and self-care for the bride-to-be. Start early, glow naturally.", category: "Bridal", author: "Kavya Reddy", date: "Sep 20, 2025", readTime: "7 min read", imageKey: "bridal", imageIndex: 4, tags: ["Bridal", "Skincare", "Planning"], content: ["The secret to that effortless bridal glow isn't a last-minute facial — it's a steady, months-long routine. Here's the timeline we recommend to every bride who books with us.", "Three months out: Start monthly facials with your therapist. This is also the time to begin any hair treatments like keratin or colour, so they settle before the wedding. Begin a consistent home skincare routine with your therapist's guidance.", "Two months out: Schedule your bridal makeup trial. Bring your outfit swatches, jewellery and reference photos. Finalise the look so the wedding-day appointment is stress-free. Book hair spa every two weeks.", "One month out: Avoid any new treatments or products — this is not the time to experiment. Stick to what your skin knows. Get your final facial 5–7 days before the wedding. Avoid waxing or threading in the last 3 days.", "The week of: Hydrate well, sleep 8 hours, and avoid salt and alcohol to reduce puffiness. On the day, arrive with clean, moisturised skin. Your artist will handle the rest — relax and enjoy the most beautiful day."] },
+  { slug: "curly-hair-routine", title: "Caring for Curly Hair: A Stylist's Routine", excerpt: "Curls need moisture, gentle handling and the right cut. Here's how to keep your curls defined and frizz-free.", category: "Hair Care", author: "Ananya Rao", date: "Aug 28, 2025", readTime: "6 min read", imageKey: "galleryHaircut", imageIndex: 6, tags: ["Curly Hair", "Hair Care", "Routine"], content: ["Curly hair is drier than straight hair because natural oils from the scalp take longer to travel down the curl pattern. The foundation of curl care is moisture — lots of it, and often.", "Wash with a sulphate-free shampoo no more than twice a week. Sulphates strip natural oils that curls desperately need. Co-wash (conditioner-only wash) in between if your scalp feels fine.", "Apply a leave-in conditioner and a curl cream to soaking-wet hair, scrunching upward. Never towel-rub — use a cotton t-shirt or microfibre towel to gently squeeze out water. Diffuse on low or air-dry.", "Refresh curls on day two and three with a spray bottle of water and a little leave-in. Avoid touching dry curls — that causes frizz. Sleep on a silk pillowcase to reduce friction.", "Most importantly, get a cut specifically for curls. A dry cut, curl-by-curl, lets your stylist see each curl's natural pattern and shape your hair accordingly. Book with a curl-trained stylist every 10–12 weeks."] },
+  { slug: "festival-beauty-tips", title: "Festival-Proof Beauty: Looks That Last All Night", excerpt: "From sweat-proof makeup to quick touch-ups, here's how to stay radiant through every festival celebration.", category: "Trends", author: "Kavya Reddy", date: "Oct 20, 2025", readTime: "5 min read", imageKey: "galleryMakeup", imageIndex: 3, tags: ["Makeup", "Festival", "Long-wear"], content: ["Festival season means long hours, dancing and cameras — your beauty look needs to keep up. Here are our pro tips for festival-proof makeup.", "Start with a mattifying primer on the T-zone and a hydrating one on the cheeks. This balances oil control with a natural glow. Use a long-wear foundation and set with a thin layer of translucent powder only where you shine.", "For eyes, use a cream shadow as a base, then layer powder shadow on top — this doubles the wear. Waterproof mascara and liner are non-negotiable. Finish with a setting spray.", "Carry a small touch-up kit: blotting papers, a mini powder, your lipstick. Blot first, then powder — never powder over sweat, or you'll get a cakey finish.", "For hair, prep with a texturising spray so styles hold longer. An updo or half-up style survives dancing better than loose hair. Finish with a flexible-hold hairspray.", "Most importantly, hydrate from within. Drink water through the day — dehydrated skin looks dull no matter how good the makeup. Book a hydrating facial a few days before for that lit-from-within glow."] },
   { slug: "hair-fall-solutions", title: "Hair Fall: What Actually Works", excerpt: "Stress, diet, hormones and scalp health all play a role. Here's an honest, expert guide to reducing hair fall.", category: "Wellness", author: "Rohan Kapoor", date: "Jul 15, 2025", readTime: "8 min read", imageKey: "blogHair", imageIndex: 0, tags: ["Hair Fall", "Scalp Care", "Wellness"], content: ["Hair fall is one of the most common concerns we hear — and one of the most misunderstood. First, some context: losing 50–100 hairs a day is normal. Noticeable thinning or clumps in the drain is not, and deserves attention.", "The causes are varied. Stress, post-illness shedding, thyroid imbalance, iron or vitamin D deficiency, post-pregnancy hormones and harsh styling can all trigger fall. Identify the trigger and you're halfway to a solution.", "Start with the basics: a balanced diet with enough protein, iron and biotin. Stay hydrated. Manage stress with sleep and movement. These alone can reduce fall within 3–4 months.", "Scalp health matters enormously. A monthly hair spa improves circulation and removes buildup. Use a gentle, sulphate-free shampoo. Avoid tight hairstyles that pull on the roots.", "If fall persists beyond three months despite good habits, see a dermatologist. Clinical causes like androgenetic alopecia need medical treatment, not salon care alone. We're happy to refer trusted specialists."] },
-  { slug: "facial-frequency-guide", title: "How Often Should You Really Get a Facial?", excerpt: "Monthly? Seasonally? The answer depends on your skin. Here's our therapist's guide to facial frequency.", category: "Skin Care", author: "Priya Shetty", date: "Jun 8, 2025", readTime: "4 min read", imageKey: "facial", imageIndex: 1, tags: ["Facials", "Skin Care", "Routine"], content: ["'How often should I get a facial?' is the question I hear most. The short answer: every 4–6 weeks for most skin types. Here's why — and the exceptions.", "Your skin renews itself roughly every 28 days. A facial timed to this cycle supports natural renewal, keeping skin clear, glowing and balanced. Monthly facials are the sweet spot for maintenance.", "If you're targeting a specific concern — acne, pigmentation, ageing — we may recommend a course of 6–8 weekly sessions, then drop to monthly maintenance. Your therapist will personalise this.", "Seasonal changes also matter. Book a hydrating facial at the start of winter, a brightening facial at the start of summer. Your skin's needs shift with the weather.", "And remember: the best facial is the one you'll actually book consistently. A monthly facial you keep beats a quarterly one you skip. Find a rhythm that fits your life and budget."] },
-  { slug: "scalp-care-guide", title: "Scalp Care Is the New Skin Care", excerpt: "A healthy scalp is the foundation of healthy hair. Here's how to care for yours — and why it matters.", category: "Hair Care", author: "Rohan Kapoor", date: "May 22, 2025", readTime: "5 min read", imageKey: "hairTreatment", imageIndex: 1, tags: ["Scalp", "Hair Care", "Wellness"], content: ["Your scalp is skin — and like the skin on your face, it needs care. A healthy scalp grows healthy hair. An unhealthy one sheds more, gets oily or flaky, and can even slow growth.", "Start by knowing your scalp type: oily, dry, balanced or sensitive. Your shampoo should match. Oily scalps benefit from a clarifying shampoo weekly; dry scalps need gentle, moisturising formulas.", "Exfoliate your scalp once a week with a scalp scrub or a chemical exfoliant. This removes product buildup and dead skin that can clog follicles. Be gentle — the scalp is delicate.", "Massage your scalp daily for 2 minutes. This boosts circulation, which feeds the follicles. A hair spa monthly takes this further with professional pressure-point techniques.", "Avoid hot water — it strips natural oils and can trigger irritation. Wash with warm or cool water. And never sleep with wet hair — it creates a damp environment that encourages bacteria and fungus."] },
+  { slug: "facial-frequency-guide", title: "How Often Should You Really Get a Facial?", excerpt: "Monthly? Seasonally? The answer depends on your skin. Here's our therapist's guide to facial frequency.", category: "Skin Care", author: "Priya Shetty", date: "Jun 8, 2025", readTime: "4 min read", imageKey: "facial", imageIndex: 5, tags: ["Facials", "Skin Care", "Routine"], content: ["'How often should I get a facial?' is the question I hear most. The short answer: every 4–6 weeks for most skin types. Here's why — and the exceptions.", "Your skin renews itself roughly every 28 days. A facial timed to this cycle supports natural renewal, keeping skin clear, glowing and balanced. Monthly facials are the sweet spot for maintenance.", "If you're targeting a specific concern — acne, pigmentation, ageing — we may recommend a course of 6–8 weekly sessions, then drop to monthly maintenance. Your therapist will personalise this.", "Seasonal changes also matter. Book a hydrating facial at the start of winter, a brightening facial at the start of summer. Your skin's needs shift with the weather.", "And remember: the best facial is the one you'll actually book consistently. A monthly facial you keep beats a quarterly one you skip. Find a rhythm that fits your life and budget."] },
+  { slug: "scalp-care-guide", title: "Scalp Care Is the New Skin Care", excerpt: "A healthy scalp is the foundation of healthy hair. Here's how to care for yours — and why it matters.", category: "Hair Care", author: "Rohan Kapoor", date: "May 22, 2025", readTime: "5 min read", imageKey: "hairTreatment", imageIndex: 5, tags: ["Scalp", "Hair Care", "Wellness"], content: ["Your scalp is skin — and like the skin on your face, it needs care. A healthy scalp grows healthy hair. An unhealthy one sheds more, gets oily or flaky, and can even slow growth.", "Start by knowing your scalp type: oily, dry, balanced or sensitive. Your shampoo should match. Oily scalps benefit from a clarifying shampoo weekly; dry scalps need gentle, moisturising formulas.", "Exfoliate your scalp once a week with a scalp scrub or a chemical exfoliant. This removes product buildup and dead skin that can clog follicles. Be gentle — the scalp is delicate.", "Massage your scalp daily for 2 minutes. This boosts circulation, which feeds the follicles. A hair spa monthly takes this further with professional pressure-point techniques.", "Avoid hot water — it strips natural oils and can trigger irritation. Wash with warm or cool water. And never sleep with wet hair — it creates a damp environment that encourages bacteria and fungus."] },
 ];
 
 /* ============================================================

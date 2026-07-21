@@ -26,7 +26,7 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-hidden border-b border-border/60">
       <div className="absolute inset-0 -z-10">
-        <img
+        <img loading="eager" decoding="async" fetchPriority="high"
           src={getImage(imageKey, imageIndex)}
           alt=""
           className="h-full w-full object-cover"

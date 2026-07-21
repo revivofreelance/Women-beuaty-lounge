@@ -44,8 +44,8 @@ export default function OffersPage() {
         eyebrow="Offers & promotions"
         title="Save on your next visit"
         description="Current promotions across hair, skin, spa and bridal. Stack select offers with a Lumière membership for even bigger savings on the services you love."
-        imageKey="testimonial1"
-        imageIndex={1}
+        imageKey="hero"
+        imageIndex={3}
       >
         <div className="flex flex-wrap items-center gap-3">
           <Button

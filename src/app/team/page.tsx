@@ -29,8 +29,8 @@ export default function TeamPage() {
         eyebrow="Our team"
         title="Meet the people behind your glow"
         description="Our stylists, colourists, makeup artists and therapists bring decades of combined training with L'Oréal, Wella, Vidal Sassoon and more — all under one roof in Hayes Valley."
-        imageKey="stylist1"
-        imageIndex={1}
+        imageKey="team"
+        imageIndex={0}
       >
         <Button
           onClick={() => openBooking()}
@@ -64,9 +64,9 @@ export default function TeamPage() {
             {stylists.map((st, i) => (
               <Reveal key={st.slug} delay={i * 80} as="article">
                 <Link href={`/team/${st.slug}`} className="group block h-full">
-                  <Card className="h-full overflow-hidden border-border/70 p-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                    <div className="relative aspect-[4/5] overflow-hidden">
-                      <img
+                  <Card className="h-full border-transparent bg-transparent p-0 shadow-none transition-all duration-300 hover:-translate-y-1.5">
+                    <div className="rounded-arch relative aspect-[4/5] overflow-hidden shadow-md transition-shadow duration-300 group-hover:shadow-2xl group-hover:shadow-primary/15">
+                      <img loading="lazy" decoding="async"
                         src={getImage(st.imageKey, st.imageIndex)}
                         alt={`${st.name} — ${st.position} at Lumière Beauty Lounge`}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -86,11 +86,11 @@ export default function TeamPage() {
                           </span>
                         </div>
                       </div>
-                      <span className="absolute right-3 top-3 rounded-full bg-background/90 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-primary shadow-sm backdrop-blur">
+                      <span className="absolute right-4 top-6 rounded-full bg-background/90 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-primary shadow-sm backdrop-blur">
                         {st.tier}
                       </span>
                     </div>
-                    <CardContent className="flex flex-col gap-3 p-5">
+                    <CardContent className="flex flex-col gap-3 px-2 pb-2 pt-4">
                       <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
                         {st.bio}
                       </p>

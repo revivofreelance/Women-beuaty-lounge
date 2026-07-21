@@ -85,7 +85,7 @@ export default function GalleryPage() {
         title="Gallery & transformations"
         description="Real client work by our stylists — cuts, colour, bridal, makeup, nails and spa results. Drag the before & after sliders below to see the difference for yourself."
         imageKey="galleryHaircut"
-        imageIndex={1}
+        imageIndex={3}
       >
         <Button
           onClick={() => openBooking()}
@@ -167,7 +167,7 @@ export default function GalleryPage() {
                     aria-label={`Open ${g.title} in lightbox`}
                     className="group relative block aspect-square w-full overflow-hidden rounded-xl bg-muted"
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={getImage(g.imageKey, g.imageIndex)}
                       alt={g.title}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -322,7 +322,7 @@ export default function GalleryPage() {
             className="relative mx-auto flex max-h-[90vh] w-full max-w-5xl flex-col items-center px-4 py-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
+            <img loading="lazy" decoding="async"
               src={getImage(active.imageKey, active.imageIndex)}
               alt={active.title}
               className="max-h-[80vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"

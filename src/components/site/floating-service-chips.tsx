@@ -5,11 +5,11 @@ import { Scissors, Palette, Flower, Crown, Hand, Sparkles } from "lucide-react";
 import { getImage } from "@/lib/salon-images";
 
 const CHIPS = [
-  { label: "Haircuts", icon: Scissors, img: "galleryHaircut" as const, idx: 0, pos: "top-[12%] right-[6%]", delay: 0 },
-  { label: "Balayage", icon: Palette, img: "galleryColor" as const, idx: 1, pos: "top-[28%] right-[18%]", delay: 0.3 },
-  { label: "Facials", icon: Flower, img: "facial" as const, idx: 0, pos: "top-[48%] right-[5%]", delay: 0.6 },
-  { label: "Bridal", icon: Crown, img: "galleryBridal" as const, idx: 0, pos: "top-[64%] right-[14%]", delay: 0.9 },
-  { label: "Nails", icon: Hand, img: "galleryNails" as const, idx: 0, pos: "bottom-[14%] right-[8%]", delay: 1.2 },
+  { label: "Haircuts", icon: Scissors, img: "galleryHaircut" as const, idx: 5, pos: "top-[12%] right-[6%]", delay: 0 },
+  { label: "Balayage", icon: Palette, img: "galleryColor" as const, idx: 7, pos: "top-[28%] right-[18%]", delay: 0.3 },
+  { label: "Facials", icon: Flower, img: "facial" as const, idx: 6, pos: "top-[48%] right-[5%]", delay: 0.6 },
+  { label: "Bridal", icon: Crown, img: "galleryBridal" as const, idx: 2, pos: "top-[64%] right-[14%]", delay: 0.9 },
+  { label: "Nails", icon: Hand, img: "galleryNails" as const, idx: 3, pos: "bottom-[14%] right-[8%]", delay: 1.2 },
 ];
 
 /** Floating service chips that drift gently over the hero — invites exploration. Hidden on mobile. */
@@ -39,7 +39,7 @@ export function FloatingServiceChips() {
             className="pointer-events-auto flex cursor-pointer items-center gap-2 rounded-full border border-background/30 bg-background/15 p-1.5 pr-3.5 text-background backdrop-blur-md transition-colors hover:bg-background/25"
           >
             <span className="relative h-9 w-9 overflow-hidden rounded-full ring-2 ring-background/30">
-              <img
+              <img loading="lazy" decoding="async"
                 src={getImage(chip.img, chip.idx)}
                 alt={chip.label}
                 className="h-full w-full object-cover"

@@ -3,8 +3,8 @@ import imageData from "./salon-images.json";
 export type SalonImageKey = keyof typeof imageData;
 
 /**
- * Returns the array of real-photo URLs for the given category.
- * All URLs come from the z-ai image-search service (real web photos, not AI).
+ * Returns the array of photo URLs for the given category.
+ * All URLs are clean, watermark-free images from Unsplash.
  */
 export function getImages(key: SalonImageKey): string[] {
   const arr = imageData[key];

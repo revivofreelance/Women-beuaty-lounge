@@ -23,8 +23,8 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL("https://lumierebeauty.example.com"),
   title: {
-    default: "Lumière Beauty Lounge — Premier Women's Salon & Spa in San Francisco",
-    template: "%s | Lumière Beauty Lounge",
+    default: "Lumière Lounge",
+    template: "%s — Lumière Lounge",
   },
   description:
     "Lumière Beauty Lounge is a modern women's salon in Hayes Valley, San Francisco offering expert hair, skin, makeup, bridal, spa and nail services. Book your appointment with our certified stylists today.",
