@@ -40,7 +40,7 @@ export function Footer() {
 
   return (
     <footer className="mt-auto border-t border-border/60 bg-foreground text-background">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 py-10 md:py-14 sm:px-6 lg:px-8 lg:py-16">
         {/* Newsletter */}
         <div className="mb-12 grid gap-6 rounded-3xl bg-background/5 p-6 ring-1 ring-background/10 sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-10">
           <div>

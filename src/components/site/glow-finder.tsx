@@ -110,7 +110,7 @@ export function GlowFinder() {
       <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-salon-gold/20 blur-3xl" />
 
-      <div className="relative p-6 sm:p-10">
+      <div className="relative p-5 sm:p-8 md:p-10">
         {/* Progress */}
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">

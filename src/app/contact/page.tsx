@@ -154,7 +154,7 @@ export default function ContactPage() {
         </Button>
       </PageHero>
 
-      <main className="bg-background py-14 sm:py-20">
+      <main className="bg-background py-10 md:py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-2">
             {/* LEFT — info */}
@@ -301,7 +301,7 @@ export default function ContactPage() {
             {/* RIGHT — form */}
             <Reveal delay={80}>
               <section className="flex flex-col">
-                <Card className="border-border/70 p-6 shadow-sm sm:p-7">
+                <Card className="border-border/70 p-4 sm:p-6 md:p-7 shadow-sm">
                   <CardContent className="p-0">
                     {done ? (
                       <div className="flex flex-col items-center py-6 text-center">

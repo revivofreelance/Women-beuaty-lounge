@@ -160,7 +160,7 @@ export default function ServicesPage() {
       </section>
 
       {/* ============== SERVICES GRID ============== */}
-      <section id="services-grid" className="bg-background py-14 sm:py-16">
+      <section id="services-grid" className="bg-background py-10 md:py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {filtered.length === 0 ? (
             <div className="mx-auto flex max-w-md flex-col items-center gap-4 rounded-3xl border border-dashed border-border/70 bg-secondary/30 px-6 py-16 text-center">
@@ -231,7 +231,7 @@ export default function ServicesPage() {
                       </div>
 
                       {/* Body */}
-                      <CardContent className="p-5">
+                      <CardContent className="p-4 sm:p-5">
                         <h3 className="font-serif text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
                           {s.name}
                         </h3>
@@ -292,7 +292,7 @@ export default function ServicesPage() {
       </section>
 
       {/* ============== CTA ============== */}
-      <section className="bg-blush py-16 sm:py-20">
+      <section className="bg-blush py-12 md:py-16 sm:py-20">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-4 text-center sm:px-6 lg:px-8">
           <Reveal className="flex flex-col items-center gap-5">
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-salon-rose">

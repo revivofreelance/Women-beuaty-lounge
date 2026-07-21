@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useSalonStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import {
-  Menu, CalendarHeart, ChevronDown, Sparkles, Phone,
+  Menu, CalendarHeart, ChevronDown, Sparkles, Phone, Home, Scissors
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -70,7 +70,8 @@ export function Navbar() {
   };
 
   return (
-    <header
+    <>
+      <header
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-300",
         scrolled
@@ -140,63 +141,79 @@ export function Navbar() {
             <CalendarHeart className="mr-1.5 h-4 w-4" />
             Book Now
           </Button>
-
-          {/* Mobile trigger */}
-          <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
-                <Menu className="h-5 w-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[88vw] max-w-sm overflow-y-auto p-0">
-              <SheetHeader className="border-b border-border/60 px-5 py-4">
-                <SheetTitle asChild>
-                  <div><Logo /></div>
-                </SheetTitle>
-              </SheetHeader>
-              <div className="flex flex-col px-3 py-3">
-                {navItems.map((item) => (
-                  <div key={item.label} className="border-b border-border/40 last:border-0">
-                    <Link
-                      href={item.href}
-                      className={cn(
-                        "flex w-full items-center justify-between py-3.5 px-3 text-left text-base font-medium rounded-lg transition-colors hover:bg-secondary",
-                        isActive(item.href) && "text-primary"
-                      )}
-                    >
-                      {item.label}
-                      {isActive(item.href) && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}
-                    </Link>
-                    {item.children && (
-                      <div className="pb-2 pl-4">
-                        {item.children.map((child) => (
-                          <Link
-                            key={child.label}
-                            href={child.href}
-                            className="block w-full py-2 px-3 text-left text-sm text-muted-foreground transition-colors hover:text-primary"
-                          >
-                            {child.label}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-                <div className="mt-4 flex flex-col gap-2 px-2">
-                  <Button onClick={() => openBooking()} className="w-full rounded-full bg-primary">
-                    <CalendarHeart className="mr-1.5 h-4 w-4" /> Book Appointment
-                  </Button>
-                  <Link href="tel:+14155550142">
-                    <Button variant="outline" className="w-full rounded-full">
-                      <Phone className="mr-1.5 h-4 w-4" /> +1 (415) 555-0142
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            </SheetContent>
-          </Sheet>
         </div>
       </div>
     </header>
+
+    {/* Mobile Bottom Navigation Bar */}
+    <div className="fixed bottom-0 left-0 z-50 flex w-full items-center justify-around border-t border-border/60 bg-background/95 pb-safe pt-2 pb-2 backdrop-blur-md lg:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.05)] dark:shadow-none">
+      <Link href="/" className={cn("flex flex-col items-center gap-1", isActive("/") ? "text-primary" : "text-muted-foreground hover:text-foreground")}>
+        <Home className="h-5 w-5" />
+        <span className="text-[10px] font-medium">Home</span>
+      </Link>
+      <Link href="/services" className={cn("flex flex-col items-center gap-1", isActive("/services") ? "text-primary" : "text-muted-foreground hover:text-foreground")}>
+        <Scissors className="h-5 w-5" />
+        <span className="text-[10px] font-medium">Services</span>
+      </Link>
+      <button onClick={() => openBooking()} className="flex flex-col items-center gap-1 text-muted-foreground hover:text-foreground">
+        <CalendarHeart className="h-5 w-5 text-primary" />
+        <span className="text-[10px] font-medium text-primary">Book</span>
+      </button>
+      <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
+        <SheetTrigger asChild>
+          <button className="flex flex-col items-center gap-1 text-muted-foreground hover:text-foreground">
+            <Menu className="h-5 w-5" />
+            <span className="text-[10px] font-medium">Menu</span>
+          </button>
+        </SheetTrigger>
+        <SheetContent side="right" className="w-[88vw] max-w-sm overflow-y-auto p-0">
+          <SheetHeader className="border-b border-border/60 px-5 py-4">
+            <SheetTitle asChild>
+              <div><Logo /></div>
+            </SheetTitle>
+          </SheetHeader>
+          <div className="flex flex-col px-3 py-3">
+            {navItems.map((item) => (
+              <div key={item.label} className="border-b border-border/40 last:border-0">
+                <Link
+                  href={item.href}
+                  className={cn(
+                    "flex w-full items-center justify-between py-3.5 px-3 text-left text-base font-medium rounded-lg transition-colors hover:bg-secondary",
+                    isActive(item.href) && "text-primary"
+                  )}
+                >
+                  {item.label}
+                  {isActive(item.href) && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}
+                </Link>
+                {item.children && (
+                  <div className="pb-2 pl-4">
+                    {item.children.map((child) => (
+                      <Link
+                        key={child.label}
+                        href={child.href}
+                        className="block w-full py-2 px-3 text-left text-sm text-muted-foreground transition-colors hover:text-primary"
+                      >
+                        {child.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+            <div className="mt-4 flex flex-col gap-2 px-2">
+              <Button onClick={() => openBooking()} className="w-full rounded-full bg-primary min-h-[44px]">
+                <CalendarHeart className="mr-1.5 h-4 w-4" /> Book Appointment
+              </Button>
+              <Link href="tel:+14155550142">
+                <Button variant="outline" className="w-full rounded-full min-h-[44px]">
+                  <Phone className="mr-1.5 h-4 w-4" /> +1 (415) 555-0142
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
+    </div>
+    </>
   );
 }

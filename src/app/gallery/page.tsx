@@ -97,7 +97,7 @@ export default function GalleryPage() {
       </PageHero>
 
       {/* ============== FILTERS + GRID ============== */}
-      <section className="bg-background py-14 sm:py-20">
+      <section className="bg-background py-10 md:py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Filters */}
           <Reveal className="mb-8">
@@ -194,7 +194,7 @@ export default function GalleryPage() {
       </section>
 
       {/* ============== BEFORE & AFTER ============== */}
-      <section className="border-t border-border/60 bg-foreground py-16 text-background sm:py-20">
+      <section className="border-t border-border/60 bg-foreground py-12 md:py-16 text-background sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             light
@@ -233,7 +233,7 @@ export default function GalleryPage() {
       </section>
 
       {/* ============== FINAL CTA ============== */}
-      <section className="bg-background py-16 text-center sm:py-20">
+      <section className="bg-background py-12 md:py-16 text-center sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col items-center gap-5">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
