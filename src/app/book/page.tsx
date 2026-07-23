@@ -148,7 +148,7 @@ export default function BookPage() {
             <h1 className="mt-4 font-serif font-semibold tracking-tight text-foreground text-lg md:text-xl lg:text-2xl">
               Book your appointment
             </h1>
-            <p className="mx-auto mt-3 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mx-auto mt-3 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg leading-snug md:leading-relaxed">
               Choose your service, stylist and time. Takes under two minutes.
             </p>
           </Reveal>
@@ -211,7 +211,7 @@ export default function BookPage() {
                 <h3 className="mt-5 font-serif font-semibold text-foreground text-lg md:text-xl lg:text-2xl">
                   You&apos;re all set, {name.split(" ")[0] || "friend"}!
                 </h3>
-                <p className="mx-auto mt-2 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground">
+                <p className="mx-auto mt-2 max-w-md text-pretty text-sm text-muted-foreground leading-snug md:leading-relaxed">
                   Your appointment for{" "}
                   <span className="font-semibold text-foreground">
                     {selectedService?.name}
@@ -438,7 +438,7 @@ export default function BookPage() {
                       <RadioGroup
                         value={contactMethod}
                         onValueChange={setContactMethod}
-                        className="grid grid-cols-3 gap-2"
+                        className="grid grid-cols-1 sm:grid-cols-3 gap-2"
                       >
                         {contactMethods.map((opt) => (
                           <Label

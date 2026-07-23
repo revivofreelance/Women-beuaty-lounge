@@ -103,7 +103,7 @@ export default function BridalPage() {
             title="Looks for every function"
             description="From your engagement to the wedding morning, each look is tailored to your outfit, your features and your story — and crafted to photograph beautifully."
           />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 md:mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {bridalServices.map((s, i) => (
               <Reveal key={s.slug} delay={i * 80}>
                 <Link href={`/services/${s.slug}`} className="group block h-full">
@@ -146,7 +146,7 @@ export default function BridalPage() {
             title="Your bridal journey, step by step"
             description="A calm, considered process that begins months before your wedding — so the only thing you feel on the day is beautiful."
           />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 md:mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step, i) => (
               <Reveal key={step.num} delay={i * 80}>
                 <div className="relative h-full rounded-2xl border border-border/70 bg-secondary/30 p-4 md:p-5 lg:p-6">
@@ -156,7 +156,7 @@ export default function BridalPage() {
                   <h3 className="mt-3 font-serif text-lg font-semibold text-foreground">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                     {step.description}
                   </p>
                   {i < processSteps.length - 1 && (
@@ -199,7 +199,7 @@ export default function BridalPage() {
                 </h2>
                 <p className="mt-1 text-background/70">{kavya.position}</p>
                 <Stars rating={kavya.rating} size={18} className="mt-3" />
-                <p className="mt-5 text-pretty leading-relaxed text-background/80">
+                <p className="mt-5 text-pretty text-background/80 leading-snug md:leading-relaxed">
                   {kavya.longBio}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2">
@@ -243,7 +243,7 @@ export default function BridalPage() {
             title="Complete bridal bundles"
             description="Curated bundles that bring prep, trial and wedding-day artistry together — with savings and on-location service included."
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 md:mt-12 grid gap-6 md:grid-cols-2">
             {bridalPackages.map((p, i) => (
               <Reveal key={p.slug} delay={i * 100}>
                 <Card className="h-full overflow-hidden border-border/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
@@ -265,7 +265,7 @@ export default function BridalPage() {
                     </h3>
                   </div>
                   <CardContent className="space-y-4 pt-5">
-                    <p className="text-sm leading-relaxed text-muted-foreground">{p.description}</p>
+                    <p className="text-sm text-muted-foreground leading-snug md:leading-relaxed">{p.description}</p>
                     <ul className="space-y-2">
                       {p.services.map((svc) => (
                         <li key={svc} className="flex items-start gap-2 text-sm text-foreground/85">
@@ -306,13 +306,13 @@ export default function BridalPage() {
             title="Loved by our brides"
             description="Real words from real weddings — the moments that make everything we do worth it."
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 md:mt-12 grid gap-6 md:grid-cols-3">
             {testimonials.slice(0, 3).map((t, i) => (
               <Reveal key={t.id} delay={i * 90}>
                 <Card className="h-full border-border/70 bg-card">
                   <CardContent className="flex h-full flex-col gap-4 pt-6">
                     <Quote className="h-8 w-8 text-salon-gold" />
-                    <p className="flex-1 text-pretty text-sm leading-relaxed text-foreground/85">
+                    <p className="flex-1 text-pretty text-sm text-foreground/85 leading-snug md:leading-relaxed">
                       “{t.text}”
                     </p>
                     <div className="mt-2 flex items-center gap-3 border-t border-border/60 pt-4">
@@ -354,7 +354,7 @@ export default function BridalPage() {
             <h2 className="font-serif font-semibold leading-tight text-xl md:text-2xl lg:text-3xl">
               Let&apos;s plan your wedding-day look
             </h2>
-            <p className="max-w-xl text-pretty text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
+            <p className="max-w-xl text-pretty text-base text-primary-foreground/85 sm:text-lg leading-snug md:leading-relaxed">
               From the first consultation to your final touch-up, our bridal team is here to make your wedding morning calm, joyful and unforgettable. Book a trial with Kavya and begin your journey.
             </p>
             <div className="mt-2 flex flex-wrap items-center justify-center gap-3">

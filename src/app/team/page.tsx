@@ -53,7 +53,7 @@ export default function TeamPage() {
             <h2 className="font-serif font-semibold tracking-tight text-foreground text-xl md:text-2xl lg:text-3xl">
               Certified, passionate, here for you
             </h2>
-            <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mx-auto max-w-2xl text-pretty text-base text-muted-foreground sm:text-lg leading-snug md:leading-relaxed">
               Every stylist at Lumière is hand-picked for their craft and their
               care. Tap a profile to see their work, certifications, signature
               styles and reviews.
@@ -91,7 +91,7 @@ export default function TeamPage() {
                       </span>
                     </div>
                     <CardContent className="flex flex-col gap-3 px-2 pb-2 pt-4">
-                      <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                      <p className="line-clamp-2 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                         {st.bio}
                       </p>
                       <div className="flex flex-wrap gap-1.5">
@@ -133,7 +133,7 @@ export default function TeamPage() {
             <h2 className="font-serif font-semibold tracking-tight text-foreground text-xl md:text-2xl lg:text-3xl">
               Want to join our team?
             </h2>
-            <p className="max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="max-w-2xl text-pretty text-base text-muted-foreground sm:text-lg leading-snug md:leading-relaxed">
               We're always looking for certified, kind, curious stylists,
               colourists, makeup artists and therapists to join the Lumière
               family. We offer the city's best commission structure, ongoing

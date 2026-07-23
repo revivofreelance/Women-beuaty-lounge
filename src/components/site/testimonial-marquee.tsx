@@ -18,7 +18,7 @@ function Row({ items, direction, duration }: { items: typeof testimonials; direc
             <Quote className="h-6 w-6 text-primary/35" />
             <Badge variant="secondary" className="text-xs">{t.source}</Badge>
           </div>
-          <blockquote className="mt-3 flex-1 text-pretty text-sm leading-relaxed text-foreground/85">
+          <blockquote className="mt-3 flex-1 text-pretty text-sm text-foreground/85 leading-snug md:leading-relaxed">
             “{t.text}”
           </blockquote>
           <figcaption className="mt-4 flex items-center gap-3 border-t border-border/60 pt-3.5">
@@ -27,7 +27,7 @@ function Row({ items, direction, duration }: { items: typeof testimonials; direc
               decoding="async"
               src={getImage(t.imageKey, t.imageIndex)}
               alt={t.name}
-              className="h-10 w-10 rounded-full object-cover"
+              className="h-8 w-8 md:h-10 md:w-10 rounded-full object-cover"
             />
             <div className="flex-1">
               <p className="text-sm font-semibold">{t.name}</p>

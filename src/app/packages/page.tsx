@@ -88,7 +88,7 @@ export default function PackagesPage() {
                     </div>
 
                     <CardContent className="flex flex-1 flex-col gap-4 p-4 md:p-5 lg:p-6">
-                      <p className="text-sm leading-relaxed text-muted-foreground">
+                      <p className="text-sm text-muted-foreground leading-snug md:leading-relaxed">
                         {p.description}
                       </p>
 
@@ -159,7 +159,7 @@ export default function PackagesPage() {
                   <h2 className="font-serif font-semibold tracking-tight text-background text-lg md:text-xl lg:text-2xl">
                     Gift a Lumière moment
                   </h2>
-                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-background/80">
+                  <p className="mt-2 max-w-xl text-sm text-background/80 leading-snug md:leading-relaxed">
                     Treat someone you love to a pampering experience they&apos;ll
                     never forget. Gift cards are valid for a year, never expire
                     on unused value, and work across every service and package.

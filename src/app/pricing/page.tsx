@@ -96,7 +96,7 @@ export default function PricingPage() {
                   <p className="text-sm font-semibold text-foreground">
                     {item.title}
                   </p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-0.5 text-xs text-muted-foreground leading-snug md:leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -118,7 +118,7 @@ export default function PricingPage() {
             <h2 className="mt-3 font-serif font-semibold tracking-tight text-foreground text-xl md:text-2xl lg:text-3xl">
               Pricing by stylist seniority
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p className="mx-auto mt-3 max-w-2xl text-pretty text-sm text-muted-foreground sm:text-base leading-snug md:leading-relaxed">
               Each service has a starting price with a Junior stylist. As you
               move up the tiers, you&apos;re paying for experience, specialism
               and artistry. Pick the tier that suits the service and your
@@ -145,7 +145,7 @@ export default function PricingPage() {
                     <h3 className="font-serif text-xl font-semibold text-foreground">
                       {tier.tier}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-2 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                       {tier.description}
                     </p>
                   </CardContent>
@@ -265,7 +265,7 @@ export default function PricingPage() {
               <h3 className="font-serif text-xl font-semibold text-foreground">
                 A note on pricing
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-3 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                 The starting prices shown above reflect a Junior stylist and
                 standard hair length. Final pricing may vary based on hair
                 length and density, the stylist seniority you select, and any
@@ -305,7 +305,7 @@ export default function PricingPage() {
             description="Our most popular services, thoughtfully bundled at member pricing — perfect for self-care or gifting."
           />
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-6 md:mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {teaserPackages.map((p, i) => (
               <Reveal key={p.slug} delay={i * 90}>
                 <Card className="group h-full overflow-hidden border-border/70 bg-card hover:-translate-y-1 hover:shadow-lg">
@@ -330,7 +330,7 @@ export default function PricingPage() {
                     <h4 className="font-serif text-xl font-semibold text-foreground">
                       {p.name}
                     </h4>
-                    <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                    <p className="line-clamp-2 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                       {p.description}
                     </p>
                     <div className="mt-1 flex items-baseline gap-2">
@@ -353,7 +353,7 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <div className="mt-10 flex justify-center">
+          <div className="mt-6 md:mt-10 flex justify-center">
             <Button
               asChild
               className="rounded-full bg-primary px-7 text-sm shadow-sm hover:bg-primary/90 hover:shadow-md"

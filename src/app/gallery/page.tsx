@@ -202,7 +202,7 @@ export default function GalleryPage() {
             title="Before & after slider"
             description="Drag the handle to reveal the difference our colour, cut, keratin and bridal services make. Every photo is real client work — no filters, no retouching."
           />
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="mt-6 md:mt-10 grid gap-6 lg:grid-cols-3">
             {beforeAfter.slice(0, 3).map((ba, i) => (
               <Reveal key={ba.id} delay={i * 100} className="flex flex-col gap-3">
                 <BeforeAfterSlider
@@ -242,7 +242,7 @@ export default function GalleryPage() {
             <h2 className="font-serif font-semibold tracking-tight text-foreground text-xl md:text-2xl lg:text-3xl">
               Your transformation, next
             </h2>
-            <p className="max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="max-w-xl text-pretty text-base text-muted-foreground sm:text-lg leading-snug md:leading-relaxed">
               Book a free 10-minute consultation and we'll match you with the
               right stylist and service for your goals, your hair and your skin.
             </p>

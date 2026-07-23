@@ -87,12 +87,12 @@ export default function BlogDetailPage() {
           </Reveal>
 
           <Reveal delay={160} className="mt-8">
-            <p className="text-lg font-medium leading-relaxed text-foreground">
+            <p className="text-lg font-medium text-foreground leading-snug md:leading-relaxed">
               {post.excerpt}
             </p>
           </Reveal>
 
-          <div className="mt-6 space-y-5 text-pretty leading-relaxed text-foreground/80">
+          <div className="mt-6 space-y-5 text-pretty text-foreground/80 leading-snug md:leading-relaxed">
             {post.content.map((para, i) => (
               <Reveal key={i} delay={200 + i * 60}>
                 <p>{para}</p>
@@ -101,7 +101,7 @@ export default function BlogDetailPage() {
           </div>
 
           {/* Tags */}
-          <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-border/60 pt-6">
+          <div className="mt-6 md:mt-10 flex flex-wrap items-center gap-2 border-t border-border/60 pt-6">
             <span className="flex items-center gap-1.5 text-sm font-medium text-foreground">
               <Tag className="h-4 w-4 text-primary" /> Tags
             </span>
@@ -181,7 +181,7 @@ export default function BlogDetailPage() {
                       <h3 className="font-serif text-lg font-semibold leading-snug text-foreground">
                         {rel.title}
                       </h3>
-                      <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                      <p className="line-clamp-2 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                         {rel.excerpt}
                       </p>
                       <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-primary">

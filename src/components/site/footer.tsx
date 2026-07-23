@@ -40,9 +40,10 @@ export function Footer() {
 
   return (
     <footer className="mt-auto border-t border-border/60 bg-foreground text-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 md:py-8 lg:py-10">
+      {/* pb-24 on mobile clears the fixed bottom navigation bar (lg:hidden) */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 md:pt-8 lg:pt-10 pb-24 md:pb-8 lg:pb-10">
         {/* Newsletter */}
-        <div className="mb-12 grid gap-6 rounded-3xl bg-background/5 ring-1 ring-background/10 lg:grid-cols-2 lg:items-center lg:gap-10 p-4 md:p-5 lg:p-6">
+        <div className="mb-8 md:mb-12 grid gap-5 md:gap-6 rounded-3xl bg-background/5 ring-1 ring-background/10 lg:grid-cols-2 lg:items-center lg:gap-10 p-4 md:p-5 lg:p-6">
           <div>
             <h3 className="font-serif font-semibold text-background text-lg md:text-xl lg:text-2xl">
               Beauty in your inbox
@@ -80,7 +81,7 @@ export function Footer() {
                 <span className="text-[0.6rem] font-medium uppercase tracking-[0.25em] text-background/60">Beauty Lounge</span>
               </span>
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-background/70">
+            <p className="mt-4 text-sm text-background/70 leading-snug md:leading-relaxed">
               {salonInfo.tagline}. San Francisco's home for expert hair, skin, bridal, spa & nail services since {salonInfo.established}.
             </p>
             <div className="mt-5 flex items-center gap-3">
@@ -152,7 +153,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-background/10 pt-6 text-xs text-background/60 sm:flex-row">
+        <div className="mt-8 md:mt-12 flex flex-col items-center justify-between gap-4 border-t border-background/10 pt-6 text-xs text-background/60 sm:flex-row">
           <p>© {new Date().getFullYear()} Lumière Beauty Lounge. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/faq" className="hover:text-primary">Privacy Policy</Link>

@@ -98,7 +98,7 @@ export default function MembershipPage() {
                         </h3>
                       </div>
 
-                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      <p className="mt-3 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                         {tier.tagline}
                       </p>
 
@@ -157,7 +157,7 @@ export default function MembershipPage() {
                 title="Why members love Lumière"
                 description="Membership isn't just about discounts — it's a year-round beauty ritual designed around you."
               />
-              <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+              <div className="mt-6 md:mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
                 {memberLove.map((item, i) => (
                   <Reveal key={item.title} delay={i * 90}>
                     <div className="flex h-full flex-col gap-3 rounded-2xl bg-background p-3 md:p-4 lg:p-5">
@@ -167,7 +167,7 @@ export default function MembershipPage() {
                       <h4 className="font-serif text-lg font-semibold text-foreground">
                         {item.title}
                       </h4>
-                      <p className="text-sm leading-relaxed text-muted-foreground">
+                      <p className="text-sm text-muted-foreground leading-snug md:leading-relaxed">
                         {item.desc}
                       </p>
                     </div>
@@ -188,7 +188,7 @@ export default function MembershipPage() {
                 <h2 className="font-serif font-semibold tracking-tight text-background text-lg md:text-xl lg:text-2xl">
                   Not sure which plan?
                 </h2>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-background/80">
+                <p className="mt-2 max-w-xl text-sm text-background/80 leading-snug md:leading-relaxed">
                   Book a complimentary 15-minute consult and our front-desk team
                   will help you pick the tier that matches your beauty routine,
                   goals and budget.

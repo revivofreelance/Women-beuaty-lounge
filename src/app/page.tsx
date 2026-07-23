@@ -64,7 +64,7 @@ export default function HomePage() {
               </p>
             </Reveal>
             <Reveal delay={200}>
-              <p className="mt-5 max-w-xl text-pretty text-sm leading-relaxed text-background/85 sm:text-lg">
+              <p className="mt-5 max-w-xl text-pretty text-sm text-background/85 sm:text-lg leading-snug md:leading-relaxed">
                 Expert hair, skin, makeup, bridal, spa and nail services — delivered by certified stylists in a calm, hygienic space in the heart of Hayes Valley. Discover a salon that listens, then styles.
               </p>
             </Reveal>
@@ -83,7 +83,7 @@ export default function HomePage() {
 
             {/* Trust stats */}
             <Reveal delay={400}>
-              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <div className="mt-6 md:mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
                 <div className="flex items-center gap-2">
                   <Stars rating={salonInfo.stats.rating} size={16} />
                   <span className="text-sm font-medium text-background">{salonInfo.stats.rating} <span className="text-background/70">({salonInfo.stats.reviews}+ reviews)</span></span>
@@ -137,7 +137,7 @@ export default function HomePage() {
             title="What are you in the mood for?"
             description="Hover any category to preview — tap to browse all services in that category."
           />
-          <div className="mt-12">
+          <div className="mt-8 md:mt-12">
             <CategoryExplorer />
           </div>
         </div>
@@ -147,7 +147,7 @@ export default function HomePage() {
       <section className="bg-blush py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="What we do" title="Services crafted around you" description="From precision haircuts to bridal artistry, every service begins with a consultation and ends with you feeling completely yourself. Over 120 services across 12 categories." />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 md:mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {popularServices.map((s, i) => (
               <Reveal key={s.slug} delay={i * 70}>
                 <Link href={`/services/${s.slug}`}>
@@ -171,7 +171,7 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
-          <div className="mt-10 flex justify-center">
+          <div className="mt-6 md:mt-10 flex justify-center">
             <Link href="/services"><Button variant="outline" className="group rounded-full">View all services <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link>
           </div>
         </div>
@@ -202,7 +202,7 @@ export default function HomePage() {
             <Reveal delay={150} className="relative">
               <div className="grid grid-cols-2 gap-4">
                 <img loading="lazy" decoding="async" src={getImage("salonInterior2", 0)} alt="Salon styling stations" className="rounded-arch aspect-[3/4] w-full object-cover shadow-lg" />
-                <img loading="lazy" decoding="async" src={getImage("salonReception", 0)} alt="Salon reception" className="mt-10 aspect-[3/4] w-full rounded-2xl object-cover shadow-lg" />
+                <img loading="lazy" decoding="async" src={getImage("salonReception", 0)} alt="Salon reception" className="mt-6 md:mt-10 aspect-[3/4] w-full rounded-2xl object-cover shadow-lg" />
               </div>
               <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 rounded-2xl bg-primary px-6 py-4 text-center text-primary-foreground shadow-xl">
                 <p className="font-serif font-bold text-xl md:text-2xl lg:text-3xl">{salonInfo.stats.rating}/5</p>
@@ -237,7 +237,7 @@ export default function HomePage() {
       <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Meet the team" title="Stylists who genuinely care" description="Each of our stylists brings years of training and a personal touch. Find the one who's right for your next look." />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 md:mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featuredStylists.map((st, i) => (
               <Reveal key={st.slug} delay={i * 80}>
                 <Link href={`/team/${st.slug}`} className="group block">
@@ -268,7 +268,7 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
-          <div className="mt-10 flex justify-center">
+          <div className="mt-6 md:mt-10 flex justify-center">
             <Link href="/team"><Button variant="outline" className="rounded-full group">Meet the whole team <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link>
           </div>
         </div>
@@ -278,7 +278,7 @@ export default function HomePage() {
       <section className="bg-foreground text-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Real transformations" title="Before & after" description="Drag the slider to see the difference a Lumière appointment makes. Real clients, real results — no filters." light />
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <div className="mt-8 md:mt-12 grid gap-6 lg:grid-cols-3">
             {beforeAfter.slice(0, 3).map((ba, i) => (
               <Reveal key={ba.id} delay={i * 100}>
                 <div>
@@ -288,7 +288,7 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
-          <div className="mt-10 flex justify-center">
+          <div className="mt-6 md:mt-10 flex justify-center">
             <Link href="/gallery"><Button variant="outline" className="group rounded-full border-background/30 text-background hover:bg-background/10 hover:text-background">See full gallery <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link>
           </div>
         </div>
@@ -298,7 +298,7 @@ export default function HomePage() {
       <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Not sure where to start?" title="Find your glow in 20 seconds" description="Answer two quick questions and we'll match you with the perfect service — no scrolling through menus." />
-          <Reveal delay={120} className="mt-10">
+          <Reveal delay={120} className="mt-6 md:mt-10">
             <GlowFinder />
           </Reveal>
         </div>
@@ -309,7 +309,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Loved by clients" title="A wall of love" description={`Over ${salonInfo.stats.reviews} reviews across Google, Yelp and Instagram — drifting by below. Hover to pause and read.`} />
         </div>
-        <div className="mt-12">
+        <div className="mt-8 md:mt-12">
           <TestimonialMarquee />
         </div>
       </section>
@@ -318,7 +318,7 @@ export default function HomePage() {
       <section className="bg-blush py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Curated bundles" title="Popular beauty packages" description="Combine your favourite services and save. Perfect for brides, party prep and monthly self-care." />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 md:mt-12 grid gap-5 md:grid-cols-3">
             {featuredPackages.map((p, i) => (
               <Reveal key={p.slug} delay={i * 80}>
                 <Card className={`group relative h-full overflow-hidden border-border/70 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10 ${p.popular ? "ring-2 ring-primary" : ""}`}>
@@ -347,7 +347,7 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
-          <div className="mt-10 flex justify-center"><Link href="/packages"><Button variant="outline" className="group rounded-full">View all packages <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link></div>
+          <div className="mt-6 md:mt-10 flex justify-center"><Link href="/packages"><Button variant="outline" className="group rounded-full">View all packages <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link></div>
         </div>
       </section>
 
@@ -355,7 +355,7 @@ export default function HomePage() {
       <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Save more" title="Current offers" description="Promotions running right now — for new clients, students, brides and referrals." />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 md:mt-12 grid gap-5 md:grid-cols-3">
             {featuredOffers.map((o, i) => (
               <Reveal key={o.id} delay={i * 80}>
                 <Card className="group h-full overflow-hidden border-border/70 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10">
@@ -376,7 +376,7 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
-          <div className="mt-10 flex justify-center"><Link href="/offers"><Button variant="outline" className="group rounded-full">See all offers <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link></div>
+          <div className="mt-6 md:mt-10 flex justify-center"><Link href="/offers"><Button variant="outline" className="group rounded-full">See all offers <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link></div>
         </div>
       </section>
 
@@ -394,7 +394,7 @@ export default function HomePage() {
       <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Follow us @lumierebeauty" title="From our Instagram" description="A peek at our latest work. Tap any image to see more on our feed." />
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-8 md:mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {instagramShots.map((src, i) => (
               <Reveal key={i} delay={i * 50}>
                 <a href={salonInfo.social.instagram} target="_blank" rel="noopener noreferrer" className="group relative block aspect-square overflow-hidden rounded-xl ring-2 ring-transparent transition-all duration-500 hover:ring-primary/40 hover:shadow-xl">
@@ -413,7 +413,7 @@ export default function HomePage() {
       <section className="bg-blush py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Beauty tips & blog" title="Expert guides for everyday glow" description="Hair care, skincare, bridal prep and seasonal routines — written by our stylists and therapists." />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 md:mt-12 grid gap-5 md:grid-cols-3">
             {blogPosts.slice(0, 3).map((p, i) => (
               <Reveal key={p.slug} delay={i * 80}>
                 <Link href={`/blog/${p.slug}`}>
@@ -435,7 +435,7 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
-          <div className="mt-10 flex justify-center"><Link href="/blog"><Button variant="outline" className="group rounded-full">Read the blog <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link></div>
+          <div className="mt-6 md:mt-10 flex justify-center"><Link href="/blog"><Button variant="outline" className="group rounded-full">Read the blog <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button></Link></div>
         </div>
       </section>
 
@@ -443,11 +443,11 @@ export default function HomePage() {
       <section className="bg-background py-6 md:py-10 lg:py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Good to know" title="Frequently asked questions" description="Everything you need to know before your visit. Can't find your answer? Just call us." />
-          <Accordion type="single" collapsible className="mt-10 space-y-3">
+          <Accordion type="single" collapsible className="mt-6 md:mt-10 space-y-3">
             {faqs.slice(0, 6).map((f, i) => (
               <AccordionItem key={i} value={`item-${i}`} className="overflow-hidden rounded-xl border border-border/70 bg-background px-5">
                 <AccordionTrigger className="text-left text-base font-medium hover:no-underline">{f.q}</AccordionTrigger>
-                <AccordionContent className="text-pretty text-sm leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
+                <AccordionContent className="text-pretty text-sm text-muted-foreground leading-snug md:leading-relaxed">{f.a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>

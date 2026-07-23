@@ -106,7 +106,7 @@ export default function AboutPage() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="aspect-[3/4] overflow-hidden rounded-2xl shadow-lg mt-10">
+              <div className="aspect-[3/4] overflow-hidden rounded-2xl shadow-lg mt-6 md:mt-10">
                 <img loading="lazy" decoding="async"
                   src={getImage("ambiance", 1)}
                   alt="Salon ambiance"
@@ -121,7 +121,7 @@ export default function AboutPage() {
                 eyebrow="How it began"
                 title="From a single chair to a beloved lounge"
               />
-              <div className="mt-6 space-y-4 text-pretty leading-relaxed text-muted-foreground">
+              <div className="mt-6 space-y-4 text-pretty text-muted-foreground leading-snug md:leading-relaxed">
                 <p>
                   In {salonInfo.established}, Ananya Rao returned to San Francisco after a decade training with Vidal Sassoon in London, and opened Lumière with three chairs, a borrowed kettle and a notebook full of names. The first client walked in on day one — by month six, every chair was booked.
                 </p>
@@ -148,7 +148,7 @@ export default function AboutPage() {
                     <Target className="h-6 w-6" />
                   </span>
                   <h3 className="font-serif font-semibold text-foreground text-lg md:text-xl lg:text-2xl">Our mission</h3>
-                  <p className="text-pretty leading-relaxed text-muted-foreground">
+                  <p className="text-pretty text-muted-foreground leading-snug md:leading-relaxed">
                     To make expert beauty care accessible, transparent and genuinely caring — so every client leaves feeling more like herself, not less.
                   </p>
                 </CardContent>
@@ -161,7 +161,7 @@ export default function AboutPage() {
                     <Eye className="h-6 w-6" />
                   </span>
                   <h3 className="font-serif font-semibold text-foreground text-lg md:text-xl lg:text-2xl">Our vision</h3>
-                  <p className="text-pretty leading-relaxed text-muted-foreground">
+                  <p className="text-pretty text-muted-foreground leading-snug md:leading-relaxed">
                     To be San Francisco&apos;s most trusted salon — known for our craft, our care, and the calm, hygienic space we offer every client who walks through our doors.
                   </p>
                 </CardContent>
@@ -179,7 +179,7 @@ export default function AboutPage() {
             title="Our core values"
             description="Four principles that shape every consultation, every service and every interaction at Lumière."
           />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 md:mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {salonValues.map((v, i) => {
               const Icon = valueIcons[v.icon] ?? Heart;
               return (
@@ -190,7 +190,7 @@ export default function AboutPage() {
                         <Icon className="h-6 w-6" />
                       </span>
                       <h3 className="font-serif text-lg font-semibold text-foreground">{v.title}</h3>
-                      <p className="text-sm leading-relaxed text-muted-foreground">{v.description}</p>
+                      <p className="text-sm text-muted-foreground leading-snug md:leading-relaxed">{v.description}</p>
                     </CardContent>
                   </Card>
                 </Reveal>
@@ -208,14 +208,14 @@ export default function AboutPage() {
             title="Eleven years of Lumière"
             description="A few of the moments that have shaped us, from a single chair to a beloved Hayes Valley lounge."
           />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 md:mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {salonTimeline.map((entry, i) => (
               <Reveal key={entry.year} delay={i * 70}>
                 <Card className="h-full border-border/70 p-4 md:p-5 lg:p-6">
                   <CardContent className="flex h-full flex-col gap-2 p-0">
                     <span className="font-serif font-semibold text-primary text-lg md:text-xl lg:text-2xl">{entry.year}</span>
                     <h3 className="font-serif text-lg font-semibold text-foreground">{entry.title}</h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{entry.description}</p>
+                    <p className="text-sm text-muted-foreground leading-snug md:leading-relaxed">{entry.description}</p>
                   </CardContent>
                 </Card>
               </Reveal>
@@ -293,7 +293,7 @@ export default function AboutPage() {
             title="Brands we trust"
             description="We work only with professional, salon-grade products chosen for their results, safety and ethical standards."
           />
-          <Reveal className="mt-10 flex flex-wrap justify-center gap-3">
+          <Reveal className="mt-6 md:mt-10 flex flex-wrap justify-center gap-3">
             {brandsUsed.map((brand) => (
               <span
                 key={brand}
@@ -314,7 +314,7 @@ export default function AboutPage() {
             title="Hygiene standards"
             description="Your safety is the one thing we never compromise on. Here is what that looks like in practice, every single day."
           />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 md:mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {hygienePoints.map((h, i) => (
               <Reveal key={h.title} delay={i * 70}>
                 <Card className="h-full border-border/70 p-3 md:p-4 lg:p-5">
@@ -323,7 +323,7 @@ export default function AboutPage() {
                       <h.icon className="h-5 w-5" />
                     </span>
                     <h3 className="font-serif text-base font-semibold text-foreground">{h.title}</h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{h.description}</p>
+                    <p className="text-sm text-muted-foreground leading-snug md:leading-relaxed">{h.description}</p>
                   </CardContent>
                 </Card>
               </Reveal>
@@ -340,7 +340,7 @@ export default function AboutPage() {
             title="Our sustainability commitments"
             description="Beauty should never come at the planet&apos;s expense. Here&apos;s how we lighten our footprint, one small step at a time."
           />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 md:mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {sustainabilityInitiatives.map((s, i) => (
               <Reveal key={s.title} delay={i * 80}>
                 <Card className="h-full border-border/70 p-4 md:p-5 lg:p-6">
@@ -349,7 +349,7 @@ export default function AboutPage() {
                       <Recycle className="h-5 w-5" />
                     </span>
                     <h3 className="font-serif text-base font-semibold text-foreground">{s.title}</h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{s.description}</p>
+                    <p className="text-sm text-muted-foreground leading-snug md:leading-relaxed">{s.description}</p>
                   </CardContent>
                 </Card>
               </Reveal>
@@ -368,14 +368,14 @@ export default function AboutPage() {
             <h2 className="font-serif font-semibold text-foreground text-xl md:text-2xl lg:text-3xl">
               Giving back to San Francisco
             </h2>
-            <p className="text-pretty leading-relaxed text-muted-foreground">
+            <p className="text-pretty text-muted-foreground leading-snug md:leading-relaxed">
               We partner with local women&apos;s shelters, fund vocational training for women re-entering the workforce, mentor cosmetology students, and host monthly free haircut days for seniors and those experiencing financial hardship. A portion of every bridal package funds this work.
             </p>
             <div className="mt-2 grid w-full gap-4 text-left sm:grid-cols-2">
               {communityWork.map((c) => (
                 <div key={c.title} className="rounded-2xl border border-border/70 bg-card p-3 md:p-4 lg:p-5">
                   <h3 className="font-serif text-base font-semibold text-foreground">{c.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{c.description}</p>
+                  <p className="mt-1.5 text-sm text-muted-foreground leading-snug md:leading-relaxed">{c.description}</p>
                 </div>
               ))}
             </div>

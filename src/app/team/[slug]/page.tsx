@@ -149,7 +149,7 @@ export default function StylistDetailPage() {
                 </div>
               </div>
 
-              <p className="text-pretty text-base leading-relaxed text-foreground/80">
+              <p className="text-pretty text-base text-foreground/80 leading-snug md:leading-relaxed">
                 {st.longBio}
               </p>
 
@@ -286,7 +286,7 @@ export default function StylistDetailPage() {
             <h2 className="font-serif font-semibold tracking-tight text-foreground text-xl md:text-2xl lg:text-3xl">
               {firstName}'s portfolio
             </h2>
-            <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">
+            <p className="mx-auto max-w-2xl text-pretty text-base text-muted-foreground leading-snug md:leading-relaxed">
               A selection of {firstName}'s recent cuts, colour and styling work.
               Tap any photo to see more in the gallery.
             </p>
@@ -349,7 +349,7 @@ export default function StylistDetailPage() {
                       </span>
                     </div>
                     <Stars rating={t.rating} size={14} />
-                    <p className="flex-1 text-pretty text-sm leading-relaxed text-foreground/80">
+                    <p className="flex-1 text-pretty text-sm text-foreground/80 leading-snug md:leading-relaxed">
                       "{t.text}"
                     </p>
                     <div className="mt-1 flex items-center gap-3 border-t border-border/60 pt-4">
@@ -389,7 +389,7 @@ export default function StylistDetailPage() {
             <h2 className="font-serif font-semibold tracking-tight text-foreground text-xl md:text-2xl lg:text-3xl">
               Services by {firstName}
             </h2>
-            <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">
+            <p className="mx-auto max-w-2xl text-pretty text-base text-muted-foreground leading-snug md:leading-relaxed">
               {firstName} personally recommends these services — book any of them
               and request {firstName} as your stylist.
             </p>
@@ -445,7 +445,7 @@ export default function StylistDetailPage() {
             </div>
           )}
 
-          <Reveal className="mt-10 flex flex-col items-center gap-3 text-center">
+          <Reveal className="mt-6 md:mt-10 flex flex-col items-center gap-3 text-center">
             <p className="text-sm text-muted-foreground">
               Don't see what you're looking for? Explore our full menu.
             </p>

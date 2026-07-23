@@ -168,7 +168,7 @@ export default function ServicesPage() {
                 <Search className="h-6 w-6" />
               </div>
               <h3 className="font-serif font-semibold text-foreground text-lg md:text-xl lg:text-2xl">No services found</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
+              <p className="text-sm text-muted-foreground leading-snug md:leading-relaxed">
                 We couldn&apos;t find a service matching your search. Try a different keyword or browse all categories.
               </p>
               <Button
@@ -235,7 +235,7 @@ export default function ServicesPage() {
                         <h3 className="font-serif text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
                           {s.name}
                         </h3>
-                        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                        <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                           {s.shortDescription}
                         </p>
 
@@ -284,7 +284,7 @@ export default function ServicesPage() {
               </span>
               <div>
                 <p className="text-sm font-semibold text-foreground">{item.title}</p>
-                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{item.desc}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground leading-snug md:leading-relaxed">{item.desc}</p>
               </div>
             </div>
           ))}
@@ -303,7 +303,7 @@ export default function ServicesPage() {
             <h2 className="font-serif font-semibold text-foreground text-xl md:text-2xl lg:text-3xl">
               Can&apos;t find what you&apos;re looking for?
             </h2>
-            <p className="max-w-xl text-pretty text-base leading-relaxed text-muted-foreground">
+            <p className="max-w-xl text-pretty text-base text-muted-foreground leading-snug md:leading-relaxed">
               Our team is happy to help you choose the right service, build a custom package, or answer any questions before you book. Reach out — we usually reply within a few hours.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">

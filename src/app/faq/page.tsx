@@ -87,7 +87,7 @@ export default function FaqPage() {
                       <AccordionTrigger className="text-left text-base font-medium text-foreground hover:no-underline">
                         {f.q}
                       </AccordionTrigger>
-                      <AccordionContent className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                      <AccordionContent className="text-sm text-muted-foreground sm:text-base leading-snug md:leading-relaxed">
                         {f.a}
                       </AccordionContent>
                     </AccordionItem>
@@ -99,14 +99,14 @@ export default function FaqPage() {
 
           {/* Still have questions? */}
           <Reveal delay={120}>
-            <section className="mt-12 rounded-3xl bg-foreground text-center text-background p-4 md:p-6 lg:p-8">
+            <section className="mt-8 md:mt-12 rounded-3xl bg-foreground text-center text-background p-4 md:p-6 lg:p-8">
               <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-background/10">
                 <MessageCircle className="h-6 w-6 text-salon-gold" />
               </span>
               <h2 className="mt-4 font-serif font-semibold text-lg md:text-xl lg:text-2xl">
                 Still have questions?
               </h2>
-              <p className="mx-auto mt-3 max-w-xl text-pretty text-sm leading-relaxed text-background/80 sm:text-base">
+              <p className="mx-auto mt-3 max-w-xl text-pretty text-sm text-background/80 sm:text-base leading-snug md:leading-relaxed">
                 Our team is happy to help with anything you need — from service
                 advice to booking the perfect stylist. Reach out and we'll get
                 you sorted.

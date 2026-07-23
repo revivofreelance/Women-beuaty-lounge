@@ -199,7 +199,7 @@ export function GlowFinder() {
                     {result.tag}
                   </span>
                   <h3 className="mt-3 font-serif font-semibold text-lg md:text-xl lg:text-2xl">{result.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{result.description}</p>
+                  <p className="mt-2 text-sm text-muted-foreground leading-snug md:leading-relaxed">{result.description}</p>
                   <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
                     <span className="inline-flex items-center gap-1.5 text-muted-foreground"><Tag className="h-4 w-4 text-salon-gold" /> from <span className="font-serif text-lg font-semibold text-primary">${result.price}</span></span>
                     <span className="inline-flex items-center gap-1.5 text-muted-foreground"><Clock className="h-4 w-4 text-salon-gold" /> {result.duration}</span>

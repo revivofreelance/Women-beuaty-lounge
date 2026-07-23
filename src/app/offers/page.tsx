@@ -101,7 +101,7 @@ export default function OffersPage() {
                     </div>
 
                     <CardContent className="flex flex-1 flex-col gap-4 p-4 md:p-5 lg:p-6">
-                      <p className="text-sm leading-relaxed text-muted-foreground">
+                      <p className="text-sm text-muted-foreground leading-snug md:leading-relaxed">
                         {offer.description}
                       </p>
                       <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
@@ -167,7 +167,7 @@ export default function OffersPage() {
               <h3 className="font-serif text-xl font-semibold text-foreground">
                 Offer terms
               </h3>
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
+              <ul className="mt-3 space-y-2 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                 <li className="flex items-start gap-2">
                   <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted-foreground" />
                   Offers cannot be combined with other promotions unless

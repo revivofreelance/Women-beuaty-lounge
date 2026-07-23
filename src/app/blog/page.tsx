@@ -84,7 +84,7 @@ export default function BlogPage() {
                     <h2 className="font-serif font-semibold leading-tight text-foreground text-lg md:text-xl lg:text-2xl">
                       {featured.title}
                     </h2>
-                    <p className="text-pretty leading-relaxed text-muted-foreground">
+                    <p className="text-pretty text-muted-foreground leading-snug md:leading-relaxed">
                       {featured.excerpt}
                     </p>
                     <div className="mt-auto flex items-center gap-3 border-t border-border/60 pt-4">
@@ -190,7 +190,7 @@ export default function BlogPage() {
                         <h3 className="font-serif text-lg font-semibold leading-snug text-foreground">
                           {post.title}
                         </h3>
-                        <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                        <p className="line-clamp-2 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                           {post.excerpt}
                         </p>
                         <p className="text-xs font-medium text-foreground/70">

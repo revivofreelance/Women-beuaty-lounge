@@ -105,7 +105,7 @@ export default function ServiceDetailPage() {
             <h1 className="mt-4 font-serif font-semibold leading-tight tracking-tight text-background text-lg md:text-xl lg:text-2xl">
               {service.name}
             </h1>
-            <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-background/85 sm:text-lg">
+            <p className="mt-4 max-w-xl text-pretty text-base text-background/85 sm:text-lg leading-snug md:leading-relaxed">
               {service.shortDescription}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-background/85">
@@ -155,7 +155,7 @@ export default function ServiceDetailPage() {
               <Reveal>
                 <div className="space-y-4">
                   <SectionTitle icon={Sparkles}>Overview</SectionTitle>
-                  <p className="text-pretty text-base leading-relaxed text-muted-foreground">
+                  <p className="text-pretty text-base text-muted-foreground leading-snug md:leading-relaxed">
                     {service.overview}
                   </p>
                 </div>
@@ -186,7 +186,7 @@ export default function ServiceDetailPage() {
                             {step.duration}
                           </Badge>
                         </div>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        <p className="mt-2 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                           {step.description}
                         </p>
                       </li>
@@ -209,7 +209,7 @@ export default function ServiceDetailPage() {
                       </div>
                       <ul className="space-y-2.5">
                         {service.benefits.map((b) => (
-                          <li key={b} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                          <li key={b} className="flex gap-2.5 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-salon-rose" />
                             <span>{b}</span>
                           </li>
@@ -225,7 +225,7 @@ export default function ServiceDetailPage() {
                       </div>
                       <ul className="space-y-2.5">
                         {service.suitableFor.map((b) => (
-                          <li key={b} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                          <li key={b} className="flex gap-2.5 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-salon-gold" />
                             <span>{b}</span>
                           </li>
@@ -239,7 +239,7 @@ export default function ServiceDetailPage() {
                           </div>
                           <ul className="mt-2 space-y-1.5">
                             {service.notSuitableFor.map((b) => (
-                              <li key={b} className="text-sm leading-relaxed text-amber-800/90 dark:text-amber-300/80">
+                              <li key={b} className="text-sm text-amber-800/90 dark:text-amber-300/80 leading-snug md:leading-relaxed">
                                 {b}
                               </li>
                             ))}
@@ -265,7 +265,7 @@ export default function ServiceDetailPage() {
                       </div>
                       <ul className="space-y-2.5">
                         {service.preparation.map((p) => (
-                          <li key={p} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                          <li key={p} className="flex gap-2.5 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                             <span>{p}</span>
                           </li>
@@ -281,7 +281,7 @@ export default function ServiceDetailPage() {
                       </div>
                       <ul className="space-y-2.5">
                         {service.aftercare.map((p) => (
-                          <li key={p} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                          <li key={p} className="flex gap-2.5 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                             <Heart className="mt-0.5 h-3.5 w-3.5 shrink-0 text-salon-rose" />
                             <span>{p}</span>
                           </li>
@@ -311,7 +311,7 @@ export default function ServiceDetailPage() {
                             Salon-grade
                           </Badge>
                         </div>
-                        <p className="text-sm leading-relaxed text-muted-foreground">
+                        <p className="text-sm text-muted-foreground leading-snug md:leading-relaxed">
                           {p.description}
                         </p>
                       </div>
@@ -337,7 +337,7 @@ export default function ServiceDetailPage() {
                               +${a.price}
                             </span>
                           </div>
-                          <p className="text-sm leading-relaxed text-muted-foreground">
+                          <p className="text-sm text-muted-foreground leading-snug md:leading-relaxed">
                             {a.description}
                           </p>
                         </div>
@@ -430,7 +430,7 @@ export default function ServiceDetailPage() {
                           <AccordionTrigger className="text-left text-base font-medium text-foreground hover:no-underline">
                             {f.q}
                           </AccordionTrigger>
-                          <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                          <AccordionContent className="text-sm text-muted-foreground leading-snug md:leading-relaxed">
                             {f.a}
                           </AccordionContent>
                         </AccordionItem>
@@ -500,7 +500,7 @@ export default function ServiceDetailPage() {
                     <CalendarHeart className="mr-2 h-4 w-4" />
                     Book appointment
                   </Button>
-                  <p className="mt-3 flex items-center gap-2 text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground leading-snug md:leading-relaxed">
                     <ShieldCheck className="h-4 w-4 shrink-0 text-salon-rose" />
                     Free cancellation up to 24 hours before your appointment.
                   </p>
@@ -567,7 +567,7 @@ export default function ServiceDetailPage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-3 text-xs text-muted-foreground leading-snug md:leading-relaxed">
                     Tiers reflect experience: Junior (1–3 yrs) → Director (13+ yrs).
                   </p>
                 </Card>
@@ -626,7 +626,7 @@ export default function ServiceDetailPage() {
                         <h3 className="font-serif text-lg font-semibold leading-snug text-foreground">
                           {s.name}
                         </h3>
-                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                        <p className="mt-2 line-clamp-2 text-sm text-muted-foreground leading-snug md:leading-relaxed">
                           {s.shortDescription}
                         </p>
                         <div className="mt-4 flex items-end justify-between">

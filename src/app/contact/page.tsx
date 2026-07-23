@@ -163,7 +163,7 @@ export default function ContactPage() {
                 <h2 className="font-serif font-semibold tracking-tight text-foreground text-lg md:text-xl lg:text-2xl">
                   Visit, call or message
                 </h2>
-                <p className="mt-3 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <p className="mt-3 max-w-md text-pretty text-sm text-muted-foreground sm:text-base leading-snug md:leading-relaxed">
                   However you like to reach us, we're here. Drop by the salon,
                   give us a ring, or send a quick message — whatever's easiest
                   for you.

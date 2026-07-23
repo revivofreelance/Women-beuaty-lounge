@@ -79,7 +79,7 @@ export default function CareersPage() {
             title="A place to grow"
             description="We're a small, tight-knit team that treats every artist like family. Here's what you can count on when you join us."
           />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 md:mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {perks.map((p, i) => (
               <Reveal key={p.title} delay={i * 70}>
                 <Card className="h-full border-border/70 shadow-sm transition-shadow hover:shadow-md p-4 md:p-5 lg:p-6">
@@ -91,7 +91,7 @@ export default function CareersPage() {
                       <h3 className="font-serif text-lg font-semibold text-foreground">
                         {p.title}
                       </h3>
-                      <p className="text-sm leading-relaxed text-muted-foreground">
+                      <p className="text-sm text-muted-foreground leading-snug md:leading-relaxed">
                         {p.description}
                       </p>
                     </div>
@@ -111,7 +111,7 @@ export default function CareersPage() {
             title="Current openings"
             description="If one of these feels like a fit, send us your portfolio and a short note. We review every application personally."
           />
-          <div className="mx-auto mt-10 flex max-w-4xl flex-col gap-4">
+          <div className="mx-auto mt-6 md:mt-10 flex max-w-4xl flex-col gap-4">
             {careers.map((r, i) => (
               <Reveal key={r.title} delay={i * 50}>
                 <Card className="border-border/70 shadow-sm transition-shadow hover:shadow-md p-4 md:p-5 lg:p-6">
@@ -128,7 +128,7 @@ export default function CareersPage() {
                           {r.type}
                         </Badge>
                       </div>
-                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                      <p className="mt-2 max-w-2xl text-sm text-muted-foreground leading-snug md:leading-relaxed">
                         {r.description}
                       </p>
                       <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
@@ -167,7 +167,7 @@ export default function CareersPage() {
 
           {/* GENERAL APPLICATION */}
           <Reveal delay={120}>
-            <section className="mt-10 flex flex-col gap-6 rounded-3xl bg-foreground text-background md:flex-row md:items-center md:justify-between p-4 md:p-6 lg:p-8">
+            <section className="mt-6 md:mt-10 flex flex-col gap-6 rounded-3xl bg-foreground text-background md:flex-row md:items-center md:justify-between p-4 md:p-6 lg:p-8">
               <div className="flex flex-1 flex-col gap-4">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-salon-gold text-foreground">
                   <Heart className="h-6 w-6" />
@@ -176,7 +176,7 @@ export default function CareersPage() {
                   <h2 className="font-serif font-semibold text-lg md:text-xl lg:text-2xl">
                     Don&apos;t see your role?
                   </h2>
-                  <p className="mt-2 max-w-xl text-pretty text-sm leading-relaxed text-background/80 sm:text-base">
+                  <p className="mt-2 max-w-xl text-pretty text-sm text-background/80 sm:text-base leading-snug md:leading-relaxed">
                     We&apos;re always looking for kind, talented artists. Send
                     us your portfolio and tell us how you&apos;d love to
                     contribute — we read every application.
